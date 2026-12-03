@@ -27,7 +27,16 @@ const objects=[{name:'bookshelf',rect:[122,72,305,220],text:'A bookshelf. There 
 function distanceToRect(x,y,r){const dx=Math.max(r[0]-x,0,x-r[2]),dy=Math.max(r[1]-y,0,y-r[3]);return Math.hypot(dx,dy)}
 function near(){let best=null,dist=Infinity;for(const obj of objects){const d=distanceToRect(player.x,player.y,obj.rect);if(d<dist){dist=d;best=obj}}return dist<78?best:null}
 function blocked(x,y){if(x<80||x>1000||y<190||y>550)return true;return objects.some(o=>distanceToRect(x,y,o.rect)<30)}
-function draw(){if($('world').style.display==='none')return;ctx.clearRect(0,0,1081,630);if(bg.complete&&bg.naturalWidth)ctx.drawImage(bg,0,0,1081,630);if(bunny.complete&&bunny.naturalWidth){ctx.imageSmoothingEnabled=false;ctx.drawImage(bunny,Math.round(player.x-38),Math.round(player.y-51),75,102)}$('prompt').textContent=$('room-message').style.display==='none'&&near()?'[ E ] examine '+near().name:''}
+function draw(){if($('world').style.display==='none')return;ctx.clearRect(0,0,1081,630);if(bg.complete&&bg.naturalWidth)ctx.drawImage(bg,0,0,1081,630);if(bunny.complete&&bunny.naturalWidth){ctx.imageSmoothingEnabled=false;const height = 102;
+const width = height * (bunny.naturalWidth / bunny.naturalHeight);
+
+ctx.drawImage(
+  bunny,
+  Math.round(player.x - width / 2),
+  Math.round(player.y - height / 2),
+  width,
+  height
+);}$('prompt').textContent=$('room-message').style.display==='none'&&near()?'[ E ] examine '+near().name:''}
 function move(dx,dy){if($('world').style.display==='none'||$('room-message').style.display!=='none')return;const x=player.x+dx*14,y=player.y+dy*14;if(!blocked(x,y)){player.x=x;player.y=y}draw()}
 function examine(){if($('world').style.display==='none')return;if($('room-message').style.display!=='none'){closeRoomMessage();return}const obj=near();if(!obj)return;$('room-text').textContent=obj.text;$('room-message').style.display='block';draw()}
 function closeRoomMessage(){$('room-message').style.display='none';draw();canvas.focus()}
