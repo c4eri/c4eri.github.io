@@ -308,7 +308,17 @@ const libraryCollection = [
 
 // Images supplied by the archive's creator and embedded directly in this HTML.
 function artImage(item){return Promise.resolve(item.image || null)}
-function createArtImage(item,holder){const fallback=document.createElement('div');fallback.className='art-no-image';fallback.textContent='reproduction loading…';holder.append(fallback);artImage(item).then(src=>{if(!holder.isConnected)return;if(!src){fallback.textContent='image unavailable · view work details';return}const img=document.createElement('img');img.alt=item.title+' — '+item.artist;img.loading='lazy';img.onload=()=>{fallback.remove();holder.append(img)};img.onerror=()=>{fallback.textContent='image unavailable · view work details'};img.src=src})}
+function createArtImage(item,holder){
+  holder.replaceChildren();
+  if(!item.image){const note=document.createElement('div');note.className='art-no-image';note.textContent='Image not yet provided';holder.append(note);return;}
+  const img=document.createElement('img');
+  img.alt=item.title+' — '+item.artist;
+  img.loading='eager';img.decoding='async';
+  img.style.display='block';
+  img.onerror=()=>{const note=document.createElement('div');note.className='art-no-image';note.textContent='Image could not be displayed';holder.replaceChildren(note)};
+  holder.append(img);
+  img.src=item.image;
+}
 function renderArt(){const grid=document.getElementById('art-grid');grid.replaceChildren();for(let i=0;i<artCollection.length;i++){const item=artCollection[i];const btn=document.createElement('button');btn.type='button';btn.className='art-item';const holder=document.createElement('div');holder.className='art-thumb';createArtImage(item,holder);const cap=document.createElement('div');cap.className='art-caption';const title=document.createElement('strong');title.textContent=item.title;const by=document.createElement('small');by.textContent=item.artist+' · '+item.date.split(' · ')[0];cap.append(title,by);btn.append(holder,cap);btn.addEventListener('click',()=>showArt(i));grid.append(btn)}}
 function showArt(i){const item=artCollection[i];document.getElementById('art-grid').style.display='none';const detail=document.getElementById('art-detail');detail.classList.add('open');document.getElementById('art-detail-title').textContent=item.title;document.getElementById('art-detail-meta').textContent=item.artist+' · '+item.date+' · '+item.medium;document.getElementById('art-detail-notes').textContent=item.notes;const holder=document.getElementById('art-detail-image');holder.replaceChildren();createArtImage(item,holder);document.getElementById('art-detail-source').replaceChildren();document.getElementById('art-panel').scrollTop=0}
 function artBack(){document.getElementById('art-detail').classList.remove('open');document.getElementById('art-grid').style.display='grid'}
@@ -431,19 +441,21 @@ for(let i=0;i<4;i++){const z=-33-i*5.1;box(.22,6.2,3.75,-16.72,6,z,stone,false);
 // Art gallery: procedural abstract paintings serve as placeholders, not fake claims of a collection.
 function artTexture(index){const c=document.createElement('canvas');c.width=600;c.height=780;const g=c.getContext('2d');g.fillStyle=['#bbb6ae','#e0d9cb','#8c8c88'][index%3];g.fillRect(0,0,600,780);for(let j=0;j<36;j++){const x=rnd()*600,y=rnd()*780,r=30+rnd()*210;g.fillStyle=['#f2eee5','#77756f','#d1c5b3','#b3a89a'][Math.floor(rnd()*4)];g.globalAlpha=.12+rnd()*.32;g.beginPath();g.ellipse(x,y,r,r*(.3+rnd()),rnd()*3,0,Math.PI*2);g.fill()}g.globalAlpha=1;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
 // Three selected paintings are physically displayed on the museum wall.
+// All three paintings are grouped between the archways at z=-45 and z=-64.
 const wallArtTitles=['Judith Slaying Holofernes','The Kiss','Olympia'];
 for(let i=0;i<wallArtTitles.length;i++){
  const item=artCollection.find(a=>a.title===wallArtTitles[i]);
- const z=-53-i*7.2;
+ const z=-49.2-i*5.55;
  const aspect=i===2?1.48:(i===1?.94:.83);
  const h=i===2?3.2:4.9,w=h*aspect;
  box(.18,h+.34,w+.34,16.74,6.2,z,gold,false);
  const surface=plane(w,h,16.59,6.2,z,new THREE.MeshBasicMaterial({map:artTexture(i),side:THREE.DoubleSide}),-Math.PI/2);
  new THREE.TextureLoader().load(item.image,tex=>{tex.colorSpace=THREE.SRGBColorSpace;surface.material.map=tex;surface.material.needsUpdate=true});
 }
+// Map is entirely inside the entrance bay (z=-7 to z=12), clear of arch supports.
 // Memory/map installation, as a cartographic artwork rather than a globe.
 const mapCanvas=document.createElement('canvas');mapCanvas.width=1000;mapCanvas.height=640;const mg=mapCanvas.getContext('2d');mg.fillStyle='#d7d1c4';mg.fillRect(0,0,1000,640);mg.strokeStyle='#b5b1a7';mg.lineWidth=1;for(let x=0;x<1000;x+=55){mg.beginPath();mg.moveTo(x,0);mg.lineTo(x,640);mg.stroke()}for(let y=0;y<640;y+=55){mg.beginPath();mg.moveTo(0,y);mg.lineTo(1000,y);mg.stroke()}mg.fillStyle='#a4a99c';for(let k=0;k<5;k++){mg.beginPath();let x=90+rnd()*800,y=60+rnd()*500;for(let j=0;j<16;j++){let a=j*Math.PI*2/16,rr=40+rnd()*95;mg.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}mg.closePath();mg.fill()}mg.fillStyle='#5e5c56';for(let i=0;i<14;i++){let x=50+rnd()*900,y=50+rnd()*540;mg.beginPath();mg.arc(x,y,2.5,0,Math.PI*2);mg.fill()}const mt=new THREE.CanvasTexture(mapCanvas);mt.colorSpace=THREE.SRGBColorSpace;
-box(.2,6.4,10.2,16.8,6,-7,stone,false);plane(9.5,5.8,16.61,6,-7,new THREE.MeshBasicMaterial({map:mt,side:THREE.DoubleSide}),-Math.PI/2);
+box(.2,6.4,10.2,16.8,6,2.5,stone,false);plane(9.5,5.8,16.61,6,2.5,new THREE.MeshBasicMaterial({map:mt,side:THREE.DoubleSide}),-Math.PI/2);
 // The digital nature is visible in occasional hairline geometry and slowly drifting dust.
 
 // THE LIBRARY: a recessed reading sanctuary in the western gallery.
@@ -496,7 +508,7 @@ for(let z=9;z>-74;z-=16){for(let x of [-13,13]){const veil=new THREE.Mesh(new TH
 const oc=document.createElement('canvas');oc.width=oc.height=256;const og=oc.getContext('2d');let gr=og.createRadialGradient(128,128,2,128,128,127);for(const [t,c] of [[0,'rgba(38,39,41,1)'],[.19,'rgba(50,51,53,.98)'],[.39,'rgba(100,101,103,.85)'],[.58,'rgba(170,171,173,.43)'],[.78,'rgba(194,196,198,.13)'],[1,'rgba(210,212,215,0)']])gr.addColorStop(t,c);og.fillStyle=gr;og.fillRect(0,0,256,256);const ot=new THREE.CanvasTexture(oc);ot.colorSpace=THREE.SRGBColorSpace;const orb=new THREE.Sprite(new THREE.SpriteMaterial({map:ot,transparent:true,depthWrite:false}));orb.scale.set(1.85,1.85,1);orb.renderOrder=10;scene.add(orb);
 const playerShadow=mesh(new THREE.CircleGeometry(.55,40),new THREE.MeshBasicMaterial({color:'#6b6965',transparent:true,opacity:.13,depthWrite:false}),0,.025,8,false);playerShadow.rotation.x=-Math.PI/2;
 const pos=new THREE.Vector3(0,0,10);let active=false,last=performance.now(),time=0;const goal=new THREE.Vector3(),focus=new THREE.Vector3(0,2,0),aim=new THREE.Vector3();
-const exhibits=[{x:0,z:-14,r:6.2,action:'thoughts'},{x:-12,z:-39,r:5.5,text:'A corridor for writing. This collection is still being assembled.'},{x:-11.2,z:-55,r:3.6,action:'library'},{x:12,z:-60,r:6,action:'art'},{x:12,z:-7,r:6,text:'A map of places, memories, and possibilities. More to come.'},{x:0,z:-74,r:5.2,text:'Beyond this threshold, more of the archive is waiting to be made.'}];
+const exhibits=[{x:0,z:-14,r:6.2,action:'thoughts'},{x:-12,z:-39,r:5.5,text:'A corridor for writing. This collection is still being assembled.'},{x:-11.2,z:-55,r:3.6,action:'library'},{x:12,z:-60,r:6,action:'art'},{x:12,z:2.5,r:6,text:'A map of places, memories, and possibilities. More to come.'},{x:0,z:-74,r:5.2,text:'Beyond this threshold, more of the archive is waiting to be made.'}];
 function nearest(){let best=null,d=Infinity;for(const e of exhibits){const a=Math.hypot(pos.x-e.x,pos.z-e.z);if(a<e.r&&a<d){best=e;d=a}}return best}
 const archZ=[12,-7,-26,-45,-64];
 function tryMove(dx,dz){
