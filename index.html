@@ -11,12 +11,35 @@
 
 <style>
 
+* {
+    box-sizing: border-box;
+}
+
 body {
+    margin: 0;
     background: #f7f7f2;
     color: #222;
     font-family: "Inconsolata", monospace;
-    margin: 0;
 }
+
+button {
+    background: transparent;
+    color: #222;
+    border: 1px solid #222;
+    padding: 13px 32px;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #222;
+    color: #fff;
+}
+
+/* HOMEPAGE */
 
 .container {
     min-height: 100vh;
@@ -26,7 +49,6 @@ body {
     align-items: center;
     text-align: center;
     padding: 20px;
-    box-sizing: border-box;
 }
 
 h1 {
@@ -36,27 +58,10 @@ h1 {
     margin-bottom: 10px;
 }
 
-p {
+.container p {
     font-size: 13px;
     letter-spacing: 2px;
     margin-bottom: 35px;
-}
-
-button {
-    padding: 13px 32px;
-    background: transparent;
-    border: 1px solid #222;
-    color: #222;
-    font-family: inherit;
-    font-size: 12px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button:hover {
-    background: #222;
-    color: #fff;
 }
 
 /* INTRODUCTION */
@@ -69,11 +74,6 @@ button:hover {
     align-items: center;
     gap: 25px;
     padding: 70px 20px 40px;
-    box-sizing: border-box;
-}
-
-.character {
-    text-align: center;
 }
 
 .bunny {
@@ -81,7 +81,7 @@ button:hover {
     height: auto;
     image-rendering: pixelated;
     display: block;
-    margin: 0 auto;
+    margin: auto;
 }
 
 .dialogue-box {
@@ -90,14 +90,11 @@ button:hover {
     min-height: 140px;
     border: 1px solid #222;
     padding: 25px;
-    box-sizing: border-box;
-    text-align: left;
     cursor: pointer;
 }
 
 #dialogue-text {
     font-size: 17px;
-    letter-spacing: 0;
     line-height: 1.6;
     margin: 0;
 }
@@ -135,9 +132,7 @@ button:hover {
     right: 25px;
     border: none;
     padding: 10px;
-    font-size: 12px;
     background: transparent;
-    z-index: 10;
 }
 
 .skip-button:hover {
@@ -149,41 +144,38 @@ button:hover {
 
 #world {
     min-height: 100vh;
-    box-sizing: border-box;
-    padding: 45px 16px;
     display: none;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 15px;
+    padding: 35px 16px;
+    gap: 14px;
 }
 
 .world-title {
-    font-size: 14px;
+    font-size: 23px;
     letter-spacing: 3px;
     margin: 0;
 }
 
 .world-subtitle {
-    font-size: 11px;
+    font-size: 13px;
     letter-spacing: 1px;
-    color: #777;
-    margin: 0 0 8px;
+    margin: 0 0 15px;
 }
 
 #room {
     width: 100%;
     max-width: 640px;
     height: auto;
-    border: 2px solid #222;
-    image-rendering: pixelated;
     display: block;
+    image-rendering: pixelated;
     outline: none;
 }
 
 #interaction-prompt {
-    min-height: 20px;
-    font-size: 13px;
+    min-height: 24px;
+    font-size: 15px;
     letter-spacing: 1px;
     text-align: center;
 }
@@ -191,52 +183,42 @@ button:hover {
 #room-dialogue {
     width: 100%;
     max-width: 640px;
-    min-height: 85px;
-    border: 1px solid #222;
-    box-sizing: border-box;
-    padding: 18px;
+    border: 2px solid #222;
     background: #f7f7f2;
+    padding: 18px;
 }
 
-#room-dialogue p {
+#room-dialogue-text {
     margin: 0;
     font-size: 15px;
-    letter-spacing: 0;
     line-height: 1.6;
 }
 
 #room-dialogue button {
-    margin-top: 12px;
-    padding: 6px 12px;
+    margin-top: 15px;
+    padding: 7px 14px;
 }
 
 .controls {
-    font-size: 11px;
-    letter-spacing: 1px;
-    color: #777;
+    font-size: 12px;
     text-align: center;
-    margin: 0;
     line-height: 1.8;
+    letter-spacing: 1px;
+    margin: 0;
 }
 
 .touch-controls {
     display: grid;
     grid-template-columns: repeat(3, 48px);
     gap: 5px;
-    justify-content: center;
-    margin-top: 8px;
 }
 
 .touch-controls button {
     width: 48px;
     height: 44px;
     padding: 0;
-    font-size: 18px;
+    font-size: 17px;
     letter-spacing: 0;
-}
-
-.touch-controls .interact {
-    font-size: 13px;
 }
 
 @media (min-width: 700px) {
@@ -263,14 +245,14 @@ button:hover {
 </div>
 
 
-<!-- CLAIRE INTRODUCTION -->
+<!-- INTRODUCTION -->
 
-<div class="game-screen" id="game" style="display: none;">
+<div class="game-screen" id="game" style="display:none;">
 
     <button class="skip-button" onclick="enterWorld()">SKIP →</button>
 
     <div class="character">
-        <img src="claire-idle-final.png" class="bunny" alt="Claire the bunny">
+        <img src="claire-idle-final.png" class="bunny" alt="Claire">
     </div>
 
     <div class="dialogue-box">
@@ -290,13 +272,17 @@ button:hover {
 
     <p class="world-subtitle">somewhere to begin.</p>
 
-    <canvas id="room" width="640" height="448" tabindex="0"
-        aria-label="Playable bedroom. Use arrow keys or WASD to move and E to examine objects.">
+    <canvas
+        id="room"
+        width="640"
+        height="400"
+        tabindex="0"
+        aria-label="Playable bedroom. Use WASD or arrow keys to move and E to examine objects.">
     </canvas>
 
     <div id="interaction-prompt"></div>
 
-    <div id="room-dialogue" style="display: none;">
+    <div id="room-dialogue" style="display:none;">
         <p id="room-dialogue-text"></p>
         <button onclick="closeRoomDialogue()">CLOSE ×</button>
     </div>
@@ -312,7 +298,7 @@ button:hover {
         <span></span>
 
         <button onclick="movePlayer(-1,0)">←</button>
-        <button class="interact" onclick="interact()">E</button>
+        <button onclick="interact()">E</button>
         <button onclick="movePlayer(1,0)">→</button>
 
         <span></span>
@@ -327,7 +313,7 @@ button:hover {
 
 <script>
 
-/* INTRO DIALOGUE */
+/* INTRODUCTION DIALOGUE */
 
 const dialogue = {
 
@@ -429,6 +415,7 @@ function finishTyping() {
 
 function showChoices(choices) {
     const container = document.getElementById("choices");
+
     container.innerHTML = "";
 
     choices.forEach(choice => {
@@ -454,278 +441,355 @@ document.querySelector(".dialogue-box").addEventListener("click", () => {
         return;
     }
 
-    const lines = dialogue[currentScene].lines;
-
-    if (currentLine < lines.length - 1) {
+    if (currentLine < dialogue[currentScene].lines.length - 1) {
         currentLine++;
         showLine();
     }
 });
 
 
-/* BEDROOM GAME */
+/* BEDROOM */
 
 const canvas = document.getElementById("room");
 const ctx = canvas.getContext("2d");
 
-const TILE = 32;
-const COLS = 20;
-const ROWS = 14;
-
 ctx.imageSmoothingEnabled = false;
 
-/* CLAIRE'S STARTING POSITION */
+const TILE = 32;
 
 const player = {
     x: 10,
-    y: 10
+    y: 7
 };
 
-/* OBJECTS IN THE BEDROOM */
+/* FURNITURE POSITIONS */
 
 const objects = [
 
     {
         name: "bookshelf",
-        x: 2,
-        y: 2,
-        w: 3,
-        h: 2,
+        x: 2, y: 2, w: 4, h: 3,
         text: "A bookshelf. There are quite a few things here."
     },
 
     {
         name: "computer",
-        x: 14,
-        y: 2,
-        w: 3,
-        h: 2,
+        x: 14, y: 2, w: 4, h: 3,
         text: "A computer. It looks like something is open."
     },
 
     {
         name: "bed",
-        x: 15,
-        y: 6,
-        w: 3,
-        h: 3,
+        x: 15, y: 6, w: 4, h: 4,
         text: "A bed. It looks comfortable."
     },
 
     {
         name: "globe",
-        x: 3,
-        y: 9,
-        w: 2,
-        h: 2,
+        x: 3, y: 9, w: 2, h: 2,
         text: "A globe. There are so many places to go."
     },
 
     {
         name: "phone",
-        x: 14,
-        y: 10,
-        w: 1,
-        h: 1,
+        x: 14, y: 9, w: 1, h: 2,
         text: "A phone. There might be something worth looking at."
     },
 
     {
         name: "door",
-        x: 9,
-        y: 12,
-        w: 2,
-        h: 1,
+        x: 9, y: 11, w: 2, h: 1,
         text: "A door. It doesn't lead anywhere just yet."
     }
 
 ];
 
-/* DRAWING HELPERS */
+/* PIXEL DRAWING HELPERS */
 
-function rectangle(x, y, w, h, fill, stroke = "#222") {
-    ctx.fillStyle = fill;
+function box(x, y, w, h, color) {
+    ctx.fillStyle = color;
     ctx.fillRect(x, y, w, h);
-
-    if (stroke) {
-        ctx.strokeStyle = stroke;
-        ctx.lineWidth = 2;
-        ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
-    }
 }
 
-function tileRect(x, y, w, h, fill, stroke = "#222") {
-    rectangle(
-        x * TILE,
-        y * TILE,
-        w * TILE,
-        h * TILE,
-        fill,
-        stroke
-    );
+function outline(x, y, w, h, color = "#222", thickness = 3) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = thickness;
+    ctx.strokeRect(x, y, w, h);
 }
 
-/* FLOOR AND WALLS */
+/* ROOM */
 
 function drawRoom() {
 
-    ctx.fillStyle = "#f7f7f2";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    /* background */
 
-    /* subtle floor tiles */
+    box(0, 0, 640, 400, "#e8e5df");
 
-    ctx.strokeStyle = "#e8e8e1";
+    /* floor */
+
+    box(28, 76, 584, 294, "#f7f7f2");
+
+    /* tiles */
+
+    ctx.strokeStyle = "#e5e2dc";
     ctx.lineWidth = 1;
 
-    for (let x = 0; x <= canvas.width; x += TILE) {
+    for (let x = 28; x <= 612; x += 32) {
         ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvas.height);
+        ctx.moveTo(x, 76);
+        ctx.lineTo(x, 370);
         ctx.stroke();
     }
 
-    for (let y = 0; y <= canvas.height; y += TILE) {
+    for (let y = 76; y <= 370; y += 32) {
         ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(canvas.width, y);
+        ctx.moveTo(28, y);
+        ctx.lineTo(612, y);
         ctx.stroke();
     }
 
-    /* back wall */
+    /* thick outer border */
 
-    rectangle(0, 0, 640, 40, "#e5e5df");
+    outline(4, 4, 632, 392, "#222", 6);
 
-    /* side walls */
-
-    rectangle(0, 0, 24, 448, "#e5e5df");
-    rectangle(616, 0, 24, 448, "#e5e5df");
-
-    /* bottom wall */
-
-    rectangle(0, 416, 640, 32, "#e5e5df");
-
-    /* inner wall outlines */
+    /* inner walls */
 
     ctx.strokeStyle = "#222";
     ctx.lineWidth = 3;
 
     ctx.beginPath();
-    ctx.moveTo(24, 40);
-    ctx.lineTo(616, 40);
+    ctx.moveTo(28, 76);
+    ctx.lineTo(612, 76);
     ctx.stroke();
 
+    ctx.beginPath();
+    ctx.moveTo(28, 28);
+    ctx.lineTo(28, 370);
+    ctx.lineTo(286, 370);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(354, 370);
+    ctx.lineTo(612, 370);
+    ctx.lineTo(612, 28);
+    ctx.stroke();
+
+    /* doorway */
+
+    box(286, 348, 68, 48, "#222");
+    box(293, 355, 54, 41, "#f7f7f2");
+
+    box(300, 362, 40, 34, "#e8e5df");
+
+    /* tiny wall details */
+
+    box(14, 15, 6, 6, "#222");
+    box(620, 15, 6, 6, "#222");
+    box(14, 379, 6, 6, "#222");
+    box(620, 379, 6, 6, "#222");
 }
 
-/* PIXEL FURNITURE */
+/* BOOKSHELF */
 
-function drawFurniture() {
+function drawBookshelf() {
 
-    /* BOOKSHELF */
+    box(75, 78, 112, 90, "#222");
+    box(80, 83, 102, 80, "#e8e5df");
 
-    tileRect(2, 2, 3, 2, "#d8d8d0");
+    /* shelves */
 
-    for (let i = 0; i < 5; i++) {
-        rectangle(72 + i * 16, 72, 10, 43, "#f7f7f2");
+    box(84, 110, 94, 6, "#222");
+    box(84, 149, 94, 6, "#222");
+
+    /* books */
+
+    for (let i = 0; i < 7; i++) {
+        box(88 + i * 12, 91, 7, 19, "#222");
+        box(90 + i * 12, 94, 3, 13, "#f7f7f2");
     }
 
-    rectangle(66, 94, 88, 5, "#222", null);
-
-    /* COMPUTER DESK */
-
-    tileRect(14, 3, 3, 1, "#d8d8d0");
-
-    rectangle(466, 65, 52, 35, "#222", null);
-    rectangle(472, 71, 40, 23, "#f7f7f2", null);
-    rectangle(485, 100, 14, 9, "#222", null);
-
-    /* BED */
-
-    tileRect(15, 6, 3, 3, "#d8d8d0");
-
-    rectangle(488, 202, 80, 28, "#f7f7f2");
-    rectangle(488, 235, 80, 44, "#ededE7");
-
-    /* GLOBE */
-
-    ctx.beginPath();
-    ctx.arc(128, 320, 23, 0, Math.PI * 2);
-    ctx.fillStyle = "#e0e0d8";
-    ctx.fill();
-    ctx.strokeStyle = "#222";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.ellipse(128, 320, 9, 23, 0, 0, Math.PI * 2);
-    ctx.stroke();
-
-    rectangle(126, 343, 4, 10, "#222", null);
-    rectangle(113, 353, 30, 4, "#222", null);
-
-    /* PHONE */
-
-    rectangle(451, 321, 22, 34, "#222", null);
-    rectangle(455, 325, 14, 23, "#f7f7f2", null);
-
-    /* DOOR */
-
-    rectangle(288, 390, 64, 26, "#d0d0c8");
-    rectangle(295, 397, 50, 19, "#f7f7f2", null);
+    for (let i = 0; i < 6; i++) {
+        box(88 + i * 14, 123, 9, 26, "#222");
+        box(91 + i * 14, 126, 3, 20, "#f7f7f2");
+    }
 }
 
-/* DRAW CLAIRE AS A TINY PIXEL BUNNY */
+/* COMPUTER */
 
-function drawClaire() {
+function drawComputer() {
 
-    const x = player.x * TILE + 16;
-    const y = player.y * TILE + 16;
+    /* desk */
 
-    ctx.fillStyle = "#222";
+    box(449, 117, 132, 10, "#222");
+    box(455, 127, 8, 28, "#222");
+    box(567, 127, 8, 28, "#222");
 
-    /* ears */
+    /* monitor */
 
-    ctx.fillRect(x - 10, y - 22, 7, 17);
-    ctx.fillRect(x + 3, y - 22, 7, 17);
+    box(484, 72, 62, 46, "#222");
+    box(490, 78, 50, 33, "#f7f7f2");
+    box(496, 84, 38, 21, "#e8e5df");
 
-    /* head */
+    /* stand */
 
-    ctx.fillStyle = "#f7f7f2";
-    ctx.fillRect(x - 13, y - 10, 26, 23);
+    box(509, 118, 12, 7, "#222");
 
-    ctx.strokeStyle = "#222";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(x - 13, y - 10, 26, 23);
+    /* keyboard */
 
-    /* eyes */
+    box(493, 129, 44, 7, "#222");
+    box(498, 131, 34, 3, "#f7f7f2");
 
-    ctx.fillStyle = "#222";
-    ctx.fillRect(x - 8, y - 1, 3, 2);
-    ctx.fillRect(x + 5, y - 1, 3, 2);
+    /* chair */
 
-    /* tiny mouth */
+    box(501, 149, 29, 9, "#222");
+    box(505, 158, 5, 13, "#222");
+    box(521, 158, 5, 13, "#222");
+}
 
-    ctx.fillRect(x - 1, y + 6, 2, 2);
+/* BED */
 
-    /* body */
+function drawBed() {
 
-    ctx.fillStyle = "#f7f7f2";
-    ctx.fillRect(x - 8, y + 13, 16, 9);
+    box(493, 186, 103, 123, "#222");
+    box(499, 192, 91, 111, "#f7f7f2");
 
-    ctx.strokeRect(x - 8, y + 13, 16, 9);
+    /* pillows */
+
+    box(504, 198, 36, 25, "#e8e5df");
+    box(544, 198, 40, 25, "#e8e5df");
+
+    outline(504, 198, 36, 25, "#222", 2);
+    outline(544, 198, 40, 25, "#222", 2);
+
+    /* blanket */
+
+    box(500, 232, 89, 65, "#e8e5df");
+    box(500, 230, 89, 5, "#222");
 
     /* feet */
 
-    ctx.fillStyle = "#222";
-    ctx.fillRect(x - 8, y + 22, 6, 3);
-    ctx.fillRect(x + 2, y + 22, 6, 3);
+    box(501, 309, 9, 7, "#222");
+    box(579, 309, 9, 7, "#222");
 }
 
-/* RENDER EVERYTHING */
+/* GLOBE */
+
+function drawGlobe() {
+
+    const x = 122;
+    const y = 301;
+
+    ctx.strokeStyle = "#222";
+    ctx.lineWidth = 3;
+    ctx.fillStyle = "#f7f7f2";
+
+    ctx.beginPath();
+    ctx.arc(x, y, 22, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.ellipse(x, y, 9, 22, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x - 21, y);
+    ctx.lineTo(x + 21, y);
+    ctx.stroke();
+
+    box(x - 2, y + 22, 4, 12, "#222");
+    box(x - 17, y + 34, 34, 5, "#222");
+}
+
+/* PHONE */
+
+function drawPhone() {
+
+    box(460, 294, 25, 42, "#222");
+    box(464, 299, 17, 30, "#f7f7f2");
+    box(470, 332, 5, 2, "#f7f7f2");
+}
+
+/* TINY 8-BIT CLAIRE */
+
+const claireSprite = [
+    "000110011000",
+    "000110011000",
+    "000110011000",
+    "000110011000",
+    "001111111100",
+    "011222222110",
+    "112222222211",
+    "122122221221",
+    "122222222221",
+    "122222222221",
+    "011222222110",
+    "001111111100",
+    "000122221000",
+    "000122221000",
+    "000112211000",
+    "000110011000"
+];
+
+function drawClaire() {
+
+    const pixelSize = 2;
+
+    const startX = player.x * TILE + 4;
+    const startY = player.y * TILE - 2;
+
+    const colors = {
+        "0": null,
+        "1": "#222",
+        "2": "#f7f7f2"
+    };
+
+    claireSprite.forEach((row, rowIndex) => {
+
+        for (let col = 0; col < row.length; col++) {
+
+            const color = colors[row[col]];
+
+            if (color) {
+                box(
+                    startX + col * pixelSize,
+                    startY + rowIndex * pixelSize,
+                    pixelSize,
+                    pixelSize,
+                    color
+                );
+            }
+        }
+
+    });
+
+    /* small eyes */
+
+    box(startX + 7, startY + 17, 2, 2, "#222");
+    box(startX + 17, startY + 17, 2, 2, "#222");
+
+    /* tiny mouth */
+
+    box(startX + 11, startY + 22, 2, 2, "#222");
+    box(startX + 13, startY + 20, 2, 2, "#222");
+}
+
+/* DRAW EVERYTHING */
 
 function renderRoom() {
+
+    ctx.imageSmoothingEnabled = false;
+
     drawRoom();
-    drawFurniture();
+
+    drawBookshelf();
+    drawComputer();
+    drawBed();
+    drawGlobe();
+    drawPhone();
+
     drawClaire();
+
     updateInteractionPrompt();
 }
 
@@ -733,7 +797,7 @@ function renderRoom() {
 
 function isBlocked(x, y) {
 
-    if (x < 1 || x >= COLS - 1 || y < 2 || y >= ROWS - 1) {
+    if (x < 1 || x > 18 || y < 3 || y > 11) {
         return true;
     }
 
@@ -775,7 +839,7 @@ function movePlayer(dx, dy) {
     renderRoom();
 }
 
-/* FIND NEARBY OBJECT */
+/* NEARBY OBJECTS */
 
 function nearbyObject() {
 
@@ -816,14 +880,12 @@ function updateInteractionPrompt() {
 
     const object = nearbyObject();
 
-    if (object) {
-        prompt.textContent = "[ E ] examine " + object.name;
-    } else {
-        prompt.textContent = "";
-    }
+    prompt.textContent = object
+        ? "[ E ] examine " + object.name
+        : "";
 }
 
-/* EXAMINE OBJECTS */
+/* INTERACT */
 
 function interact() {
 
@@ -844,11 +906,13 @@ function interact() {
 }
 
 function closeRoomDialogue() {
+
     document.getElementById("room-dialogue").style.display = "none";
+
     renderRoom();
 }
 
-/* KEYBOARD CONTROLS */
+/* KEYBOARD */
 
 document.addEventListener("keydown", function(event) {
 
@@ -875,25 +939,14 @@ document.addEventListener("keydown", function(event) {
         return;
     }
 
-    if (key === "arrowup" || key === "w") {
-        movePlayer(0, -1);
-    }
-
-    if (key === "arrowdown" || key === "s") {
-        movePlayer(0, 1);
-    }
-
-    if (key === "arrowleft" || key === "a") {
-        movePlayer(-1, 0);
-    }
-
-    if (key === "arrowright" || key === "d") {
-        movePlayer(1, 0);
-    }
+    if (key === "arrowup" || key === "w") movePlayer(0, -1);
+    if (key === "arrowdown" || key === "s") movePlayer(0, 1);
+    if (key === "arrowleft" || key === "a") movePlayer(-1, 0);
+    if (key === "arrowright" || key === "d") movePlayer(1, 0);
 
 });
 
-/* ENTER THE BEDROOM */
+/* ENTER WORLD */
 
 function enterWorld() {
 
@@ -909,6 +962,7 @@ function enterWorld() {
     localStorage.setItem("visitedC4eri", "true");
 
     renderRoom();
+
     canvas.focus();
 }
 
@@ -922,7 +976,6 @@ function returnHome() {
     document.getElementById("world").style.display = "none";
     document.getElementById("game").style.display = "none";
     document.getElementById("home").style.display = "flex";
-
 }
 
 </script>
