@@ -626,31 +626,43 @@ for(const layer of [{count:1450,size:.078,opacity:.62,color:'#fff9e9'},{count:65
 // Floating shafts of light soften the rigid edges of the stone corridor.
 const hazeMaterial=new THREE.MeshBasicMaterial({color:'#fff8eb',transparent:true,opacity:.065,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
 for(let z=9;z>-74;z-=16){for(let x of [-13,13]){const veil=new THREE.Mesh(new THREE.PlaneGeometry(4.8,11.5),hazeMaterial.clone());veil.position.set(x,8,z);veil.rotation.y=x>0?-.52:.52;scene.add(veil)}}
-// The visitor archive: a quiet cloud of translucent floating papers in the east gallery.
-// A real dark doorway embedded in the east gallery wall, not a paper sculpture.
+// Recessed visitor chamber: a visible three-dimensional room, centered on the east gallery wall.
 const traceSculpture=[];
-const portal=new THREE.Group();portal.position.set(15.75,0,-39);portal.rotation.y=-Math.PI/2;scene.add(portal);
-const black=new THREE.MeshBasicMaterial({color:0x05060b,side:THREE.DoubleSide});
-const darkOpening=new THREE.Mesh(new THREE.PlaneGeometry(7.4,10.8),black);darkOpening.position.y=5.65;portal.add(darkOpening);
-const frameMat=new THREE.MeshStandardMaterial({color:0x39343f,roughness:.94});
-function framePart(w,h,x,y){const p=new THREE.Mesh(new THREE.BoxGeometry(w,h,.24),frameMat);p.position.set(x,y,.16);portal.add(p)}
-framePart(.22,11,-3.78,5.65);framePart(.22,11,3.78,5.65);framePart(7.8,.24,0,11.12);
-const portalGlow=new THREE.PointLight(0xa7a0c7,3.5,11,2);portalGlow.position.set(13.4,5.3,-39);scene.add(portalGlow);
-// Tiny stars and letters drift *inside* the doorway; no paper columns in the gallery.
-for(let i=0;i<85;i++){
- const x=(Math.random()-.5)*6.7,y=.7+Math.random()*9.7;
- const isLetter=i%5===0;
- let mat;
- if(isLetter){const c=document.createElement('canvas');c.width=c.height=64;const ctx=c.getContext('2d');ctx.fillStyle='rgba(217,211,232,.7)';ctx.font='32px Georgia';ctx.textAlign='center';ctx.fillText('aeiourst'[i%8],32,41);mat=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:.42,depthWrite:false});}
- else mat=new THREE.SpriteMaterial({color:0xd9d2e7,transparent:true,opacity:.25+Math.random()*.4,depthWrite:false});
- const particle=new THREE.Sprite(mat);particle.position.set(x,y,.28+Math.random()*.1);const size=isLetter?.35:.045+Math.random()*.06;particle.scale.set(size,size,1);portal.add(particle);traceSculpture.push({paper:particle,y,phase:i*2.4});
+const portal=new THREE.Group();portal.position.set(16.48,0,-36);portal.rotation.y=-Math.PI/2;scene.add(portal);
+const chamberBlack=new THREE.MeshStandardMaterial({color:0x0b0d18,roughness:1,side:THREE.DoubleSide});
+const chamberSide=new THREE.MeshStandardMaterial({color:0x171824,roughness:.97,side:THREE.DoubleSide});
+const chamberFloor=new THREE.MeshStandardMaterial({color:0x242431,roughness:.93,side:THREE.DoubleSide});
+function chamberPlane(w,h,x,y,z,mat,ry=0,rx=0){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(x,y,z);m.rotation.y=ry;m.rotation.x=rx;portal.add(m);return m}
+// The entrance is OPEN; the dark back wall sits seven metres behind the doorway.
+chamberPlane(7.8,10.7,0,5.45,-7.2,chamberBlack);
+chamberPlane(7.2,10.7,-3.85,5.45,-3.55,chamberSide,Math.PI/2);
+chamberPlane(7.2,10.7,3.85,5.45,-3.55,chamberSide,Math.PI/2);
+chamberPlane(7.8,7.2,0,10.8,-3.55,chamberSide,0,Math.PI/2);
+chamberPlane(7.8,7.2,0,.12,-3.55,chamberFloor,0,-Math.PI/2);
+const frameMat=new THREE.MeshStandardMaterial({color:0x47414d,roughness:.92});
+function framePart(w,h,x,y){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,.32),frameMat);m.position.set(x,y,.15);portal.add(m)}
+framePart(.22,10.9,-3.98,5.5);framePart(.22,10.9,3.98,5.5);framePart(8.2,.22,0,10.95);
+// Depth cues: dim vertical architectural lines recede into the darkness.
+const edgeMat=new THREE.MeshBasicMaterial({color:0x5b536a,transparent:true,opacity:.32,depthWrite:false});
+for(const x of [-3.66,3.66])for(const z of [-1.5,-3.5,-5.5]){
+ const edge=new THREE.Mesh(new THREE.BoxGeometry(.018,8.6,.018),edgeMat);edge.position.set(x,5.5,z);portal.add(edge);
+}
+const portalGlow=new THREE.PointLight(0xaca0d5,5,12,2);portalGlow.position.set(19.5,6,-36);scene.add(portalGlow);
+const deepGlow=new THREE.PointLight(0x6a638d,4,10,2);deepGlow.position.set(22.3,4,-36);scene.add(deepGlow);
+// Letters and motes occupy multiple real depth planes, rather than one flat surface.
+for(let i=0;i<135;i++){
+ const x=(Math.random()-.5)*7.1,y=.75+Math.random()*9.3,z=-.45-Math.random()*6.35;
+ const isLetter=i%4===0;let mat;
+ if(isLetter){const c=document.createElement('canvas');c.width=c.height=96;const ctx=c.getContext('2d');ctx.fillStyle='rgba(223,215,239,.92)';ctx.font='48px Georgia';ctx.textAlign='center';ctx.fillText('aeiourstmn'[i%10],48,62);const t=new THREE.CanvasTexture(c);mat=new THREE.SpriteMaterial({map:t,transparent:true,opacity:.35+Math.random()*.5,depthWrite:false});}
+ else mat=new THREE.SpriteMaterial({color:0xe4dcef,transparent:true,opacity:.23+Math.random()*.55,depthWrite:false});
+ const particle=new THREE.Sprite(mat);particle.position.set(x,y,z);const size=isLetter?.45+Math.random()*.3:.055+Math.random()*.09;particle.scale.set(size,size,1);portal.add(particle);traceSculpture.push({paper:particle,y,phase:Math.random()*6.28});
 }
 const traceHalo={rotation:{z:0}};
 // Translucent camera-facing orb, not a hard-edged sphere.
 const oc=document.createElement('canvas');oc.width=oc.height=256;const og=oc.getContext('2d');let gr=og.createRadialGradient(128,128,2,128,128,127);for(const [t,c] of [[0,'rgba(38,39,41,1)'],[.19,'rgba(50,51,53,.98)'],[.39,'rgba(100,101,103,.85)'],[.58,'rgba(170,171,173,.43)'],[.78,'rgba(194,196,198,.13)'],[1,'rgba(210,212,215,0)']])gr.addColorStop(t,c);og.fillStyle=gr;og.fillRect(0,0,256,256);const ot=new THREE.CanvasTexture(oc);ot.colorSpace=THREE.SRGBColorSpace;const orb=new THREE.Sprite(new THREE.SpriteMaterial({map:ot,transparent:true,depthWrite:false}));orb.scale.set(1.85,1.85,1);orb.renderOrder=10;scene.add(orb);
 const playerShadow=mesh(new THREE.CircleGeometry(.55,40),new THREE.MeshBasicMaterial({color:'#6b6965',transparent:true,opacity:.13,depthWrite:false}),0,.025,8,false);playerShadow.rotation.x=-Math.PI/2;
 const pos=new THREE.Vector3(0,0,10);let active=false,last=performance.now(),time=0;const goal=new THREE.Vector3(),focus=new THREE.Vector3(0,2,0),aim=new THREE.Vector3();
-const exhibits=[{x:12,z:-39,r:5.3,action:'trace'}, {x:0,z:-14,r:6.2,action:'thoughts'},{x:-12,z:-39,r:5.5,text:'A corridor for writing. This collection is still being assembled.'},{x:-11.2,z:-55,r:3.6,action:'library'},{x:12,z:-60,r:6,action:'art'},{x:12,z:2.5,r:6,action:'map'},{x:0,z:-76.4,r:4.4,action:'exit'}];
+const exhibits=[{x:12,z:-36,r:5.3,action:'trace'}, {x:0,z:-14,r:6.2,action:'thoughts'},{x:-12,z:-39,r:5.5,text:'A corridor for writing. This collection is still being assembled.'},{x:-11.2,z:-55,r:3.6,action:'library'},{x:12,z:-60,r:6,action:'art'},{x:12,z:2.5,r:6,action:'map'},{x:0,z:-76.4,r:4.4,action:'exit'}];
 function nearest(){let best=null,d=Infinity;for(const e of exhibits){const a=Math.hypot(pos.x-e.x,pos.z-e.z);if(a<e.r&&a<d){best=e;d=a}}return best}
 const archZ=[12,-7,-26,-45,-64];
 function tryMove(dx,dz){
@@ -671,7 +683,7 @@ document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='t' && !/INPUT|
 camera.position.set(0,4.5,10);camera.lookAt(0,3.7,-10);
 function tick(now){requestAnimationFrame(tick);const dt=Math.min((now-last)/1000,.06);last=now;if(!active)return;time+=dt;
 if(!window.dreamActive&&!window.traceRoomOpen?.()&&!document.getElementById('library-overlay').classList.contains('open')&&document.getElementById('room-message').style.display==='none'){const dx=Number(held.has('d')||held.has('arrowright'))-Number(held.has('a')||held.has('arrowleft'));const dz=Number(held.has('s')||held.has('arrowdown'))-Number(held.has('w')||held.has('arrowup'));if(dx||dz){let l=Math.hypot(dx,dz);tryMove(dx/l*dt*5.8,dz/l*dt*5.8)}}
-orb.position.set(pos.x,1.8+Math.sin(time*1.8)*.15,pos.z);orb.scale.setScalar(1.83+Math.sin(time*1.6)*.08);playerShadow.position.x=pos.x;playerShadow.position.z=pos.z;
+orb.position.set(pos.x-Math.sin(viewAngle)*3.1,3.75+Math.sin(time*1.8)*.16,pos.z-Math.cos(viewAngle)*3.1);orb.scale.set(1.45,1.45,1);playerShadow.position.x=pos.x;playerShadow.position.z=pos.z;
 for(const t of traceSculpture){t.paper.position.y=t.y+Math.sin(time*.6+t.phase)*.22;t.paper.rotation.y+=dt*.08;}traceHalo.rotation.z=time*.08;for(const s of sheets){s.paper.position.y=s.y+Math.sin(time*.42+s.phase)*.11;s.paper.rotation.y+=dt*.025}
 for(const b of floatingBooks){b.mesh.position.y=b.y+Math.sin(time*b.speed*2+b.phase)*.3;b.mesh.rotation.y+=dt*.065;b.mesh.rotation.z=Math.sin(time*.4+b.phase)*.12;}for(let i=0;i<libraryVeils.length;i++){libraryVeils[i].material.opacity=.03+.025*(1+Math.sin(time*.4+i))/2;}globe.rotation.y+=dt*.12;globeGroup.position.y=6.1+Math.sin(time*.6)*.34;installation.rotation.y+=dt*.075;ring.rotation.z=time*.025;for(const layer of dustLayers){const a=layer.coords;for(let i=0;i<layer.speed.length;i++){a[i*3+1]+=dt*layer.speed[i];a[i*3]+=Math.sin(time*.35+i*1.7)*dt*.022;if(a[i*3+1]>16)a[i*3+1]=.45}layer.points.geometry.attributes.position.needsUpdate=true;}
 // Camera at the player's actual position: no third-person wall clipping.
