@@ -5,13 +5,13 @@
 <title>c4eri — an interactive personal archive</title>
 <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f7f7f2;--ink:#363633;--muted:#85857e;--line:#b9b9b1}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inconsolata,monospace}button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--ink);padding:10px 20px}button:hover{background:var(--ink);color:var(--paper)}.screen{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:16px}h1{font-weight:400;font-size:clamp(46px,8vw,62px);letter-spacing:5px;margin:0}.subtitle{font-size:13px;letter-spacing:2px;margin:0 0 24px}.orb-intro-wrap{height:120px;width:120px;display:grid;place-items:center}.orb-intro{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#444 0%,#666 30%,#aaa 65%,#ddd0 100%);box-shadow:0 0 15px 7px #9994;animation:bob 3.3s ease-in-out infinite,pulse 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px)}}@keyframes pulse{50%{box-shadow:0 0 22px 11px #9995}}.skip{position:fixed;top:20px;right:20px;border:0}.dialogue{width:min(500px,100%);min-height:140px;padding:25px;border:1px solid var(--ink);text-align:left;line-height:1.6;cursor:pointer}.choices{width:min(500px,100%);display:flex;align-items:flex-end;flex-direction:column;gap:8px}.choices button{padding:8px 12px}#world{padding:0;gap:0;justify-content:space-between}.archive-header{width:100%;padding:26px 35px 8px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:1.5px}.archive-header button{border:0;padding:5px}.archive-header button:hover{background:none;color:var(--ink)}.archive-stage{width:min(1100px,100%);flex:1;display:grid;place-items:center;padding:0 15px;min-height:280px}#archive-canvas{width:100%;height:auto;max-height:72vh;aspect-ratio:1100/650;display:block;outline:none}.archive-footer{min-height:105px;padding:10px 20px 26px;display:flex;align-items:center;flex-direction:column;gap:10px}#prompt{min-height:22px;font-size:14px;letter-spacing:1px}.instructions{font-size:12px;letter-spacing:1px;color:var(--muted)}.touch-controls{display:none;grid-template-columns:repeat(3,44px);gap:5px}.touch-controls button{width:44px;height:40px;padding:0}.object-message{position:fixed;z-index:5;bottom:100px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 40px));padding:24px;background:#f7f7f2fa;border:1px solid var(--line);box-shadow:0 12px 50px #3331;text-align:left;line-height:1.6}.object-message button{margin-top:16px;padding:7px 13px;font-size:12px}#dream{position:fixed;inset:0;z-index:10;background:var(--paper);visibility:hidden;opacity:0;transition:opacity 1s,visibility 1s;overflow:hidden}#dream.active{visibility:visible;opacity:1}#dream:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 20%,#8882 100%)}#dream-field{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}.fragment{position:absolute;top:0;left:var(--x);transform:translate3d(0,var(--y),0);font:inherit;font-size:var(--font);line-height:1.5;white-space:pre-line;text-align:left;max-width:min(46vw,470px);min-width:95px;width:max-content;border:0;padding:14px 18px;background:transparent;color:var(--ink);opacity:var(--alpha)}.fragment.long{max-width:min(35vw,360px)}.fragment:hover,.fragment:focus-visible{opacity:1;outline:1px dotted var(--muted);background:var(--paper)}.fragment-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines);overflow:hidden;white-space:pre-line}#dream-exit{position:absolute;right:25px;top:22px;z-index:12;background:var(--paper);border:0;font-size:13px;letter-spacing:2px}#note-modal{position:absolute;inset:0;z-index:13;display:none;align-items:center;justify-content:center;padding:24px;background:#f7f7f2ed}#note-modal.open{display:flex}#note-card{width:min(600px,100%);max-height:78vh;overflow:auto;padding:30px;border:1px solid var(--line);background:var(--paper);text-align:left;box-shadow:0 12px 45px #4442}#note-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.7}#note-close{float:right;border:0;padding:3px 8px;margin:-12px -12px 15px 15px}#fade{position:fixed;inset:0;z-index:20;pointer-events:none;background:var(--paper);opacity:0;transition:opacity .65s}#fade.on{opacity:1;pointer-events:auto}@media(max-width:700px){.archive-header{padding:20px 18px 5px;font-size:10px}.touch-controls{display:grid}.archive-footer{padding-bottom:15px}.instructions{font-size:10px}.fragment{max-width:65vw}.fragment.long{max-width:58vw}}@media(prefers-reduced-motion:reduce){.orb-intro{animation:none}#dream,#fade{transition:none}}
+:root{--paper:#f7f7f2;--ink:#363633;--muted:#85857e;--line:#b9b9b1}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inconsolata,monospace}button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--ink);padding:10px 20px}button:hover{background:var(--ink);color:var(--paper)}.screen{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:16px}h1{font-weight:400;font-size:clamp(46px,8vw,62px);letter-spacing:5px;margin:0}.subtitle{font-size:13px;letter-spacing:2px;margin:0 0 24px}.orb-intro-wrap{height:120px;width:120px;display:grid;place-items:center}.orb-intro{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#444 0%,#666 30%,#aaa 65%,#ddd0 100%);box-shadow:0 0 15px 7px #9994;animation:bob 3.3s ease-in-out infinite,pulse 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px)}}@keyframes pulse{50%{box-shadow:0 0 22px 11px #9995}}.skip{position:fixed;top:20px;right:20px;border:0}.dialogue{width:min(500px,100%);min-height:140px;padding:25px;border:1px solid var(--ink);text-align:left;line-height:1.6;cursor:pointer}.choices{width:min(500px,100%);display:flex;align-items:flex-end;flex-direction:column;gap:8px}.choices button{padding:8px 12px}#world{padding:0;gap:0;justify-content:space-between}.archive-header{width:100%;padding:26px 35px 8px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:1.5px}.archive-header button{border:0;padding:5px}.archive-header button:hover{background:none;color:var(--ink)}.archive-stage{width:min(1100px,100%);flex:1;display:grid;place-items:center;padding:0 15px;min-height:280px}#archive-canvas{width:100%;height:min(72vh,680px);min-height:380px;display:block;outline:none;overflow:hidden;background:#e9e5db;position:relative}#archive-canvas canvas{display:block;width:100%;height:100%}.archive-footer{min-height:105px;padding:10px 20px 26px;display:flex;align-items:center;flex-direction:column;gap:10px}#prompt{min-height:22px;font-size:14px;letter-spacing:1px}.instructions{font-size:12px;letter-spacing:1px;color:var(--muted)}.touch-controls{display:none;grid-template-columns:repeat(3,44px);gap:5px}.touch-controls button{width:44px;height:40px;padding:0}.object-message{position:fixed;z-index:5;bottom:100px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 40px));padding:24px;background:#f7f7f2fa;border:1px solid var(--line);box-shadow:0 12px 50px #3331;text-align:left;line-height:1.6}.object-message button{margin-top:16px;padding:7px 13px;font-size:12px}#dream{position:fixed;inset:0;z-index:10;background:var(--paper);visibility:hidden;opacity:0;transition:opacity 1s,visibility 1s;overflow:hidden}#dream.active{visibility:visible;opacity:1}#dream:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 20%,#8882 100%)}#dream-field{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}.fragment{position:absolute;top:0;left:var(--x);transform:translate3d(0,var(--y),0);font:inherit;font-size:var(--font);line-height:1.5;white-space:pre-line;text-align:left;max-width:min(46vw,470px);min-width:95px;width:max-content;border:0;padding:14px 18px;background:transparent;color:var(--ink);opacity:var(--alpha)}.fragment.long{max-width:min(35vw,360px)}.fragment:hover,.fragment:focus-visible{opacity:1;outline:1px dotted var(--muted);background:var(--paper)}.fragment-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines);overflow:hidden;white-space:pre-line}#dream-exit{position:absolute;right:25px;top:22px;z-index:12;background:var(--paper);border:0;font-size:13px;letter-spacing:2px}#note-modal{position:absolute;inset:0;z-index:13;display:none;align-items:center;justify-content:center;padding:24px;background:#f7f7f2ed}#note-modal.open{display:flex}#note-card{width:min(600px,100%);max-height:78vh;overflow:auto;padding:30px;border:1px solid var(--line);background:var(--paper);text-align:left;box-shadow:0 12px 45px #4442}#note-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.7}#note-close{float:right;border:0;padding:3px 8px;margin:-12px -12px 15px 15px}#fade{position:fixed;inset:0;z-index:20;pointer-events:none;background:var(--paper);opacity:0;transition:opacity .65s}#fade.on{opacity:1;pointer-events:auto}@media(max-width:700px){.archive-header{padding:20px 18px 5px;font-size:10px}.touch-controls{display:grid}.archive-footer{padding-bottom:15px}.instructions{font-size:10px}.fragment{max-width:65vw}.fragment.long{max-width:58vw}}@media(prefers-reduced-motion:reduce){.orb-intro{animation:none}#dream,#fade{transition:none}}
 </style>
 </head>
 <body>
 <section id="home" class="screen"><h1>c4eri</h1><p class="subtitle">an interactive personal archive.</p><button onclick="startGame()">ENTER WORLD →</button></section>
 <section id="game" class="screen" style="display:none"><button class="skip" onclick="enterWorld()">SKIP →</button><div class="orb-intro-wrap"><div class="orb-intro" aria-label="Floating gray orb"></div></div><div id="intro-box" class="dialogue"><span id="dialogue-text"></span></div><div id="choices" class="choices"></div></section>
-<section id="world" class="screen" style="display:none"><div class="archive-header"><span>c4eri / archive</span><button onclick="returnHome()">← RETURN</button></div><div class="archive-stage"><canvas id="archive-canvas" width="1100" height="650" tabindex="0" aria-label="Interactive infinite archive"></canvas></div><div class="archive-footer"><div id="prompt"></div><div class="instructions">WASD / ARROW KEYS TO WANDER · E TO INTERACT · ESC TO CLOSE</div><div class="touch-controls"><span></span><button onclick="move(0,-1)">↑</button><span></span><button onclick="move(-1,0)">←</button><button onclick="examine()">E</button><button onclick="move(1,0)">→</button><span></span><button onclick="move(0,1)">↓</button><span></span></div></div><div id="room-message" class="object-message" style="display:none"><div id="room-text"></div><button onclick="closeRoomMessage()">CLOSE ×</button></div></section>
+<section id="world" class="screen" style="display:none"><div class="archive-header"><span>c4eri / archive</span><button onclick="returnHome()">← RETURN</button></div><div class="archive-stage"><div id="archive-canvas" tabindex="0" aria-label="Interactive 3D archive"></div></div><div class="archive-footer"><div id="prompt"></div><div class="instructions">WASD / ARROWS TO MOVE · E TO EXAMINE · ESC TO CLOSE</div><div class="touch-controls"><span></span><button onclick="move(0,-1)">↑</button><span></span><button onclick="move(-1,0)">←</button><button onclick="examine()">E</button><button onclick="move(1,0)">→</button><span></span><button onclick="move(0,1)">↓</button><span></span></div></div><div id="room-message" class="object-message" style="display:none"><div id="room-text"></div><button onclick="closeRoomMessage()">CLOSE ×</button></div></section>
 <div id="dream"><div id="dream-field"></div><button id="dream-exit" onclick="leaveDream()">ESC ↗</button><div id="note-modal"><div id="note-card" role="dialog" aria-modal="true" aria-label="Note"><button id="note-close" onclick="closeNote()">×</button><div id="note-body"></div></div></div></div><div id="fade"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -22,89 +22,19 @@ function showScene(next){scene=next;line=0;showLine()}
 function showLine(){clearInterval(timer);$("choices").replaceChildren();full=dialogue[scene].lines[line];$("dialogue-text").textContent="";typing=true;let i=0;timer=setInterval(()=>{i++;$("dialogue-text").textContent=full.slice(0,i);if(i>=full.length)finishLine()},40)}
 function finishLine(){clearInterval(timer);typing=false;$("dialogue-text").textContent=full;if(line===dialogue[scene].lines.length-1){dialogue[scene].choices.forEach(choice=>{const b=document.createElement("button");b.textContent=choice.text;b.onclick=()=>choice.next==="world"?enterWorld():showScene(choice.next);$("choices").append(b)})}else $("dialogue-text").textContent+="  ▼"}
 $("intro-box").addEventListener("click",()=>{if(typing){finishLine();return}if(line<dialogue[scene].lines.length-1){line++;showLine()}});
-const canvas=$("archive-canvas"),ctx=canvas.getContext("2d"),WIDTH=1100,HEIGHT=650;
-const player={x:550,y:340},visualPlayer={...player};
-const objects=[
-{name:"books",x:210,y:255,radius:70,text:"A bookshelf, full of things collected over time."},
-{name:"computer",x:770,y:265,radius:78,text:"A computer, waiting quietly on the desk."},
-{name:"bed",x:855,y:460,radius:110,text:"A place to rest."},
-{name:"globe",x:320,y:445,radius:65,text:"A globe. So many places to visit."},
-{name:"telephone",x:540,y:235,radius:70,text:"A telephone, resting on a small table."},
-{name:"door",x:545,y:515,radius:75,text:"A doorway. Nothing beyond it, for now."}
-];
-const distance=(x,y,a,b)=>Math.hypot(x-a,y-b);
-function near(){let best=null,min=Infinity;for(const o of objects){const d=distance(player.x,player.y,o.x,o.y);if(d<min){min=d;best=o}}return best&&min<best.radius+40?best:null}
-function path(points){ctx.beginPath();ctx.moveTo(...points[0]);for(const p of points.slice(1))ctx.lineTo(...p);ctx.stroke()}
-function rect(x,y,w,h,r=3){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.stroke()}
-// The room is painted in perspective directly onto the canvas. No PNGs needed.
-function polygon(points,fill,stroke=null){ctx.beginPath();ctx.moveTo(...points[0]);for(const p of points.slice(1))ctx.lineTo(...p);ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.3;ctx.stroke()}}
-function shadow(x,y,rx,ry,opacity=.12){ctx.save();ctx.translate(x,y);ctx.scale(1,ry/rx);let g=ctx.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,`rgba(75,68,58,${opacity})`);g.addColorStop(1,'rgba(75,68,58,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,rx,0,Math.PI*2);ctx.fill();ctx.restore()}
-function room(){
-  const wall=ctx.createLinearGradient(0,0,0,480);wall.addColorStop(0,'#f0eee8');wall.addColorStop(1,'#e5e1d7');ctx.fillStyle=wall;ctx.fillRect(0,0,WIDTH,HEIGHT);
-  // Left and right return walls and a receding back wall.
-  polygon([[0,0],[215,70],[215,365],[0,650]],'#ddd9cf');
-  polygon([[1100,0],[895,70],[895,365],[1100,650]],'#d8d3c8');
-  polygon([[215,70],[895,70],[895,365],[215,365]],'#f3f0e9');
-  // Limestone floor, with a gentle pool of daylight.
-  const floor=ctx.createLinearGradient(0,350,0,650);floor.addColorStop(0,'#ddd8cd');floor.addColorStop(.65,'#eeeae1');floor.addColorStop(1,'#e5e0d6');polygon([[215,365],[895,365],[1100,650],[0,650]],floor);
-  polygon([[0,650],[245,365],[252,365],[34,650]],'#d1ccc1');
-  polygon([[1100,650],[866,365],[873,365],[1070,650]],'#d0cbbf');
-  // Quiet stone joints that recede toward the horizon.
-  ctx.strokeStyle='rgba(114,108,98,.14)';ctx.lineWidth=1;
-  for(const x of [150,360,550,740,950])path([[550+(x-550)*.13,365],[x,650]]);
-  for(const y of [420,515,610])path([[215-(y-365)*.75,y],[895+(y-365)*.75,y]]);
-  // Tall arched opening, nested to suggest another impossible room.
-  ctx.fillStyle='#d2cfc7';ctx.beginPath();ctx.moveTo(424,365);ctx.lineTo(424,188);ctx.arc(550,188,126,Math.PI,0);ctx.lineTo(676,365);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#b9b6ae';ctx.beginPath();ctx.moveTo(442,365);ctx.lineTo(442,193);ctx.arc(550,193,108,Math.PI,0);ctx.lineTo(658,365);ctx.closePath();ctx.fill();
-  let inner=ctx.createLinearGradient(0,150,0,370);inner.addColorStop(0,'#e2e1dc');inner.addColorStop(1,'#aaa79f');ctx.fillStyle=inner;ctx.beginPath();ctx.moveTo(454,365);ctx.lineTo(454,196);ctx.arc(550,196,96,Math.PI,0);ctx.lineTo(646,365);ctx.closePath();ctx.fill();
-  polygon([[475,365],[625,365],[670,408],[430,408]],'rgba(247,244,236,.43)');
-  // A tall window with clear light, on the right wall.
-  polygon([[948,103],[1042,61],[1042,334],[948,357]],'#bcbcb4');
-  polygon([[958,111],[1031,80],[1031,325],[958,343]],'#f7f5ee');
-  polygon([[958,225],[1031,204],[1031,210],[958,231]],'#d2cfc7');
-  polygon([[958,343],[1031,325],[900,600],[744,600]],'rgba(255,252,240,.23)');
-  // Wall trim, deliberately subtle but visible.
-  ctx.strokeStyle='#cbc6bc';ctx.lineWidth=3;path([[215,365],[895,365]]);
-  ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=2;path([[215,80],[895,80]]);
-}
-function furniture(o,time){const active=near()?.name===o.name;ctx.save();ctx.translate(o.x,o.y);ctx.lineWidth=1.5;ctx.strokeStyle=active?'#6f6c65':'#8c8981';
- if(o.name==='books'){
-  shadow(5,58,105,26,.16);polygon([[-68,-92],[68,-92],[68,54],[-68,54]],'#b5afa4','#827c72');polygon([[-61,-84],[61,-84],[61,46],[-61,46]],'#e7e0d4');
-  for(let j=0;j<2;j++){const y=-75+j*59;polygon([[-56,y+49],[56,y+49],[56,y+53],[-56,y+53]],'#a39a8c');for(let i=0;i<9;i++){let h=25+(i*7+j*9)%21;let x=-49+i*11;polygon([[x,y+48-h],[x+8,y+48-h],[x+8,y+48],[x,y+48]],['#9e988e','#c7bfb3','#b1a99c'][i%3]);}}
- }
- if(o.name==='computer'){
-  shadow(0,64,110,28,.16);polygon([[-95,35],[82,35],[108,53],[-72,53]],'#b7afa3','#8b8276');polygon([[-90,51],[-81,51],[-81,100],[-90,100]],'#9d9488');polygon([[91,51],[99,51],[99,100],[91,100]],'#9d9488');
-  polygon([[-51,-61],[56,-61],[56,21],[-51,21]],'#a19d95','#77736d');polygon([[-44,-54],[49,-54],[49,14],[-44,14]],'#d7d9d5');polygon([[-6,21],[8,21],[8,35],[-6,35]],'#a6a29a');polygon([[-28,35],[31,35],[31,39],[-28,39]],'#8e8b85');
- }
- if(o.name==='bed'){
-  shadow(0,56,165,42,.2);polygon([[-125,-17],[64,-17],[125,23],[-66,23]],'#d5cec1','#a8a092');polygon([[-125,-17],[-66,23],[-66,55],[-125,17]],'#a49a8c');polygon([[-66,23],[125,23],[125,55],[-66,55]],'#b7aea0');polygon([[-111,-15],[61,-15],[105,17],[-63,17]],'#f3f0e8','#c9c2b6');polygon([[-104,-13],[-52,-13],[-9,16],[-60,16]],'#e5e0d7');polygon([[-42,-12],[9,-12],[52,16],[1,16]],'#e6e1d8');
- }
- if(o.name==='globe'){
-  shadow(0,57,55,15,.16);ctx.fillStyle='#bcb6aa';ctx.beginPath();ctx.arc(0,-7,39,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#8f887b';ctx.stroke();ctx.beginPath();ctx.ellipse(0,-7,18,39,0,0,Math.PI*2);ctx.stroke();path([[-39,-7],[39,-7]]);path([[0,32],[0,51]]);polygon([[-29,51],[29,51],[39,59],[-39,59]],'#a9a195');
- }
- if(o.name==='telephone'){
-  shadow(0,55,60,15,.16);polygon([[-55,25],[55,25],[69,44],[-68,44]],'#b8b0a3');polygon([[-50,42],[-43,42],[-43,76],[-50,76]],'#a59c8f');polygon([[48,42],[55,42],[55,76],[48,76]],'#a59c8f');polygon([[-36,15],[36,15],[29,28],[-29,28]],'#99958e');ctx.strokeStyle='#6e6a64';ctx.lineWidth=6;ctx.beginPath();ctx.arc(0,5,27,Math.PI*1.1,Math.PI*1.9);ctx.stroke();ctx.lineWidth=1.5;
- }
- if(o.name==='door'){
-  // An architectural doorway that is visible without a floating label.
-  polygon([[-48,-95],[48,-95],[48,77],[-48,77]],'#aaa69d','#8f8a80');polygon([[-35,-84],[35,-84],[35,77],[-35,77]],'#dedbd3');polygon([[-28,-77],[28,-77],[28,77],[-28,77]],'#c4bfb4');ctx.fillStyle='#807a70';ctx.beginPath();ctx.arc(18,2,3,0,Math.PI*2);ctx.fill();
- }
- if(active){ctx.strokeStyle='rgba(91,85,76,.65)';ctx.lineWidth=1;ctx.setLineDash([3,7]);ctx.beginPath();ctx.ellipse(0,70,Math.max(54,o.radius*.85),18,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([])}ctx.restore()}
-function drawOrb(time){visualPlayer.x+=(player.x-visualPlayer.x)*.17;visualPlayer.y+=(player.y-visualPlayer.y)*.17;const s=time/1000,x=visualPlayer.x,y=visualPlayer.y+Math.sin(s*2)*5,p=(Math.sin(s*1.6)+1)/2;
- shadow(x,visualPlayer.y+24,24,8,.15);const g=45+p*8+(near()?10:0);let gr=ctx.createRadialGradient(x,y,0,x,y,g);gr.addColorStop(0,'rgba(95,95,95,.26)');gr.addColorStop(.55,'rgba(165,165,165,.13)');gr.addColorStop(1,'rgba(200,200,200,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,g,0,Math.PI*2);ctx.fill();const r=16+p*.6;gr=ctx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'#383838');gr.addColorStop(.3,'#5d5d5d');gr.addColorStop(.65,'#a0a0a0');gr.addColorStop(1,'rgba(225,225,225,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
-function draw(time=performance.now()){if($('world').style.display==='none')return;ctx.clearRect(0,0,WIDTH,HEIGHT);room();objects.slice().sort((a,b)=>a.y-b.y).forEach(o=>furniture(o,time));drawOrb(time);$('prompt').textContent=$('room-message').style.display!=='none'?'':near()?'[ E ] examine':''}
-let archiveAnimation=0;
-function animateArchive(time){if($("world").style.display==="none"){archiveAnimation=0;return}draw(time);archiveAnimation=requestAnimationFrame(animateArchive)}
-function startArchiveAnimation(){if(!archiveAnimation)archiveAnimation=requestAnimationFrame(animateArchive)}
-function move(dx,dy){if($("world").style.display==="none"||dreamActive||$("room-message").style.display!=="none")return;player.x=Math.max(45,Math.min(WIDTH-45,player.x+dx*15));player.y=Math.max(45,Math.min(HEIGHT-45,player.y+dy*15))}
-function examine(){if($("world").style.display==="none"||dreamActive)return;if($("room-message").style.display!=="none"){closeRoomMessage();return}const o=near();if(!o)return;if(o.name==="bed"){enterDream();return}$("room-text").textContent=o.text;$("room-message").style.display="block"}
+const canvas=$("archive-canvas");
+const held=new Set();
+let dreamActive=false;
+function move(dx,dy){if(window.archive3D && !dreamActive)window.archive3D.step(dx,dy)}
+function examine(){if(dreamActive)return;if($("room-message").style.display!=="none"){closeRoomMessage();return}window.archive3D?.examine()}
 function closeRoomMessage(){$("room-message").style.display="none";canvas.focus()}
-function enterWorld(){clearInterval(timer);typing=false;$("home").style.display="none";$("game").style.display="none";$("world").style.display="flex";$("room-message").style.display="none";startArchiveAnimation();canvas.focus()}
-function returnHome(){$("world").style.display="none";$("game").style.display="none";$("home").style.display="flex";cancelAnimationFrame(archiveAnimation);archiveAnimation=0}
-const held=new Set();let lastMove=0;
-document.addEventListener("keydown",e=>{if(dreamActive){if(e.key==="Escape"){e.preventDefault();$("note-modal").classList.contains("open")?closeNote():leaveDream()}return}if($("world").style.display==="none")return;const k=e.key.toLowerCase();if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright","e","escape"].includes(k))e.preventDefault();if(k==="e")examine();else if(k==="escape")closeRoomMessage();else if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"].includes(k))held.add(k)});
+function showObjectMessage(message){$("room-text").textContent=message;$("room-message").style.display="block"}
+function enterWorld(){clearInterval(timer);typing=false;$("home").style.display="none";$("game").style.display="none";$("world").style.display="flex";$("room-message").style.display="none";window.archive3D?.start();canvas.focus()}
+function returnHome(){$("world").style.display="none";$("game").style.display="none";$("home").style.display="flex";held.clear();window.archive3D?.stop()}
+document.addEventListener("keydown",e=>{if(dreamActive){if(e.key==="Escape"){e.preventDefault();$("note-modal").classList.contains("open")?closeNote():leaveDream()}return}if($("world").style.display==="none")return;const k=e.key.toLowerCase();if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright","e","escape"].includes(k))e.preventDefault();if(k==="e")examine();else if(k==="escape")closeRoomMessage();else held.add(k)});
 document.addEventListener("keyup",e=>held.delete(e.key.toLowerCase()));window.addEventListener("blur",()=>held.clear());
-function movementLoop(time){if(time-lastMove>22&&$("world").style.display!=="none"&&!dreamActive){const dx=Number(held.has("d")||held.has("arrowright"))-Number(held.has("a")||held.has("arrowleft")),dy=Number(held.has("s")||held.has("arrowdown"))-Number(held.has("w")||held.has("arrowup"));if(dx||dy)move(dx,dy);lastMove=time}requestAnimationFrame(movementLoop)}requestAnimationFrame(movementLoop);
+/* ORIGINAL WORLD REPLACED WITH TRUE THREE-DIMENSIONAL ENVIRONMENT BELOW */
+/* WORLD_END */
 // =============================================
 // YOUR PERSONAL NOTES — ADD MORE HERE ANYTIME
 // Put a comma after each note except the last.
@@ -287,16 +217,153 @@ Saturday and Sunday all day`,
 `Do you think that Jesus, the son of a carpenter, smelt the wood of the cross and temporarily thought of home?`,
 `Hai sorry for being a bitch I need to make up for it so here I am in purgatory paying for my sins. I don’t want opps anymore and I was mean to you so truly I do apologize and I hope we can be besties again but like if u don’t want to thats coo just know I am sorry! Goodnight`
 ];
-let dreamActive=false,items=[],dreamFrame=0,lastFrame=0,openedNote=null,scrollVelocity=0;const field=$("dream-field");const random=(a,b)=>a+Math.random()*(b-a);
+let items=[],dreamFrame=0,lastFrame=0,openedNote=null,scrollVelocity=0;const field=$("dream-field");const random=(a,b)=>a+Math.random()*(b-a);
 function createFragments(){field.replaceChildren();items=[];const shuffled=[...notes].sort(()=>Math.random()-.5);shuffled.forEach((note,i)=>{const el=document.createElement("button");el.type="button";el.className="fragment"+(note.length>230?" long":"");const span=document.createElement("span");span.className="fragment-text";span.textContent=note;el.append(span);el.style.setProperty("--x",random(3,77)+"%");el.style.setProperty("--font",random(13,22)+"px");el.style.setProperty("--alpha",random(.4,.87));el.style.setProperty("--lines",note.length>230?4:note.length>100?5:7);el.onclick=()=>openNote(note);field.append(el);const item={el,y:random(-innerHeight,innerHeight*2.5)+i*46,speed:random(9,25),paused:false};items.push(item);el.addEventListener("mouseenter",()=>item.paused=true);el.addEventListener("mouseleave",()=>item.paused=false);el.style.setProperty("--y",item.y+"px")})}
 function animateDream(time){if(!dreamActive)return;const dt=Math.min((time-lastFrame)/1000||0,.05);lastFrame=time;for(const item of items){if(!item.paused&&!openedNote&&!matchMedia("(prefers-reduced-motion: reduce)").matches){item.y-=(item.speed+scrollVelocity)*dt;if(item.y<-Math.max(200,item.el.offsetHeight+60))item.y=field.clientHeight+random(30,field.clientHeight*.9);item.el.style.setProperty("--y",item.y+"px")}}scrollVelocity*=.9;dreamFrame=requestAnimationFrame(animateDream)}
-function enterDream(){if(dreamActive)return;dreamActive=true;held.clear();createFragments();$("fade").classList.add("on");setTimeout(()=>{$("dream").classList.add("active");setTimeout(()=>{$("fade").classList.remove("on");lastFrame=performance.now();dreamFrame=requestAnimationFrame(animateDream)},200)},650)}
-function leaveDream(){if(!dreamActive)return;closeNote();$("fade").classList.add("on");setTimeout(()=>{$("dream").classList.remove("active");dreamActive=false;cancelAnimationFrame(dreamFrame);setTimeout(()=>{$("fade").classList.remove("on");canvas.focus()},250)},650)}
+function enterDream(){if(dreamActive)return;dreamActive=true;held.clear();window.archive3D?.stop();createFragments();$("fade").classList.add("on");setTimeout(()=>{$("dream").classList.add("active");setTimeout(()=>{$("fade").classList.remove("on");lastFrame=performance.now();dreamFrame=requestAnimationFrame(animateDream)},200)},650)}
+function leaveDream(){if(!dreamActive)return;closeNote();$("fade").classList.add("on");setTimeout(()=>{$("dream").classList.remove("active");dreamActive=false;cancelAnimationFrame(dreamFrame);setTimeout(()=>{$("fade").classList.remove("on");canvas.focus();window.archive3D?.start()},250)},650)}
 function openNote(note){openedNote=note;$("note-body").textContent=note;$("note-modal").classList.add("open");$("note-close").focus()}
 function closeNote(){openedNote=null;$("note-modal").classList.remove("open")}
 field.addEventListener("wheel",e=>{if(!dreamActive||openedNote)return;e.preventDefault();const d=Math.max(-180,Math.min(180,e.deltaY));for(const item of items){item.y-=d*.75;item.el.style.setProperty("--y",item.y+"px")}scrollVelocity=Math.max(-90,Math.min(90,d*.25))},{passive:false});
 let touchY=null;field.addEventListener("touchstart",e=>touchY=e.touches[0]?.clientY??null,{passive:true});field.addEventListener("touchmove",e=>{if(touchY===null||openedNote)return;const y=e.touches[0].clientY,dy=y-touchY;touchY=y;for(const item of items){item.y+=dy;item.el.style.setProperty("--y",item.y+"px")}}, {passive:true});field.addEventListener("touchend",()=>touchY=null);
 $("note-modal").addEventListener("click",e=>{if(e.target===$("note-modal"))closeNote()});
+</script>
+<script type="module">
+// A real 3D world. All dimensions, camera movement, and lighting exist in 3D.
+const host=document.getElementById('archive-canvas');
+const prompt=document.getElementById('prompt');
+try {
+ const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js');
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0xe8e4da);scene.fog=new THREE.FogExp2(0xe8e4da,.012);
+ const camera=new THREE.PerspectiveCamera(57,1,.08,220);
+ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ host.appendChild(renderer.domElement);
+ const mat=(hex,roughness=1)=>new THREE.MeshStandardMaterial({color:hex,roughness});
+ const stone=mat(0xdedbd1),ivory=mat(0xedeae2),plaster=mat(0xe5e1d7),floorMat=mat(0xcac6bb),dark=mat(0x67635d),wood=mat(0xaca496),linen=mat(0xe9e7e0),glass=mat(0x9eaaa8,.2);
+ function box(w,h,d,x,y,z,m,shadow=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;scene.add(o);return o}
+ function cylinder(rt,rb,h,x,y,z,m,n=48){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
+ function sphere(r,x,y,z,m){const o=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),m);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o}
+ // Monumental hall, continuous corridors, and side alcoves.
+ box(42,.28,67,0,-.17,-17,floorMat,false);
+ box(.6,16,67,-21,8,-17,plaster,false);box(.6,16,67,21,8,-17,plaster,false);
+ box(42,16,.65,0,8,-50,ivory,false);
+ // Alternating structural piers give real parallax as the camera travels.
+ for(const z of [6,-7,-20,-33,-46]){
+  for(const side of [-1,1]){
+   box(2.1,13,2.2,side*18.6,6.5,z,stone);
+   box(3.2,.35,3.1,side*18.6,13.1,z,ivory);
+   box(2.8,.45,2.8,side*18.6,.23,z,stone);
+  }
+ }
+ // A sequence of towering arches: genuine geometry, not painted shapes.
+ function arch(z,span=12,height=11){
+  const x=span/2;
+  box(1.35,height-3,1.4,-x,(height-3)/2,z,ivory);
+  box(1.35,height-3,1.4,x,(height-3)/2,z,ivory);
+  const curve=new THREE.Shape();curve.absarc(0,0,x+1.1,0,Math.PI,false);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(x+.38,.75,10,70,Math.PI),ivory);
+  ring.position.set(0,height-3,z);ring.rotation.z=0;ring.castShadow=true;scene.add(ring);
+  // cap above opening, separate from passage
+  box(17,1.1,1.5,0,height+2.5,z,ivory);
+ }
+ for(const z of [-12,-26,-40])arch(z);
+ // Openings along the sides create pockets of shadow and shafts of light.
+ for(const z of [-3,-16,-29,-42]){
+  for(const side of [-1,1]){
+   const x=side*20.5;
+   box(.3,1.2,6,x,10.7,z,stone,false);
+   box(.3,1.2,6,x,2.3,z,stone,false);
+  }
+ }
+ // Far gallery niche and luminous backdrop.
+ box(11,9,.4,0,5,-49.6,mat(0xc8c5bc),false);
+ box(7,7,.1,0,5,-49.3,mat(0xf4f1e8),false);
+ // Ground seams and softly contrasting inlaid stone lines.
+ const seam=mat(0xbeb9ae);
+ for(let z=12;z>=-49;z-=7)box(42,.015,.045,0,.006,z,seam,false);
+ for(const x of [-13,0,13])box(.045,.015,67,x,.006,-17,seam,false);
+ // Real spatial furniture. Objects are deliberately far apart.
+ const items=[];
+ const add=(name,x,z,r,text)=>items.push({name,x,z,r,text});
+ // Low bed in a quiet side bay.
+ box(6,.7,3.6,11,.55,-12,wood);box(5.8,.55,3.45,11,1.06,-12,linen);
+ box(6,2.1,.24,11,1.2,-14,wood);
+ for(const x of [9.7,11.7])box(1.45,.24,.85,x,1.48,-13.2,mat(0xf8f6ef));
+ add('bed',11,-10.1,3.7,'A place to rest.');
+ // Desk and actual upright monitor.
+ box(5,.18,2.25,-11,1.55,-14,wood);
+ for(const x of [-13,-9])for(const z of [-14.8,-13.1])box(.17,1.5,.17,x,.77,z,dark);
+ box(2.35,1.5,.15,-11,2.55,-14.3,dark);
+ box(2.12,1.28,.025,-11,2.55,-14.19,mat(0xaab0ab,.35));
+ box(.14,.55,.14,-11,1.78,-14.3,dark);box(.9,.08,.5,-11,1.58,-14.3,dark);
+ add('computer',-11,-12,3.6,'A computer, waiting quietly on the desk.');
+ // Bookcase built into the wall.
+ box(4.4,6.3,.75,-17,3.15,-28,wood);
+ for(let i=0;i<5;i++){box(4.2,.14,.84,-17,.65+i*1.25,-27.96,stone);for(let j=0;j<9;j++){
+ const h=.65+((i*7+j*3)%5)*.09;box(.27,h,.53,-18.7+j*.42,.83+i*1.25+h/2,-27.94,mat([0x9f9a90,0xc7c0b3,0xaaa598][(i+j)%3]));}}
+ add('books',-15.6,-27.1,3.2,'A bookshelf, full of things collected over time.');
+ // Map, replacing the globe: framed wall map with geographic-looking contours.
+ box(5.2,3.4,.18,16.7,4.2,-29,wood);
+ box(4.75,3.02,.19,16.7,4.2,-28.86,mat(0xd7d0b9));
+ const mapCanvas=document.createElement('canvas');mapCanvas.width=900;mapCanvas.height=550;
+ const g=mapCanvas.getContext('2d');g.fillStyle='#d9d1bc';g.fillRect(0,0,900,550);
+ g.strokeStyle='#a4a08e';g.lineWidth=2;for(let x=50;x<900;x+=90){g.beginPath();g.moveTo(x,0);g.lineTo(x,550);g.stroke()}for(let y=45;y<550;y+=85){g.beginPath();g.moveTo(0,y);g.lineTo(900,y);g.stroke()}
+ g.fillStyle='#a3ab9a';g.strokeStyle='#838d80';g.lineWidth=3;
+ for(const poly of [[[80,90],[220,58],[315,110],[287,175],[335,215],[240,275],[188,400],[125,350],[140,225]],[[440,70],[610,60],[770,110],[820,220],[720,280],[690,410],[570,450],[510,350],[450,270]],[[350,340],[420,310],[460,385],[430,500],[385,470]]]){g.beginPath();poly.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();g.stroke()}
+ const mapTexture=new THREE.CanvasTexture(mapCanvas);mapTexture.colorSpace=THREE.SRGBColorSpace;
+ const mapMesh=new THREE.Mesh(new THREE.PlaneGeometry(4.75,3.02),new THREE.MeshBasicMaterial({map:mapTexture}));mapMesh.position.set(16.7,4.2,-28.72);scene.add(mapMesh);
+ add('map',15.6,-27.5,3.2,'A map, marked with places still to be explored.');
+ // Telephone on a plinth.
+ cylinder(.75,.85,1.3,-9,.65,-38,stone);
+ box(.9,.17,.45,-9,1.42,-38,dark);const receiver=new THREE.Mesh(new THREE.TorusGeometry(.34,.1,8,22,Math.PI),dark);receiver.position.set(-9,1.62,-38);receiver.rotation.x=Math.PI/2;scene.add(receiver);
+ add('telephone',-9,-37,2.8,'An old telephone.');
+ // Doorway at the distant end, dark but approachable.
+ box(4.4,7,.32,0,3.5,-49.05,dark);box(3.5,6.3,.34,0,3.2,-48.78,mat(0xbeb9ae));
+ sphere(.1,1.3,3.1,-48.54,dark);
+ add('door',0,-46.5,3.6,'A doorway. Nothing beyond it, for now.');
+ // Gentle atmospheric light; brighter along the route.
+ scene.add(new THREE.HemisphereLight(0xfaf8f0,0xa39e91,2.0));
+ const sun=new THREE.DirectionalLight(0xfff6e7,3.2);sun.position.set(-14,24,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-45;sun.shadow.camera.right=45;sun.shadow.camera.top=45;sun.shadow.camera.bottom=-55;sun.shadow.bias=-.0005;scene.add(sun);
+ for(const z of [3,-15,-32,-47]){const light=new THREE.PointLight(0xfff7e8,28,20,2);light.position.set(0,11,z);scene.add(light)}
+ // Floating player, with silver halo and a shadow grounded in the room.
+ const player=new THREE.Group();scene.add(player);
+ const orbMaterial=new THREE.MeshPhysicalMaterial({color:0x505050,metalness:.28,roughness:.27,transparent:true,opacity:.96});
+ const orb=new THREE.Mesh(new THREE.SphereGeometry(.43,32,24),orbMaterial);player.add(orb);
+ const halo=new THREE.Mesh(new THREE.SphereGeometry(.67,24,16),new THREE.MeshBasicMaterial({color:0xbdbdbd,transparent:true,opacity:.12,depthWrite:false}));player.add(halo);
+ const glow=new THREE.PointLight(0xd4d2cc,3,4);player.add(glow);
+ const orbShadow=new THREE.Mesh(new THREE.CircleGeometry(.55,32),new THREE.MeshBasicMaterial({color:0x77736d,transparent:true,opacity:.16,depthWrite:false}));orbShadow.rotation.x=-Math.PI/2;scene.add(orbShadow);
+ const pos=new THREE.Vector3(0,0,8);let targetAngle=0,active=false,last=performance.now(),elapsed=0;
+ const camGoal=new THREE.Vector3(),lookGoal=new THREE.Vector3(),lookAt=new THREE.Vector3(0,1,-4);
+ function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ const observer=new ResizeObserver(resize);observer.observe(host);resize();
+ function nearest(){let nearest=null,d=Infinity;for(const it of items){const t=Math.hypot(pos.x-it.x,pos.z-it.z);if(t<it.r&&t<d){nearest=it;d=t}}return nearest}
+ function step(dx,dy){const len=Math.hypot(dx,dy)||1;pos.x=THREE.MathUtils.clamp(pos.x+dx/len*.35,-18.1,18.1);pos.z=THREE.MathUtils.clamp(pos.z+dy/len*.35,-47.3,12);if(dx||dy)targetAngle=Math.atan2(dx,-dy)}
+ function examine(){const item=nearest();if(!item)return;if(item.name==='bed'){window.enterDream();return}window.showObjectMessage(item.text)}
+ function tick(now){requestAnimationFrame(tick);const dt=Math.min((now-last)/1000,.06);last=now;if(!active)return;elapsed+=dt;
+ if(!window.dreamActive && document.getElementById('room-message').style.display==='none'){
+ const dx=Number(held.has('d')||held.has('arrowright'))-Number(held.has('a')||held.has('arrowleft'));
+ const dz=Number(held.has('s')||held.has('arrowdown'))-Number(held.has('w')||held.has('arrowup'));
+ if(dx||dz){const len=Math.hypot(dx,dz);pos.x=THREE.MathUtils.clamp(pos.x+dx/len*dt*5,-18.1,18.1);pos.z=THREE.MathUtils.clamp(pos.z+dz/len*dt*5,-47.3,12);targetAngle=Math.atan2(dx,-dz)}
+ }
+ player.position.set(pos.x,1.55+Math.sin(elapsed*2.2)*.12,pos.z);player.rotation.y=THREE.MathUtils.lerp(player.rotation.y,targetAngle,.055);
+ orbShadow.position.set(pos.x,.017,pos.z);
+ // Smooth, cinematic follow camera: world parallax changes continuously.
+ const sideShift=THREE.MathUtils.clamp(pos.x*.19,-2.6,2.6);
+ camGoal.set(pos.x+sideShift+5.8,7.8,pos.z+11.8);
+ camera.position.lerp(camGoal,1-Math.exp(-dt*2.5));
+ lookGoal.set(pos.x,1.8,pos.z-4.7);lookAt.lerp(lookGoal,1-Math.exp(-dt*3));camera.lookAt(lookAt);
+ prompt.textContent=document.getElementById('room-message').style.display==='none'&&nearest()?'[ E ] examine':'';
+ renderer.render(scene,camera);
+ }
+ requestAnimationFrame(tick);
+ window.archive3D={start(){active=true;resize();},stop(){active=false;},step,examine};
+ if(document.getElementById('world').style.display!=='none')window.archive3D.start();
+} catch(err) {
+ console.error(err);host.innerHTML='<div style="padding:40px;text-align:center;line-height:1.7">The 3D world could not load. Please check your internet connection and refresh the page.<br><small>The world requires WebGL and Three.js.</small></div>';
+}
 </script>
 </body>
 </html>
