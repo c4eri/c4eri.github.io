@@ -232,6 +232,7 @@ $("note-modal").addEventListener("click",e=>{if(e.target===$("note-modal"))close
 const host=document.getElementById('archive-canvas'),prompt=document.getElementById('prompt');
 try {
 const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js');
+const {Reflector}=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/objects/Reflector.js');
 const scene=new THREE.Scene();scene.background=new THREE.Color('#d6d3cc');scene.fog=new THREE.FogExp2('#d6d3cc',.013);
 const camera=new THREE.PerspectiveCamera(53,1,.1,240);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance',alpha:false});
@@ -243,16 +244,40 @@ const material=(color,roughness=.9,metalness=0)=>new THREE.MeshStandardMaterial(
 const white=material('#eeeae2'),plaster=material('#e5e1d9'),stone=material('#d5d0c7',.72),trim=material('#b6afa5'),shadow=material('#8e8984'),ink=material('#373737'),gold=material('#afa89c',.5,.28);
 const luminous=new THREE.MeshBasicMaterial({color:'#f8f7f0'});
 function noiseTexture(base,seed){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,512,512);let n=seed;const r=()=>{n=(1664525*n+1013904223)>>>0;return n/4294967296};for(let i=0;i<39000;i++){let v=r()>.5?'255,255,255':'70,65,60';g.fillStyle=`rgba(${v},${r()*.065})`;g.fillRect(r()*512,r()*512,1+r()*3,1+r()*3)}for(let i=0;i<18;i++){let y=r()*512;g.beginPath();g.strokeStyle='rgba(95,89,81,.035)';g.moveTo(0,y);g.bezierCurveTo(130,y+r()*30,300,y-r()*30,512,y+r()*14);g.stroke()}let t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
-const floorTex=noiseTexture('#d1cdc4',53);floorTex.repeat.set(6,10);const floorMat=new THREE.MeshStandardMaterial({map:floorTex,roughness:.29,metalness:.09});
+const floorTex=noiseTexture('#d1cdc4',53);floorTex.repeat.set(6,10);const floorMat=new THREE.MeshPhysicalMaterial({map:floorTex,roughness:.12,metalness:.18,clearcoat:1,clearcoatRoughness:.08,transparent:true,opacity:.36,depthWrite:false});
 const plasterTex=noiseTexture('#e9e5dc',17);plasterTex.repeat.set(4,3);const wallMat=new THREE.MeshStandardMaterial({map:plasterTex,roughness:.94});
 function mesh(geo,mat,x=0,y=0,z=0,cast=true){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;scene.add(m);return m}
 function box(w,h,d,x,y,z,mat=white,cast=true){return mesh(new THREE.BoxGeometry(w,h,d),mat,x,y,z,cast)}
 function plane(w,h,x,y,z,mat,rot=0){const o=mesh(new THREE.PlaneGeometry(w,h),mat,x,y,z,false);o.rotation.y=rot;return o}
 function line(points,color,opacity=.2){const g=new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(...p)));const m=new THREE.Line(g,new THREE.LineBasicMaterial({color,transparent:true,opacity}));scene.add(m);return m}
 function cylinder(top,bottom,h,x,y,z,mat,n=56){return mesh(new THREE.CylinderGeometry(top,bottom,h,n),mat,x,y,z)}
-function archWall(z,width=28,height=15,opening=8,top=9,depth=1.4){const shape=new THREE.Shape();shape.moveTo(-width/2,0);shape.lineTo(width/2,0);shape.lineTo(width/2,height);shape.lineTo(-width/2,height);shape.closePath();const hole=new THREE.Path();const r=opening/2,shoulder=top-r;hole.moveTo(-r,-.5);hole.lineTo(r,-.5);hole.lineTo(r,shoulder);hole.absarc(0,shoulder,r,0,Math.PI,false);hole.lineTo(-r,-.5);shape.holes.push(hole);const geo=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelThickness:.12,bevelSize:.12,bevelSegments:3,curveSegments:32});geo.computeVertexNormals();mesh(geo,wallMat,0,0,z);const curve=new THREE.CatmullRomCurve3(Array.from({length:37},(_,i)=>{let a=Math.PI*i/36;return new THREE.Vector3(Math.cos(a)*r,shoulder+Math.sin(a)*r,z+depth+.16)}));mesh(new THREE.TubeGeometry(curve,80,.09,8,false),trim,0,0,0,false);}
+function archWall(z,width=28,height=15,opening=8,top=9,depth=1.4){
+ // Construct the arch as solid masonry on either side and ABOVE a real, empty opening.
+ // This avoids winding-direction errors in extruded Shape holes, which previously
+ // made the arch appear outlined while a solid wall blocked the passage.
+ const r=opening/2, shoulder=top-r, sideWidth=(width-opening)/2;
+ box(sideWidth,height,depth,-(opening+sideWidth)/2,height/2,z+depth/2,wallMat);
+ box(sideWidth,height,depth,(opening+sideWidth)/2,height/2,z+depth/2,wallMat);
+ const topShape=new THREE.Shape();
+ topShape.moveTo(-r,shoulder);
+ topShape.lineTo(-r,height);
+ topShape.lineTo(r,height);
+ topShape.lineTo(r,shoulder);
+ // The underside of the stone lintel is a true semicircular arch.
+ topShape.absarc(0,shoulder,r,0,Math.PI,false);
+ topShape.closePath();
+ const upper=mesh(new THREE.ExtrudeGeometry(topShape,{depth,bevelEnabled:false,curveSegments:48}),wallMat,0,0,z,false);
+ upper.castShadow=true;
+ const arcPts=Array.from({length:49},(_,i)=>{const a=Math.PI*i/48;return new THREE.Vector3(Math.cos(a)*r,shoulder+Math.sin(a)*r,z+depth+.025)});
+ mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcPts),72,.075,7,false),trim,0,0,0,false);
+}
 // The museum is organized as a sequence of walkable halls, not a bedroom.
-box(36,.35,104,0,-.22,-29,floorMat,false);box(36,.32,104,0,16.6,-29,wallMat,false);
+// Planar reflection makes the stone floor reflect the arches and installations.
+const mirror=new Reflector(new THREE.PlaneGeometry(36,104),{clipBias:.003,textureWidth:1024,textureHeight:1024,color:0xb9b6b0});
+mirror.rotation.x=-Math.PI/2;mirror.position.set(0,-.035,-29);scene.add(mirror);
+const floorSurface=box(36,.025,104,0,-.014,-29,floorMat,false);
+floorSurface.renderOrder=1;
+box(36,.32,104,0,16.6,-29,wallMat,false);
 for(const x of [-18,18])box(.8,16.5,104,x,8,-29,wallMat,false);
 box(36,16.5,.9,0,8,-81,wallMat,false);box(36,16.5,.9,0,8,23,wallMat,false);
 // A procession of physically cut-through vaulted walls; each doorway is a real opening.
@@ -305,20 +330,30 @@ const particles=new Float32Array(350*3);for(let i=0;i<350;i++){particles[i*3]=(r
 // Translucent camera-facing orb, not a hard-edged sphere.
 const oc=document.createElement('canvas');oc.width=oc.height=256;const og=oc.getContext('2d');let gr=og.createRadialGradient(128,128,2,128,128,127);for(const [t,c] of [[0,'rgba(38,39,41,1)'],[.19,'rgba(50,51,53,.98)'],[.39,'rgba(100,101,103,.85)'],[.58,'rgba(170,171,173,.43)'],[.78,'rgba(194,196,198,.13)'],[1,'rgba(210,212,215,0)']])gr.addColorStop(t,c);og.fillStyle=gr;og.fillRect(0,0,256,256);const ot=new THREE.CanvasTexture(oc);ot.colorSpace=THREE.SRGBColorSpace;const orb=new THREE.Sprite(new THREE.SpriteMaterial({map:ot,transparent:true,depthWrite:false}));orb.scale.set(1.85,1.85,1);orb.renderOrder=10;scene.add(orb);
 const playerShadow=mesh(new THREE.CircleGeometry(.55,40),new THREE.MeshBasicMaterial({color:'#6b6965',transparent:true,opacity:.13,depthWrite:false}),0,.025,8,false);playerShadow.rotation.x=-Math.PI/2;
-const pos=new THREE.Vector3(0,0,17);let active=false,last=performance.now(),time=0;const goal=new THREE.Vector3(),focus=new THREE.Vector3(0,2,0),aim=new THREE.Vector3();
+const pos=new THREE.Vector3(0,0,10);let active=false,last=performance.now(),time=0;const goal=new THREE.Vector3(),focus=new THREE.Vector3(0,2,0),aim=new THREE.Vector3();
 const exhibits=[{x:0,z:-14,r:6.2,action:'thoughts'},{x:-12,z:-39,r:5.5,text:'A corridor for writing. This collection is still being assembled.'},{x:12,z:-60,r:6,text:'An art collection. Paintings and personal reflections will live here.'},{x:12,z:-7,r:6,text:'A map of places, memories, and possibilities. More to come.'},{x:0,z:-74,r:5.2,text:'Beyond this threshold, more of the archive is waiting to be made.'}];
 function nearest(){let best=null,d=Infinity;for(const e of exhibits){const a=Math.hypot(pos.x-e.x,pos.z-e.z);if(a<e.r&&a<d){best=e;d=a}}return best}
-function step(dx,dz){if(!active||window.dreamActive||document.getElementById('room-message').style.display!=='none')return;let l=Math.hypot(dx,dz)||1;pos.x=THREE.MathUtils.clamp(pos.x+dx/l*.48,-15.8,15.8);pos.z=THREE.MathUtils.clamp(pos.z+dz/l*.48,-76,19)}
+const archZ=[12,-7,-26,-45,-64];
+function tryMove(dx,dz){
+ const nx=THREE.MathUtils.clamp(pos.x+dx,-16.55,16.55);
+ const nz=THREE.MathUtils.clamp(pos.z+dz,-78.6,20.3);
+ // Solid arch jambs: pass only through the actual 12-unit-wide doorway.
+ const blocked=archZ.some(z=>Math.abs(nz-(z+.55))<1.05 && Math.abs(nx)>5.55);
+ if(!blocked){pos.x=nx;pos.z=nz;return}
+ // Slide along the wall rather than walking through it.
+ if(Math.abs(pos.z-(archZ.find(z=>Math.abs(nz-(z+.55))<1.05)+.55))>=1.05)pos.x=nx;
+}
+function step(dx,dz){if(!active||window.dreamActive||document.getElementById('room-message').style.display!=='none')return;let l=Math.hypot(dx,dz)||1;tryMove(dx/l*.48,dz/l*.48)}
 function examine(){let e=nearest();if(!e)return;if(e.action==='thoughts')window.enterDream();else window.showObjectMessage(e.text)}
 function resize(){let w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
-new ResizeObserver(resize).observe(host);resize();camera.position.set(7,7,28);camera.lookAt(0,3,8);
+new ResizeObserver(resize).observe(host);resize();camera.position.set(5.2,6.5,18.5);camera.lookAt(0,3,4);
 function tick(now){requestAnimationFrame(tick);const dt=Math.min((now-last)/1000,.06);last=now;if(!active)return;time+=dt;
-if(!window.dreamActive&&document.getElementById('room-message').style.display==='none'){const dx=Number(held.has('d')||held.has('arrowright'))-Number(held.has('a')||held.has('arrowleft'));const dz=Number(held.has('s')||held.has('arrowdown'))-Number(held.has('w')||held.has('arrowup'));if(dx||dz){let l=Math.hypot(dx,dz);pos.x=THREE.MathUtils.clamp(pos.x+dx/l*dt*5.8,-15.8,15.8);pos.z=THREE.MathUtils.clamp(pos.z+dz/l*dt*5.8,-76,19)}}
+if(!window.dreamActive&&document.getElementById('room-message').style.display==='none'){const dx=Number(held.has('d')||held.has('arrowright'))-Number(held.has('a')||held.has('arrowleft'));const dz=Number(held.has('s')||held.has('arrowdown'))-Number(held.has('w')||held.has('arrowup'));if(dx||dz){let l=Math.hypot(dx,dz);tryMove(dx/l*dt*5.8,dz/l*dt*5.8)}}
 orb.position.set(pos.x,1.8+Math.sin(time*1.8)*.15,pos.z);orb.scale.setScalar(1.83+Math.sin(time*1.6)*.08);playerShadow.position.x=pos.x;playerShadow.position.z=pos.z;
 for(const s of sheets){s.paper.position.y=s.y+Math.sin(time*.42+s.phase)*.11;s.paper.rotation.y+=dt*.025}
 installation.rotation.y=Math.sin(time*.16)*.09;ring.rotation.z=time*.025;dust.rotation.y=Math.sin(time*.03)*.015;
 // The camera tracks the orb but continually reveals perspective and parallax.
-goal.set(pos.x+6.6+Math.sin(pos.z*.08)*1.5,7.1,pos.z+12.8);camera.position.lerp(goal,1-Math.exp(-dt*2.3));aim.set(pos.x,2.8,pos.z-6.2);focus.lerp(aim,1-Math.exp(-dt*2.7));camera.lookAt(focus);
+goal.set(pos.x+4.6+Math.sin(pos.z*.08)*.8,6.6,pos.z+8.1);camera.position.lerp(goal,1-Math.exp(-dt*2.3));aim.set(pos.x,2.8,pos.z-5.2);focus.lerp(aim,1-Math.exp(-dt*2.7));camera.lookAt(focus);
 prompt.textContent=document.getElementById('room-message').style.display==='none'&&nearest()?'[ E ] examine':'';renderer.render(scene,camera)}requestAnimationFrame(tick);
 window.archive3D={start(){active=true;resize()},stop(){active=false},step,examine};if(document.getElementById('world').style.display!=='none')window.archive3D.start();
 }catch(err){console.error(err);host.innerHTML='<div style="padding:35px;text-align:center;line-height:1.8">The museum could not load. Please check your internet connection and refresh.<br><small>WebGL and Three.js are required.</small></div>'}
