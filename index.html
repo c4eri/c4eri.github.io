@@ -5,7 +5,7 @@
 <title>c4eri — an interactive personal archive</title>
 <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f7f7f2;--ink:#363633;--muted:#85857e;--line:#b9b9b1}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inconsolata,monospace}button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--ink);padding:10px 20px}button:hover{background:var(--ink);color:var(--paper)}.screen{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:16px}h1{font-weight:400;font-size:clamp(46px,8vw,62px);letter-spacing:5px;margin:0}.subtitle{font-size:13px;letter-spacing:2px;margin:0 0 24px}.orb-intro-wrap{height:120px;width:120px;display:grid;place-items:center}.orb-intro{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#444 0%,#666 30%,#aaa 65%,#ddd0 100%);box-shadow:0 0 15px 7px #9994;animation:bob 3.3s ease-in-out infinite,pulse 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px)}}@keyframes pulse{50%{box-shadow:0 0 22px 11px #9995}}.skip{position:fixed;top:20px;right:20px;border:0}.dialogue{width:min(500px,100%);min-height:140px;padding:25px;border:1px solid var(--ink);text-align:left;line-height:1.6;cursor:pointer}.choices{width:min(500px,100%);display:flex;align-items:flex-end;flex-direction:column;gap:8px}.choices button{padding:8px 12px}#world{padding:0;gap:0;justify-content:space-between}.archive-header{width:100%;padding:26px 35px 8px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:1.5px}.archive-header button{border:0;padding:5px}.archive-header button:hover{background:none;color:var(--ink)}.archive-stage{width:min(1100px,100%);flex:1;display:grid;place-items:center;padding:0 15px;min-height:280px}#archive-canvas{width:100%;height:min(72vh,680px);min-height:380px;display:block;outline:none;overflow:hidden;background:#e9e5db;position:relative}#archive-canvas canvas{display:block;width:100%;height:100%}.archive-footer{min-height:105px;padding:10px 20px 26px;display:flex;align-items:center;flex-direction:column;gap:10px}#prompt{min-height:22px;font-size:14px;letter-spacing:1px}.instructions{font-size:12px;letter-spacing:1px;color:var(--muted)}.touch-controls{display:none;grid-template-columns:repeat(3,44px);gap:5px}.touch-controls button{width:44px;height:40px;padding:0}.object-message{position:fixed;z-index:5;bottom:100px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 40px));padding:24px;background:#f7f7f2fa;border:1px solid var(--line);box-shadow:0 12px 50px #3331;text-align:left;line-height:1.6}.object-message button{margin-top:16px;padding:7px 13px;font-size:12px}#dream{position:fixed;inset:0;z-index:10;background:var(--paper);visibility:hidden;opacity:0;transition:opacity 1s,visibility 1s;overflow:hidden}#dream.active{visibility:visible;opacity:1}#dream:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 20%,#8882 100%)}#dream-field{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}.fragment{position:absolute;top:0;left:var(--x);transform:translate3d(0,var(--y),0);font:inherit;font-size:var(--font);line-height:1.5;white-space:pre-line;text-align:left;max-width:min(46vw,470px);min-width:95px;width:max-content;border:0;padding:14px 18px;background:transparent;color:var(--ink);opacity:var(--alpha)}.fragment.long{max-width:min(35vw,360px)}.fragment:hover,.fragment:focus-visible{opacity:1!important;outline:1px solid #aaa69e;background:#f7f7f2!important;z-index:8!important;box-shadow:0 8px 35px #4442;filter:none!important}.fragment:hover .fragment-text,.fragment:focus-visible .fragment-text{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;white-space:pre-wrap!important;color:#363633!important;max-height:55vh;overflow-y:auto!important}.fragment-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines);overflow:hidden;white-space:pre-line}#dream-exit{position:absolute;right:25px;top:22px;z-index:12;background:var(--paper);border:0;font-size:13px;letter-spacing:2px}#note-modal{position:absolute;inset:0;z-index:13;display:none;align-items:center;justify-content:center;padding:24px;background:#f7f7f2ed}#note-modal.open{display:flex}#note-card{width:min(600px,100%);max-height:78vh;overflow:auto;padding:30px;border:1px solid var(--line);background:var(--paper);text-align:left;box-shadow:0 12px 45px #4442}#note-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.7}#note-close{float:right;border:0;padding:3px 8px;margin:-12px -12px 15px 15px}#fade{position:fixed;inset:0;z-index:20;pointer-events:none;background:var(--paper);opacity:0;transition:opacity .65s}#fade.on{opacity:1;pointer-events:auto}@media(max-width:700px){.archive-header{padding:20px 18px 5px;font-size:10px}.touch-controls{display:grid}.archive-footer{padding-bottom:15px}.instructions{font-size:10px}.fragment{max-width:65vw}.fragment.long{max-width:58vw}}@media(prefers-reduced-motion:reduce){.orb-intro{animation:none}#dream,#fade{transition:none}}
+:root{--paper:#f7f7f2;--ink:#363633;--muted:#85857e;--line:#b9b9b1}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inconsolata,monospace}button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--ink);padding:10px 20px}button:hover{background:var(--ink);color:var(--paper)}.screen{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:16px}h1{font-weight:400;font-size:clamp(46px,8vw,62px);letter-spacing:5px;margin:0}.subtitle{font-size:13px;letter-spacing:2px;margin:0 0 24px}.orb-intro-wrap{height:120px;width:120px;display:grid;place-items:center}.orb-intro{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#444 0%,#666 30%,#aaa 65%,#ddd0 100%);box-shadow:0 0 15px 7px #9994;animation:bob 3.3s ease-in-out infinite,pulse 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px)}}@keyframes pulse{50%{box-shadow:0 0 22px 11px #9995}}.skip{position:fixed;top:20px;right:20px;border:0}.dialogue{width:min(500px,100%);min-height:140px;padding:25px;border:1px solid var(--ink);text-align:left;line-height:1.6;cursor:pointer}.choices{width:min(500px,100%);display:flex;align-items:flex-end;flex-direction:column;gap:8px}.choices button{padding:8px 12px}#world{padding:0;gap:0;justify-content:space-between}.archive-header{width:100%;padding:26px 35px 8px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:1.5px}.archive-header button{border:0;padding:5px}.archive-header button:hover{background:none;color:var(--ink)}.archive-stage{width:min(1100px,100%);flex:1;display:grid;place-items:center;padding:0 15px;min-height:280px}#archive-canvas{width:100%;height:min(72vh,680px);min-height:380px;display:block;outline:none;overflow:hidden;background:#e9e5db;position:relative}#archive-canvas canvas{display:block;width:100%;height:100%}.archive-footer{min-height:105px;padding:10px 20px 26px;display:flex;align-items:center;flex-direction:column;gap:10px}#prompt{min-height:22px;font-size:14px;letter-spacing:1px}.instructions{font-size:12px;letter-spacing:1px;color:var(--muted)}.touch-controls{display:none;grid-template-columns:repeat(3,44px);gap:5px}.touch-controls button{width:44px;height:40px;padding:0}.object-message{position:fixed;z-index:5;bottom:100px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 40px));padding:24px;background:#f7f7f2fa;border:1px solid var(--line);box-shadow:0 12px 50px #3331;text-align:left;line-height:1.6}.object-message button{margin-top:16px;padding:7px 13px;font-size:12px}#dream{position:fixed;inset:0;z-index:10;background:var(--paper);visibility:hidden;opacity:0;transition:opacity 1s,visibility 1s;overflow:hidden}#dream.active{visibility:visible;opacity:1}#dream:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 20%,#8882 100%)}#dream-field{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}.fragment{position:absolute;top:0;left:var(--x);transform:translate3d(0,var(--y),0);font:inherit;font-size:var(--font);line-height:1.5;white-space:pre-line;text-align:left;max-width:min(46vw,470px);min-width:95px;width:max-content;border:0;padding:14px 18px;background:transparent;color:var(--ink);opacity:var(--alpha)}.fragment.long{max-width:min(35vw,360px)}.fragment:hover,.fragment:focus-visible{opacity:1!important;outline:1px solid #aaa69e;background:#f7f7f2!important;z-index:8!important;box-shadow:0 8px 35px #4442;filter:none!important}.fragment:hover .fragment-text,.fragment:focus-visible .fragment-text{display:block!important;-webkit-line-clamp:unset!important;white-space:pre-wrap!important;color:#363633!important;max-height:55vh;overflow-y:auto!important}.fragment-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines);overflow:hidden;white-space:pre-line}#dream-exit{position:absolute;right:25px;top:22px;z-index:12;background:var(--paper);border:0;font-size:13px;letter-spacing:2px}#note-modal{position:absolute;inset:0;z-index:13;display:none;align-items:center;justify-content:center;padding:24px;background:#f7f7f2ed}#note-modal.open{display:flex}#note-card{width:min(600px,100%);max-height:78vh;overflow:auto;padding:30px;border:1px solid var(--line);background:var(--paper);text-align:left;box-shadow:0 12px 45px #4442}#note-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.7}#note-close{float:right;border:0;padding:3px 8px;margin:-12px -12px 15px 15px}#fade{position:fixed;inset:0;z-index:20;pointer-events:none;background:var(--paper);opacity:0;transition:opacity .65s}#fade.on{opacity:1;pointer-events:auto}@media(max-width:700px){.archive-header{padding:20px 18px 5px;font-size:10px}.touch-controls{display:grid}.archive-footer{padding-bottom:15px}.instructions{font-size:10px}.fragment{max-width:65vw}.fragment.long{max-width:58vw}}@media(prefers-reduced-motion:reduce){.orb-intro{animation:none}#dream,#fade{transition:none}}
 </style>
 </head>
 <body>
@@ -229,175 +229,99 @@ let touchY=null;field.addEventListener("touchstart",e=>touchY=e.touches[0]?.clie
 $("note-modal").addEventListener("click",e=>{if(e.target===$("note-modal"))closeNote()});
 </script>
 <script type="module">
-// A real 3D world. All dimensions, camera movement, and lighting exist in 3D.
-const host=document.getElementById('archive-canvas');
-const prompt=document.getElementById('prompt');
+const host=document.getElementById('archive-canvas'),prompt=document.getElementById('prompt');
 try {
- const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js');
- const scene=new THREE.Scene();scene.background=new THREE.Color(0xe8e4da);scene.fog=new THREE.FogExp2(0xe8e4da,.018);
- const camera=new THREE.PerspectiveCamera(57,1,.08,220);
- const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- host.appendChild(renderer.domElement);
- const mat=(hex,roughness=1)=>new THREE.MeshStandardMaterial({color:hex,roughness});
- // Deterministic procedural stone: fine-grain variation without stock images.
- function stoneTexture(base,seed=1){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,256,256);let v=seed;const rnd=()=>{v=(v*1664525+1013904223)>>>0;return v/4294967296};for(let i=0;i<11000;i++){const x=rnd()*256,y=rnd()*256;g.fillStyle=rnd()>.5?'rgba(255,255,255,.035)':'rgba(60,54,46,.026)';g.fillRect(x,y,1+rnd()*3,1+rnd()*3)}for(let i=0;i<13;i++){g.beginPath();g.strokeStyle='rgba(95,86,72,.018)';g.lineWidth=.5+rnd()*1.2;let y=rnd()*256;g.moveTo(0,y);g.bezierCurveTo(80,y+rnd()*13,170,y-rnd()*13,256,y+rnd()*8);g.stroke()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);return t}
- const plasterTex=stoneTexture('#e7e3d9',11),floorTex=stoneTexture('#d6d0c4',29),stoneTex=stoneTexture('#e0dbd0',47);
- plasterTex.repeat.set(4,8);floorTex.repeat.set(7,13);stoneTex.repeat.set(2,5);
+const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#d6d3cc');scene.fog=new THREE.FogExp2('#d6d3cc',.013);
+const camera=new THREE.PerspectiveCamera(53,1,.1,240);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance',alpha:false});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.27;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+host.appendChild(renderer.domElement);
+const material=(color,roughness=.9,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const white=material('#eeeae2'),plaster=material('#e5e1d9'),stone=material('#d5d0c7',.72),trim=material('#b6afa5'),shadow=material('#8e8984'),ink=material('#373737'),gold=material('#afa89c',.5,.28);
+const luminous=new THREE.MeshBasicMaterial({color:'#f8f7f0'});
+function noiseTexture(base,seed){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,512,512);let n=seed;const r=()=>{n=(1664525*n+1013904223)>>>0;return n/4294967296};for(let i=0;i<39000;i++){let v=r()>.5?'255,255,255':'70,65,60';g.fillStyle=`rgba(${v},${r()*.065})`;g.fillRect(r()*512,r()*512,1+r()*3,1+r()*3)}for(let i=0;i<18;i++){let y=r()*512;g.beginPath();g.strokeStyle='rgba(95,89,81,.035)';g.moveTo(0,y);g.bezierCurveTo(130,y+r()*30,300,y-r()*30,512,y+r()*14);g.stroke()}let t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const floorTex=noiseTexture('#d1cdc4',53);floorTex.repeat.set(6,10);const floorMat=new THREE.MeshStandardMaterial({map:floorTex,roughness:.29,metalness:.09});
+const plasterTex=noiseTexture('#e9e5dc',17);plasterTex.repeat.set(4,3);const wallMat=new THREE.MeshStandardMaterial({map:plasterTex,roughness:.94});
+function mesh(geo,mat,x=0,y=0,z=0,cast=true){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;scene.add(m);return m}
+function box(w,h,d,x,y,z,mat=white,cast=true){return mesh(new THREE.BoxGeometry(w,h,d),mat,x,y,z,cast)}
+function plane(w,h,x,y,z,mat,rot=0){const o=mesh(new THREE.PlaneGeometry(w,h),mat,x,y,z,false);o.rotation.y=rot;return o}
+function line(points,color,opacity=.2){const g=new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(...p)));const m=new THREE.Line(g,new THREE.LineBasicMaterial({color,transparent:true,opacity}));scene.add(m);return m}
+function cylinder(top,bottom,h,x,y,z,mat,n=56){return mesh(new THREE.CylinderGeometry(top,bottom,h,n),mat,x,y,z)}
+function archWall(z,width=28,height=15,opening=8,top=9,depth=1.4){const shape=new THREE.Shape();shape.moveTo(-width/2,0);shape.lineTo(width/2,0);shape.lineTo(width/2,height);shape.lineTo(-width/2,height);shape.closePath();const hole=new THREE.Path();const r=opening/2,shoulder=top-r;hole.moveTo(-r,-.5);hole.lineTo(r,-.5);hole.lineTo(r,shoulder);hole.absarc(0,shoulder,r,0,Math.PI,false);hole.lineTo(-r,-.5);shape.holes.push(hole);const geo=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelThickness:.12,bevelSize:.12,bevelSegments:3,curveSegments:32});geo.computeVertexNormals();mesh(geo,wallMat,0,0,z);const curve=new THREE.CatmullRomCurve3(Array.from({length:37},(_,i)=>{let a=Math.PI*i/36;return new THREE.Vector3(Math.cos(a)*r,shoulder+Math.sin(a)*r,z+depth+.16)}));mesh(new THREE.TubeGeometry(curve,80,.09,8,false),trim,0,0,0,false);}
+// The museum is organized as a sequence of walkable halls, not a bedroom.
+box(36,.35,104,0,-.22,-29,floorMat,false);box(36,.32,104,0,16.6,-29,wallMat,false);
+for(const x of [-18,18])box(.8,16.5,104,x,8,-29,wallMat,false);
+box(36,16.5,.9,0,8,-81,wallMat,false);box(36,16.5,.9,0,8,23,wallMat,false);
+// A procession of physically cut-through vaulted walls; each doorway is a real opening.
+for(const z of [12,-7,-26,-45,-64])archWall(z,35,16.1,12,12.8,1.1);
+// Fine floor seams, edge inlays and an impossible vanishing perspective.
+for(let z=-78;z<23;z+=5.7)box(35,.012,.024,0,.012,z,trim,false);
+for(const x of [-15,-10,0,10,15])box(.022,.013,104,x,.013,-29,trim,false);
+for(const x of [-17.35,17.35]){box(.25,.5,104,x,.26,-29,stone,false);box(.12,.14,104,x,13.8,-29,trim,false)}
+// Large recessed side-wall bays, architectural reliefs, slender mullions and light wells.
+for(let z=16;z>-76;z-=11){for(const side of [-1,1]){
+let x=side*17.5;box(.16,10.4,7.8,x,8,z,trim,false);box(.17,10.08,7.4,x-side*.1,8,z,wallMat,false);
+box(.22,.16,8.2,x-side*.19,13.45,z,white,false);box(.22,.17,8.2,x-side*.19,2.5,z,white,false);
+for(let k of [-3.35,3.35])box(.2,10.2,.15,x-side*.25,8,z+k,stone,false);
+}}
+// Ceiling coffers read as a continuous carved architectural surface.
+for(let z=-75;z<23;z+=6.8){box(34,.23,.16,0,16.28,z,stone,false);for(let x=-14;x<=14;x+=7)box(.12,.25,6.1,x,16.25,z+3,stone,false)}
+// Large luminous aperture at the end: the light has no identifiable source.
+box(9,11,.14,0,7,-80.34,luminous,false);
+for(let x of [-4.8,4.8])box(.4,12,.5,x,7,-80.1,stone,false);
 
- const stone=new THREE.MeshStandardMaterial({map:stoneTex,roughness:.94}),ivory=mat(0xedeae2),plaster=new THREE.MeshStandardMaterial({map:plasterTex,roughness:.97}),floorMat=new THREE.MeshStandardMaterial({map:floorTex,roughness:.7,metalness:.025}),dark=mat(0x67635d),wood=mat(0xaca496),linen=mat(0xe9e7e0),glass=mat(0x9eaaa8,.2);
- function box(w,h,d,x,y,z,m,shadow=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;scene.add(o);return o}
- function cylinder(rt,rb,h,x,y,z,m,n=48){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
- function sphere(r,x,y,z,m){const o=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),m);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o}
- // Monumental hall, continuous corridors, and side alcoves.
- box(42,.28,67,0,-.17,-17,floorMat,false);
- box(.6,16,67,-21,8,-17,plaster,false);box(.6,16,67,21,8,-17,plaster,false);
- box(42,16,.65,0,8,-50,ivory,false);
- // A coffered ceiling, with recessed dark seams and shallow plaster ribs.
- box(42,.35,67,0,15.85,-17,plaster,false);
- for(const x of [-15,-7.5,0,7.5,15])box(.16,.2,67,x,15.53,-17,stone,false);
- for(let z=10;z>-50;z-=8)box(42,.22,.17,0,15.48,z,stone,false);
- // Alternating structural piers give real parallax as the camera travels.
- for(const z of [6,-7,-20,-33,-46]){
-  for(const side of [-1,1]){
-   box(2.1,13,2.2,side*18.6,6.5,z,stone);
-   box(3.2,.35,3.1,side*18.6,13.1,z,ivory);
-   cylinder(1.04,1.12,9.7,side*18.6,6.2,z,stone,48);
-   cylinder(1.25,1.25,.27,side*18.6,1.2,z,ivory,48);
-   cylinder(1.25,1.1,.4,side*18.6,11.4,z,ivory,48);
-   box(2.8,.45,2.8,side*18.6,.23,z,stone);
-  }
- }
- // A sequence of towering arches: genuine geometry, not painted shapes.
- function arch(z,span=12,height=11){
-  const x=span/2;
-  box(1.35,height-3,1.4,-x,(height-3)/2,z,ivory);
-  box(1.35,height-3,1.4,x,(height-3)/2,z,ivory);
-  const curve=new THREE.Shape();curve.absarc(0,0,x+1.1,0,Math.PI,false);
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(x+.38,.75,10,70,Math.PI),ivory);
-  ring.position.set(0,height-3,z);ring.rotation.z=0;ring.castShadow=true;scene.add(ring);
-  // cap above opening, separate from passage
-  box(17,1.1,1.5,0,height+2.5,z,ivory);
- }
- for(const z of [-12,-26,-40])arch(z);
- // Architectural wall niches, stepped portals, and inlaid reliefs.
- for(const z of [-4,-18,-32,-44]){
-  for(const side of [-1,1]){
-   box(.08,7,4.6,side*20.62,5.2,z,mat(0xbcb8af),false);
-   box(.11,6.6,4.15,side*20.54,5.2,z,mat(0xd5d1c8),false);
-   box(.2,.15,5.1,side*20.4,8.8,z,ivory,false);
-   box(.2,.15,5.1,side*20.4,1.55,z,ivory,false);
-  }
- }
- // Thin luminous panels imply a daylight source beyond the walls.
- for(const z of [-10,-24,-38]){
-  const lightMat=new THREE.MeshBasicMaterial({color:0xfaf6eb,transparent:true,opacity:.82,side:THREE.DoubleSide});
-  box(.035,6.8,2.25,-20.22,7.1,z,lightMat,false);
-  box(.07,6.9,.08,-20.14,7.1,z,stone,false);
- }
- // Openings along the sides create pockets of shadow and shafts of light.
- for(const z of [-3,-16,-29,-42]){
-  for(const side of [-1,1]){
-   const x=side*20.5;
-   box(.3,1.2,6,x,10.7,z,stone,false);
-   box(.3,1.2,6,x,2.3,z,stone,false);
-  }
- }
- // Far gallery niche and luminous backdrop.
- box(11,9,.4,0,5,-49.6,mat(0xc8c5bc),false);
- box(7,7,.1,0,5,-49.3,mat(0xf4f1e8),false);
- // Ground seams and softly contrasting inlaid stone lines.
- const seam=mat(0xbeb9ae);
- for(let z=12;z>=-49;z-=7)box(42,.015,.045,0,.006,z,seam,false);
- for(const x of [-13,0,13])box(.045,.015,67,x,.006,-17,seam,false);
- // Real spatial furniture. Objects are deliberately far apart.
- const items=[];
- const add=(name,x,z,r,text)=>items.push({name,x,z,r,text});
- // Low bed in a quiet side bay.
- box(6,.7,3.6,11,.55,-12,wood);box(5.8,.55,3.45,11,1.06,-12,linen);
- box(6,2.1,.24,11,1.2,-14,wood);
- for(const x of [9.7,11.7])box(1.45,.24,.85,x,1.48,-13.2,mat(0xf8f6ef));
- add('bed',11,-10.1,3.7,'A place to rest.');
- // Desk and actual upright monitor.
- box(5,.18,2.25,-11,1.55,-14,wood);
- for(const x of [-13,-9])for(const z of [-14.8,-13.1])box(.17,1.5,.17,x,.77,z,dark);
- box(2.35,1.5,.15,-11,2.55,-14.3,dark);
- box(2.12,1.28,.025,-11,2.55,-14.19,mat(0xaab0ab,.35));
- box(.14,.55,.14,-11,1.78,-14.3,dark);box(.9,.08,.5,-11,1.58,-14.3,dark);
- add('computer',-11,-12,3.6,'A computer, waiting quietly on the desk.');
- // Bookcase built into the wall.
- box(4.4,6.3,.75,-17,3.15,-28,wood);
- for(let i=0;i<5;i++){box(4.2,.14,.84,-17,.65+i*1.25,-27.96,stone);for(let j=0;j<9;j++){
- const h=.65+((i*7+j*3)%5)*.09;box(.27,h,.53,-18.7+j*.42,.83+i*1.25+h/2,-27.94,mat([0x9f9a90,0xc7c0b3,0xaaa598][(i+j)%3]));}}
- add('books',-15.6,-27.1,3.2,'A bookshelf, full of things collected over time.');
- // Map, replacing the globe: framed wall map with geographic-looking contours.
- box(5.2,3.4,.18,16.7,4.2,-29,wood);
- box(4.75,3.02,.19,16.7,4.2,-28.86,mat(0xd7d0b9));
- const mapCanvas=document.createElement('canvas');mapCanvas.width=900;mapCanvas.height=550;
- const g=mapCanvas.getContext('2d');g.fillStyle='#d9d1bc';g.fillRect(0,0,900,550);
- g.strokeStyle='#a4a08e';g.lineWidth=2;for(let x=50;x<900;x+=90){g.beginPath();g.moveTo(x,0);g.lineTo(x,550);g.stroke()}for(let y=45;y<550;y+=85){g.beginPath();g.moveTo(0,y);g.lineTo(900,y);g.stroke()}
- g.fillStyle='#a3ab9a';g.strokeStyle='#838d80';g.lineWidth=3;
- for(const poly of [[[80,90],[220,58],[315,110],[287,175],[335,215],[240,275],[188,400],[125,350],[140,225]],[[440,70],[610,60],[770,110],[820,220],[720,280],[690,410],[570,450],[510,350],[450,270]],[[350,340],[420,310],[460,385],[430,500],[385,470]]]){g.beginPath();poly.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();g.stroke()}
- const mapTexture=new THREE.CanvasTexture(mapCanvas);mapTexture.colorSpace=THREE.SRGBColorSpace;
- const mapMesh=new THREE.Mesh(new THREE.PlaneGeometry(4.75,3.02),new THREE.MeshBasicMaterial({map:mapTexture}));mapMesh.position.set(16.7,4.2,-28.72);scene.add(mapMesh);
- add('map',15.6,-27.5,3.2,'A map, marked with places still to be explored.');
- // Telephone on a plinth.
- cylinder(.75,.85,1.3,-9,.65,-38,stone);
- box(.9,.17,.45,-9,1.42,-38,dark);const receiver=new THREE.Mesh(new THREE.TorusGeometry(.34,.1,8,22,Math.PI),dark);receiver.position.set(-9,1.62,-38);receiver.rotation.x=Math.PI/2;scene.add(receiver);
- add('telephone',-9,-37,2.8,'An old telephone.');
- // Doorway at the distant end, dark but approachable.
- box(4.4,7,.32,0,3.5,-49.05,dark);box(3.5,6.3,.34,0,3.2,-48.78,mat(0xbeb9ae));
- sphere(.1,1.3,3.1,-48.54,dark);
- add('door',0,-46.5,3.6,'A doorway. Nothing beyond it, for now.');
- // Gentle atmospheric light; brighter along the route.
- scene.add(new THREE.HemisphereLight(0xfaf8f0,0xa39e91,2.0));
- const sun=new THREE.DirectionalLight(0xfff6e7,2.35);sun.position.set(-24,27,-8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-45;sun.shadow.camera.right=45;sun.shadow.camera.top=45;sun.shadow.camera.bottom=-55;sun.shadow.bias=-.0005;scene.add(sun);
- for(const z of [3,-15,-32,-47]){const light=new THREE.PointLight(0xfff7e8,13,22,2);light.position.set(-8,12,z);scene.add(light)}
- // Floating player, with silver halo and a shadow grounded in the room.
- const player=new THREE.Group();scene.add(player);
- // A soft, camera-facing apparition instead of a solid 3D ball.
- const orbCanvas=document.createElement('canvas');orbCanvas.width=orbCanvas.height=256;
- const oc=orbCanvas.getContext('2d');const gradient=oc.createRadialGradient(128,128,2,128,128,124);
- gradient.addColorStop(0,'rgba(42,42,43,1)');gradient.addColorStop(.19,'rgba(57,57,59,.98)');
- gradient.addColorStop(.38,'rgba(101,102,104,.87)');gradient.addColorStop(.56,'rgba(163,164,166,.52)');
- gradient.addColorStop(.77,'rgba(188,189,191,.16)');gradient.addColorStop(1,'rgba(208,210,213,0)');
- oc.fillStyle=gradient;oc.fillRect(0,0,256,256);
- const orbTexture=new THREE.CanvasTexture(orbCanvas);orbTexture.colorSpace=THREE.SRGBColorSpace;
- const orb=new THREE.Sprite(new THREE.SpriteMaterial({map:orbTexture,transparent:true,depthWrite:false,alphaTest:.005,opacity:.98}));
- orb.scale.set(1.65,1.65,1);orb.renderOrder=4;player.add(orb);
- const glow=new THREE.PointLight(0xe3e0dc,.65,3.5);player.add(glow);
- const orbShadow=new THREE.Mesh(new THREE.CircleGeometry(.55,48),new THREE.MeshBasicMaterial({color:0x77736d,transparent:true,opacity:.11,depthWrite:false}));orbShadow.rotation.x=-Math.PI/2;scene.add(orbShadow);
- const pos=new THREE.Vector3(0,0,8);let targetAngle=0,active=false,last=performance.now(),elapsed=0;
- const camGoal=new THREE.Vector3(),lookGoal=new THREE.Vector3(),lookAt=new THREE.Vector3(0,1,-4);
- function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
- const observer=new ResizeObserver(resize);observer.observe(host);resize();
- function nearest(){let nearest=null,d=Infinity;for(const it of items){const t=Math.hypot(pos.x-it.x,pos.z-it.z);if(t<it.r&&t<d){nearest=it;d=t}}return nearest}
- function step(dx,dy){const len=Math.hypot(dx,dy)||1;pos.x=THREE.MathUtils.clamp(pos.x+dx/len*.35,-18.1,18.1);pos.z=THREE.MathUtils.clamp(pos.z+dy/len*.35,-47.3,12);if(dx||dy)targetAngle=Math.atan2(dx,-dy)}
- function examine(){const item=nearest();if(!item)return;if(item.name==='bed'){window.enterDream();return}window.showObjectMessage(item.text)}
- function tick(now){requestAnimationFrame(tick);const dt=Math.min((now-last)/1000,.06);last=now;if(!active)return;elapsed+=dt;
- if(!window.dreamActive && document.getElementById('room-message').style.display==='none'){
- const dx=Number(held.has('d')||held.has('arrowright'))-Number(held.has('a')||held.has('arrowleft'));
- const dz=Number(held.has('s')||held.has('arrowdown'))-Number(held.has('w')||held.has('arrowup'));
- if(dx||dz){const len=Math.hypot(dx,dz);pos.x=THREE.MathUtils.clamp(pos.x+dx/len*dt*5,-18.1,18.1);pos.z=THREE.MathUtils.clamp(pos.z+dz/len*dt*5,-47.3,12);targetAngle=Math.atan2(dx,-dz)}
- }
- player.position.set(pos.x,1.55+Math.sin(elapsed*2.2)*.12,pos.z);orb.scale.setScalar(1.62+Math.sin(elapsed*1.6)*.065);player.rotation.y=THREE.MathUtils.lerp(player.rotation.y,targetAngle,.055);
- orbShadow.position.set(pos.x,.017,pos.z);
- // Smooth, cinematic follow camera: world parallax changes continuously.
- const sideShift=THREE.MathUtils.clamp(pos.x*.19,-2.6,2.6);
- camGoal.set(pos.x+sideShift+5.8,7.8,pos.z+11.8);
- camera.position.lerp(camGoal,1-Math.exp(-dt*2.5));
- lookGoal.set(pos.x,1.8,pos.z-4.7);lookAt.lerp(lookGoal,1-Math.exp(-dt*3));camera.lookAt(lookAt);
- prompt.textContent=document.getElementById('room-message').style.display==='none'&&nearest()?'[ E ] examine':'';
- renderer.render(scene,camera);
- }
- requestAnimationFrame(tick);
- window.archive3D={start(){active=true;resize();},stop(){active=false;},step,examine};
- if(document.getElementById('world').style.display!=='none')window.archive3D.start();
-} catch(err) {
- console.error(err);host.innerHTML='<div style="padding:40px;text-align:center;line-height:1.7">The 3D world could not load. Please check your internet connection and refresh the page.<br><small>The world requires WebGL and Three.js.</small></div>';
+// Lighting is directional and indirect-looking, with visible shadow gradients.
+scene.add(new THREE.HemisphereLight(0xf8f7f2,0x8b857d,2.25));
+const sun=new THREE.DirectionalLight(0xfff6e7,3.2);sun.position.set(-25,33,-6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-55;sun.shadow.camera.right=55;sun.shadow.camera.top=55;sun.shadow.camera.bottom=-100;sun.shadow.bias=-.0002;scene.add(sun);
+for(let z of [9,-15,-39,-63]){let light=new THREE.PointLight(0xfff6e8,80,30,2);light.position.set(-12,13,z);scene.add(light)}
+// Suspended paper installation: individually layered sheets and filaments, never a pile of cubes.
+const installation=new THREE.Group();scene.add(installation);installation.position.set(0,0,-14);
+const sheets=[];let seed=83;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+for(let i=0;i<84;i++){
+const a=i*2.39996,rr=Math.sqrt(rnd())*4.0,x=Math.cos(a)*rr,z=Math.sin(a)*rr;
+const y=3+rnd()*8.3,w=.35+rnd()*.55,h=.45+rnd()*.75;
+const paper=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({color:i%5===0?'#c4c1bc':'#f3f0e9',side:THREE.DoubleSide,transparent:true,opacity:.48+rnd()*.38,roughness:.9,depthWrite:false}));paper.position.set(x,y,z);paper.rotation.set((rnd()-.5)*.5,(rnd()-.5)*2,(rnd()-.5)*.7);installation.add(paper);sheets.push({paper,y,phase:rnd()*6.28});
+if(i%3===0){const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');g.fillStyle='#5e5b56';for(let t=0;t<4;t++)g.fillRect(25,25+t*21,120+rnd()*100,2);const tex=new THREE.CanvasTexture(c);const type=new THREE.Mesh(new THREE.PlaneGeometry(w*.85,h*.55),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,opacity:.45,depthWrite:false}));type.position.z=.004;paper.add(type)}
 }
+for(let i=0;i<20;i++){let a=rnd()*Math.PI*2,r=1+rnd()*4;const p=new THREE.Vector3(Math.cos(a)*r,4+rnd()*7,Math.sin(a)*r);const q=p.clone().add(new THREE.Vector3((rnd()-.5)*1.2,1+rnd()*2,(rnd()-.5)*1.2));const g=new THREE.BufferGeometry().setFromPoints([p,q]);installation.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0xa9a7a3,transparent:true,opacity:.22})))}
+// Ring of fine light, like an exhibit suspended in an impossible gravity field.
+const ring=mesh(new THREE.TorusGeometry(4.6,.023,6,180),new THREE.MeshBasicMaterial({color:'#b5b1aa',transparent:true,opacity:.65}),0,6.2,-14,false);ring.rotation.x=Math.PI/2.25;
+const pool=mesh(new THREE.CircleGeometry(4.8,90),new THREE.MeshBasicMaterial({color:'#f9f7f1',transparent:true,opacity:.18,depthWrite:false}),0,.018,-14,false);pool.rotation.x=-Math.PI/2;
+// Gallery of writing: actual legible paper-like panels, not generic bedroom furniture.
+function textCanvas(title,lines){const c=document.createElement('canvas');c.width=768;c.height=1100;const g=c.getContext('2d');g.fillStyle='#f0eee8';g.fillRect(0,0,768,1100);g.fillStyle='#45423e';g.font='36px Georgia';g.fillText(title,70,155);g.fillStyle='#77736d';g.font='20px monospace';lines.forEach((s,i)=>g.fillText(s,70,245+i*48));g.fillStyle='#b8b2a9';g.fillRect(70,995,620,1);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const writingTitles=['a collection of unfinished things','on remembering','the space between words','notes from elsewhere'];
+for(let i=0;i<4;i++){const z=-33-i*5.1;box(.22,6.2,3.75,-16.72,6,z,stone,false);const tex=textCanvas(writingTitles[i],['some things are kept','because they cannot be','said aloud.','','an archive in progress.']);const m=new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide});plane(3.35,5.1,-16.56,6,z,m,Math.PI/2)}
+// Art gallery: procedural abstract paintings serve as placeholders, not fake claims of a collection.
+function artTexture(index){const c=document.createElement('canvas');c.width=600;c.height=780;const g=c.getContext('2d');g.fillStyle=['#bbb6ae','#e0d9cb','#8c8c88'][index%3];g.fillRect(0,0,600,780);for(let j=0;j<36;j++){const x=rnd()*600,y=rnd()*780,r=30+rnd()*210;g.fillStyle=['#f2eee5','#77756f','#d1c5b3','#b3a89a'][Math.floor(rnd()*4)];g.globalAlpha=.12+rnd()*.32;g.beginPath();g.ellipse(x,y,r,r*(.3+rnd()),rnd()*3,0,Math.PI*2);g.fill()}g.globalAlpha=1;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+for(let i=0;i<5;i++){let z=-52-i*4.7;box(.18,5.7,3.9,16.74,6.2,z,gold,false);plane(3.52,5.25,16.59,6.2,z,new THREE.MeshBasicMaterial({map:artTexture(i),side:THREE.DoubleSide}),-Math.PI/2)}
+// Memory/map installation, as a cartographic artwork rather than a globe.
+const mapCanvas=document.createElement('canvas');mapCanvas.width=1000;mapCanvas.height=640;const mg=mapCanvas.getContext('2d');mg.fillStyle='#d7d1c4';mg.fillRect(0,0,1000,640);mg.strokeStyle='#b5b1a7';mg.lineWidth=1;for(let x=0;x<1000;x+=55){mg.beginPath();mg.moveTo(x,0);mg.lineTo(x,640);mg.stroke()}for(let y=0;y<640;y+=55){mg.beginPath();mg.moveTo(0,y);mg.lineTo(1000,y);mg.stroke()}mg.fillStyle='#a4a99c';for(let k=0;k<5;k++){mg.beginPath();let x=90+rnd()*800,y=60+rnd()*500;for(let j=0;j<16;j++){let a=j*Math.PI*2/16,rr=40+rnd()*95;mg.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}mg.closePath();mg.fill()}mg.fillStyle='#5e5c56';for(let i=0;i<14;i++){let x=50+rnd()*900,y=50+rnd()*540;mg.beginPath();mg.arc(x,y,2.5,0,Math.PI*2);mg.fill()}const mt=new THREE.CanvasTexture(mapCanvas);mt.colorSpace=THREE.SRGBColorSpace;
+box(.2,6.4,10.2,16.8,6,-7,stone,false);plane(9.5,5.8,16.61,6,-7,new THREE.MeshBasicMaterial({map:mt,side:THREE.DoubleSide}),-Math.PI/2);
+// The digital nature is visible in occasional hairline geometry and slowly drifting dust.
+const particles=new Float32Array(350*3);for(let i=0;i<350;i++){particles[i*3]=(rnd()-.5)*30;particles[i*3+1]=1+rnd()*14;particles[i*3+2]=17-rnd()*93}const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(particles,3));const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:'#f7f6f2',size:.065,transparent:true,opacity:.46,depthWrite:false}));scene.add(dust);
+// Translucent camera-facing orb, not a hard-edged sphere.
+const oc=document.createElement('canvas');oc.width=oc.height=256;const og=oc.getContext('2d');let gr=og.createRadialGradient(128,128,2,128,128,127);for(const [t,c] of [[0,'rgba(38,39,41,1)'],[.19,'rgba(50,51,53,.98)'],[.39,'rgba(100,101,103,.85)'],[.58,'rgba(170,171,173,.43)'],[.78,'rgba(194,196,198,.13)'],[1,'rgba(210,212,215,0)']])gr.addColorStop(t,c);og.fillStyle=gr;og.fillRect(0,0,256,256);const ot=new THREE.CanvasTexture(oc);ot.colorSpace=THREE.SRGBColorSpace;const orb=new THREE.Sprite(new THREE.SpriteMaterial({map:ot,transparent:true,depthWrite:false}));orb.scale.set(1.85,1.85,1);orb.renderOrder=10;scene.add(orb);
+const playerShadow=mesh(new THREE.CircleGeometry(.55,40),new THREE.MeshBasicMaterial({color:'#6b6965',transparent:true,opacity:.13,depthWrite:false}),0,.025,8,false);playerShadow.rotation.x=-Math.PI/2;
+const pos=new THREE.Vector3(0,0,17);let active=false,last=performance.now(),time=0;const goal=new THREE.Vector3(),focus=new THREE.Vector3(0,2,0),aim=new THREE.Vector3();
+const exhibits=[{x:0,z:-14,r:6.2,action:'thoughts'},{x:-12,z:-39,r:5.5,text:'A corridor for writing. This collection is still being assembled.'},{x:12,z:-60,r:6,text:'An art collection. Paintings and personal reflections will live here.'},{x:12,z:-7,r:6,text:'A map of places, memories, and possibilities. More to come.'},{x:0,z:-74,r:5.2,text:'Beyond this threshold, more of the archive is waiting to be made.'}];
+function nearest(){let best=null,d=Infinity;for(const e of exhibits){const a=Math.hypot(pos.x-e.x,pos.z-e.z);if(a<e.r&&a<d){best=e;d=a}}return best}
+function step(dx,dz){if(!active||window.dreamActive||document.getElementById('room-message').style.display!=='none')return;let l=Math.hypot(dx,dz)||1;pos.x=THREE.MathUtils.clamp(pos.x+dx/l*.48,-15.8,15.8);pos.z=THREE.MathUtils.clamp(pos.z+dz/l*.48,-76,19)}
+function examine(){let e=nearest();if(!e)return;if(e.action==='thoughts')window.enterDream();else window.showObjectMessage(e.text)}
+function resize(){let w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(host);resize();camera.position.set(7,7,28);camera.lookAt(0,3,8);
+function tick(now){requestAnimationFrame(tick);const dt=Math.min((now-last)/1000,.06);last=now;if(!active)return;time+=dt;
+if(!window.dreamActive&&document.getElementById('room-message').style.display==='none'){const dx=Number(held.has('d')||held.has('arrowright'))-Number(held.has('a')||held.has('arrowleft'));const dz=Number(held.has('s')||held.has('arrowdown'))-Number(held.has('w')||held.has('arrowup'));if(dx||dz){let l=Math.hypot(dx,dz);pos.x=THREE.MathUtils.clamp(pos.x+dx/l*dt*5.8,-15.8,15.8);pos.z=THREE.MathUtils.clamp(pos.z+dz/l*dt*5.8,-76,19)}}
+orb.position.set(pos.x,1.8+Math.sin(time*1.8)*.15,pos.z);orb.scale.setScalar(1.83+Math.sin(time*1.6)*.08);playerShadow.position.x=pos.x;playerShadow.position.z=pos.z;
+for(const s of sheets){s.paper.position.y=s.y+Math.sin(time*.42+s.phase)*.11;s.paper.rotation.y+=dt*.025}
+installation.rotation.y=Math.sin(time*.16)*.09;ring.rotation.z=time*.025;dust.rotation.y=Math.sin(time*.03)*.015;
+// The camera tracks the orb but continually reveals perspective and parallax.
+goal.set(pos.x+6.6+Math.sin(pos.z*.08)*1.5,7.1,pos.z+12.8);camera.position.lerp(goal,1-Math.exp(-dt*2.3));aim.set(pos.x,2.8,pos.z-6.2);focus.lerp(aim,1-Math.exp(-dt*2.7));camera.lookAt(focus);
+prompt.textContent=document.getElementById('room-message').style.display==='none'&&nearest()?'[ E ] examine':'';renderer.render(scene,camera)}requestAnimationFrame(tick);
+window.archive3D={start(){active=true;resize()},stop(){active=false},step,examine};if(document.getElementById('world').style.display!=='none')window.archive3D.start();
+}catch(err){console.error(err);host.innerHTML='<div style="padding:35px;text-align:center;line-height:1.8">The museum could not load. Please check your internet connection and refresh.<br><small>WebGL and Three.js are required.</small></div>'}
 </script>
 </body>
 </html>
