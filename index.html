@@ -6,13 +6,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f7f7f2;--ink:#363633;--muted:#85857e;--line:#b9b9b1}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inconsolata,monospace}button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--ink);padding:10px 20px}button:hover{background:var(--ink);color:var(--paper)}.screen{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:16px}h1{font-weight:400;font-size:clamp(46px,8vw,62px);letter-spacing:5px;margin:0}.subtitle{font-size:13px;letter-spacing:2px;margin:0 0 24px}.orb-intro-wrap{height:120px;width:120px;display:grid;place-items:center}.orb-intro{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#444 0%,#666 30%,#aaa 65%,#ddd0 100%);box-shadow:0 0 15px 7px #9994;animation:bob 3.3s ease-in-out infinite,pulse 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px)}}@keyframes pulse{50%{box-shadow:0 0 22px 11px #9995}}.skip{position:fixed;top:20px;right:20px;border:0}.dialogue{width:min(500px,100%);min-height:140px;padding:25px;border:1px solid var(--ink);text-align:left;line-height:1.6;cursor:pointer}.choices{width:min(500px,100%);display:flex;align-items:flex-end;flex-direction:column;gap:8px}.choices button{padding:8px 12px}#world{padding:0;gap:0;justify-content:space-between}.archive-header{width:100%;padding:26px 35px 8px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:1.5px}.archive-header button{border:0;padding:5px}.archive-header button:hover{background:none;color:var(--ink)}.archive-stage{width:min(1100px,100%);flex:1;display:grid;place-items:center;padding:0 15px;min-height:280px}#archive-canvas{width:100%;height:min(72vh,680px);min-height:380px;display:block;outline:none;overflow:hidden;background:#e9e5db;position:relative}#archive-canvas canvas{display:block;width:100%;height:100%}.archive-footer{min-height:105px;padding:10px 20px 26px;display:flex;align-items:center;flex-direction:column;gap:10px}#prompt{min-height:22px;font-size:14px;letter-spacing:1px}.instructions{font-size:12px;letter-spacing:1px;color:var(--muted)}.touch-controls{display:none;grid-template-columns:repeat(3,44px);gap:5px}.touch-controls button{width:44px;height:40px;padding:0}.object-message{position:fixed;z-index:5;bottom:100px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 40px));padding:24px;background:#f7f7f2fa;border:1px solid var(--line);box-shadow:0 12px 50px #3331;text-align:left;line-height:1.6}.object-message button{margin-top:16px;padding:7px 13px;font-size:12px}#dream{position:fixed;inset:0;z-index:10;background:var(--paper);visibility:hidden;opacity:0;transition:opacity 1s,visibility 1s;overflow:hidden}#dream.active{visibility:visible;opacity:1}#dream:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 20%,#8882 100%)}#dream-field{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}.fragment{position:absolute;top:0;left:var(--x);transform:translate3d(0,var(--y),0);font:inherit;font-size:var(--font);line-height:1.5;white-space:pre-line;text-align:left;max-width:min(46vw,470px);min-width:95px;width:max-content;border:0;padding:14px 18px;background:transparent;color:var(--ink);opacity:var(--alpha)}.fragment.long{max-width:min(35vw,360px)}.fragment:hover,.fragment:focus-visible{opacity:1!important;outline:1px solid #aaa69e;background:#f7f7f2!important;z-index:8!important;box-shadow:0 8px 35px #4442;filter:none!important}.fragment:hover .fragment-text,.fragment:focus-visible .fragment-text{display:block!important;-webkit-line-clamp:unset!important;white-space:pre-wrap!important;color:#363633!important;max-height:55vh;overflow-y:auto!important}.fragment-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines);overflow:hidden;white-space:pre-line}#dream-exit{position:absolute;right:25px;top:22px;z-index:12;background:var(--paper);border:0;font-size:13px;letter-spacing:2px}#note-modal{position:absolute;inset:0;z-index:13;display:none;align-items:center;justify-content:center;padding:24px;background:#f7f7f2ed}#note-modal.open{display:flex}#note-card{width:min(600px,100%);max-height:78vh;overflow:auto;padding:30px;border:1px solid var(--line);background:var(--paper);text-align:left;box-shadow:0 12px 45px #4442}#note-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.7}#note-close{float:right;border:0;padding:3px 8px;margin:-12px -12px 15px 15px}#fade{position:fixed;inset:0;z-index:20;pointer-events:none;background:var(--paper);opacity:0;transition:opacity .65s}#fade.on{opacity:1;pointer-events:auto}@media(max-width:700px){.archive-header{padding:20px 18px 5px;font-size:10px}.touch-controls{display:grid}.archive-footer{padding-bottom:15px}.instructions{font-size:10px}.fragment{max-width:65vw}.fragment.long{max-width:58vw}}@media(prefers-reduced-motion:reduce){.orb-intro{animation:none}#dream,#fade{transition:none}}
+
+/* THE LIBRARY — a quiet, editable collection inside the museum */
+#library-overlay{position:fixed;inset:0;z-index:16;background:rgba(244,243,238,.97);display:none;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(16px)}
+#library-overlay.open{display:flex}#library-panel{width:min(840px,100%);max-height:90dvh;overflow:auto;text-align:left;border:1px solid #b9b5ac;background:#f7f7f2;padding:clamp(20px,4vw,42px);box-shadow:0 25px 90px #4d4b4630}
+.library-top{display:flex;justify-content:space-between;gap:15px;align-items:start}.library-eyebrow{font-size:11px;letter-spacing:3px;color:#8a857e}.library-title{font:normal clamp(29px,5vw,48px) Georgia,serif;margin:12px 0 8px}.library-desc{font-size:14px;color:#77736c;line-height:1.7;max-width:610px}.library-tabs{display:flex;gap:8px;margin:24px 0 18px;flex-wrap:wrap}.library-tabs button{font-size:12px;padding:9px 15px}.library-tabs button.active{background:#363633;color:#f7f7f2}.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.library-entry{padding:20px;border:1px solid #d2cdc4;min-height:165px;background:#f2f0e9;display:flex;flex-direction:column;gap:9px}.library-entry small{font-size:10px;letter-spacing:2px;color:#8d8980}.library-entry strong{font:normal 21px Georgia,serif;line-height:1.25}.library-entry .byline{font-size:12px;color:#77736c}.library-entry p{font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.library-entry a{font-size:12px;color:#555;text-decoration:underline;margin-top:auto}.library-empty{font:italic 18px Georgia,serif;color:#88837c;line-height:1.7;padding:20px 0}.library-add{border-top:1px solid #d4d0c7;margin-top:26px;padding-top:19px}.library-add summary{cursor:pointer;font-size:13px;letter-spacing:1px}.library-form{display:grid;gap:11px;margin-top:16px}.library-form input,.library-form textarea,.library-form select{width:100%;border:1px solid #c6c0b7;background:#fffefa;color:#363633;padding:11px;font:14px Inconsolata,monospace;border-radius:0}.library-form textarea{min-height:90px;resize:vertical}.library-form label{font-size:12px;color:#716d66}.library-help{font-size:11px;color:#89847d;line-height:1.6}.library-close{border:0;padding:7px 10px;font-size:18px}
+
+/* ART COLLECTION — quiet editorial exhibition cards */
+#art-overlay{position:fixed;inset:0;z-index:17;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(242,241,236,.96);backdrop-filter:blur(18px)}
+#art-overlay.open{display:flex}#art-panel{width:min(1100px,100%);max-height:91dvh;overflow:auto;padding:clamp(18px,3.5vw,40px);border:1px solid #bdb8ae;background:#f7f7f2;text-align:left}
+.art-head{display:flex;align-items:start;justify-content:space-between;gap:15px}.art-head h2{font:normal clamp(32px,5vw,54px) Georgia,serif;margin:9px 0}.art-head p{font-size:13px;line-height:1.7;color:#77736c}.art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:17px;margin-top:25px}.art-item{border:1px solid #d3cec4;background:#efede7;padding:0;text-align:left;overflow:hidden;display:flex;flex-direction:column;min-height:290px}.art-item:hover,.art-item:focus-visible{background:#e7e2d8;outline:1px solid #77716a}.art-thumb{height:205px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#d7d1c5,#bdb7ad)}.art-thumb img{width:100%;height:100%;object-fit:contain}.art-thumb .art-no-image{font:italic 15px Georgia,serif;color:#77736c;padding:24px;text-align:center}.art-caption{padding:15px;display:grid;gap:6px}.art-caption strong{font:normal 19px Georgia,serif}.art-caption small{font-size:11px;line-height:1.5;color:#77736c}.art-detail{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px}.art-detail.open{display:grid}.art-detail-image{background:#e6e1d7;min-height:250px;display:grid;place-items:center}.art-detail-image img{max-width:100%;max-height:64vh;object-fit:contain}.art-detail h3{font:normal clamp(26px,4vw,43px) Georgia,serif;margin:12px 0}.art-detail .art-meta{font-size:12px;color:#77736c;line-height:1.7}.art-detail .art-essay{white-space:pre-wrap;line-height:1.75;font-size:14px;overflow-wrap:anywhere}.art-back{border:0;padding:6px 0;text-decoration:underline}.art-source{font-size:11px;color:#89847d;margin-top:15px;line-height:1.6}.art-source a{color:#555}@media(max-width:690px){.art-detail.open{grid-template-columns:1fr}.art-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}.art-thumb{height:160px}}
 </style>
 </head>
 <body>
 <section id="home" class="screen"><h1>c4eri</h1><p class="subtitle">an interactive personal archive.</p><button onclick="startGame()">ENTER WORLD →</button></section>
 <section id="game" class="screen" style="display:none"><button class="skip" onclick="enterWorld()">SKIP →</button><div class="orb-intro-wrap"><div class="orb-intro" aria-label="Floating gray orb"></div></div><div id="intro-box" class="dialogue"><span id="dialogue-text"></span></div><div id="choices" class="choices"></div></section>
 <section id="world" class="screen" style="display:none"><div class="archive-header"><span>c4eri / archive</span><button onclick="returnHome()">← RETURN</button></div><div class="archive-stage"><div id="archive-canvas" tabindex="0" aria-label="Interactive 3D archive"></div></div><div class="archive-footer"><div id="prompt"></div><div class="instructions">WASD / ARROWS TO MOVE · E TO EXAMINE · ESC TO CLOSE</div><div class="touch-controls"><span></span><button onclick="move(0,-1)">↑</button><span></span><button onclick="move(-1,0)">←</button><button onclick="examine()">E</button><button onclick="move(1,0)">→</button><span></span><button onclick="move(0,1)">↓</button><span></span></div></div><div id="room-message" class="object-message" style="display:none"><div id="room-text"></div><button onclick="closeRoomMessage()">CLOSE ×</button></div></section>
-<div id="dream"><div id="dream-field"></div><button id="dream-exit" onclick="leaveDream()">ESC ↗</button><div id="note-modal"><div id="note-card" role="dialog" aria-modal="true" aria-label="Note"><button id="note-close" onclick="closeNote()">×</button><div id="note-body"></div></div></div></div><div id="fade"></div>
+<div id="dream"><div id="dream-field"></div><button id="dream-exit" onclick="leaveDream()">ESC ↗</button><div id="note-modal"><div id="note-card" role="dialog" aria-modal="true" aria-label="Note"><button id="note-close" onclick="closeNote()">×</button><div id="note-body"></div></div></div></div><div id="fade"></div><div id="library-overlay" aria-hidden="true"><div id="library-panel" role="dialog" aria-modal="true" aria-label="The library"><div class="library-top"><div><div class="library-eyebrow">c4eri / COLLECTION 02</div><h2 class="library-title">the library</h2><p class="library-desc">A collection of things I've read, loved, returned to, or wanted to remember. Some shelves are still waiting to be filled.</p></div><button class="library-close" id="library-close" aria-label="Leave library">×</button></div><div class="library-tabs"><button type="button" class="active" data-library-tab="all">ALL</button><button type="button" data-library-tab="book">BOOKS</button><button type="button" data-library-tab="article">ARTICLES</button></div><div id="library-entries" class="library-grid"></div><details class="library-add"><summary>+ ADD TO THE COLLECTION</summary><form id="library-form" class="library-form"><label>TYPE<select name="kind"><option value="book">Book</option><option value="article">Article</option></select></label><label>TITLE<input name="title" maxlength="160" required placeholder="Title"></label><label>AUTHOR / SOURCE<input name="author" maxlength="160" placeholder="Author or publication"></label><label>YOUR THOUGHTS<textarea name="thoughts" maxlength="3000" placeholder="Why this matters to you..."></textarea></label><label>LINK (OPTIONAL)<input name="url" type="url" placeholder="https://..."></label><button type="submit">ADD TO LIBRARY →</button><div class="library-help">New entries are saved in this browser only. To make them appear for everyone visiting your GitHub website, we'll add them to the site's source later.</div></form></details></div></div>
+<div id="art-overlay" aria-hidden="true"><div id="art-panel" role="dialog" aria-modal="true" aria-label="Art collection"><div class="art-head"><div><div class="library-eyebrow">c4eri / COLLECTION 03</div><h2>the art collection</h2><p>Works I return to. Images, histories, and the things I notice in them.</p></div><button class="library-close" id="art-close" aria-label="Leave art collection">×</button></div><div id="art-grid" class="art-grid"></div><div id="art-detail" class="art-detail"><div class="art-detail-image" id="art-detail-image"></div><div><button class="art-back" id="art-back">← BACK TO THE GALLERY</button><h3 id="art-detail-title"></h3><div class="art-meta" id="art-detail-meta"></div><p class="art-essay" id="art-detail-notes"></p><p class="art-source" id="art-detail-source"></p></div></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
 const dialogue={intro:{lines:["Oh. Hello.","Welcome to my website. I'm Claire.","Well... I am Claire, in a way.","The real Claire is probably off doing something else.","But she made me, so I suppose I'm a part of her.","Anyway. Would you like to look around?"],choices:[{text:"Yes, let's go.",next:"continue"},{text:"Where are we going?",next:"where"}]},where:{lines:["Just around.","There are a few things I'd like to show you."],choices:[{text:"Okay, let's go.",next:"continue"}]},continue:{lines:["Alright. Come with me."],choices:[{text:"ENTER WORLD →",next:"world"}]}};
@@ -264,6 +275,139 @@ field.addEventListener("wheel",e=>{if(!dreamActive||openedNote)return;e.preventD
 let touchY=null;field.addEventListener("touchstart",e=>touchY=e.touches[0]?.clientY??null,{passive:true});field.addEventListener("touchmove",e=>{if(touchY===null||openedNote)return;const y=e.touches[0].clientY,dy=y-touchY;touchY=y;for(const item of items){item.y+=dy;item.el.style.setProperty("--y",item.y+"px")}}, {passive:true});field.addEventListener("touchend",()=>touchY=null);
 $("note-modal").addEventListener("click",e=>{if(e.target===$("note-modal"))closeNote()});
 </script>
+<script>
+// YOUR LIBRARY COLLECTION — future permanent entries can be added here.
+// PERMANENT LIBRARY COLLECTION — visible to every visitor.
+const artCollection = [
+  {
+    "title": "The Kiss",
+    "artist": "Gustav Klimt",
+    "date": "1907–1908 · Vienna, Austria · Art Nouveau / Symbolism",
+    "medium": "Oil on canvas with gold leaf",
+    "wiki": "The Kiss (Klimt)",
+    "notes": "Art Nouveau began around 1890 and ended around World War I, seeking to unite different art forms and mediums.\n\nThe Kiss shows very little of the human body: two heads, four hands, and two feet. Rectangular symbols characterize the man, while rounded forms characterize the woman.\n\nIt suggests passion, all-consuming love, sensuality, and eroticism without being overtly sexual. The turning of the man’s neck suggests power and control, while the woman caresses his hand as he pulls her close.\n\nReminiscent of Byzantine icons, the painting might be understood as Klimt’s attempt to create a modern icon: an image of the escape passion provides to lovers."
+  },
+  {
+    "title": "The Coiffure",
+    "artist": "Mary Cassatt",
+    "date": "1890–1891 · France",
+    "medium": "Drypoint and aquatint",
+    "wiki": "The Coiffure (Cassatt)",
+    "notes": "Drypoint and aquatint allowed the image to be reproduced. Japanese woodblock prints, displayed prominently in France around 1890, deeply influenced young artists.\n\nCassatt often depicted women without men, as independent figures engaged in ordinary, unposed moments. Here, a Japanese-influenced viewpoint and hairstyle accompany the contrast between the woman’s curves and the straight lines of the chair and wall.\n\nAlthough the figure is nude, the image is not eroticized: it is a momentary slice of life."
+  },
+  {
+    "title": "Olympia",
+    "artist": "Édouard Manet",
+    "date": "1863 · Paris, France",
+    "medium": "Oil on canvas",
+    "wiki": "Olympia (Manet)",
+    "notes": "Olympia caused a scandal at the Paris Salon of 1865. It reworks Titian’s Venus of Urbino, but instead of an inviting, idealized goddess, Manet presents a cool, direct gaze.\n\n“Olympia” was a common name associated with Parisian courtesans. Her face is individualized rather than classically idealized; the sharply contrasted modeling and carefully rendered hand refuse the traditional fantasy of Venus.\n\nThe cat at the bed’s foot has been read as a symbol of disloyalty. The painting unsettled viewers by placing a contemporary sex worker in the position of a classical nude—and allowing her to look back."
+  },
+  {
+    "title": "Röttgen Pietà",
+    "artist": "Unknown artist",
+    "date": "c. 1300–1325 · Röttgen, Germany · Late Gothic",
+    "medium": "Painted wood sculpture",
+    "wiki": "Röttgen Pietà",
+    "notes": "A Pietà shows Mary holding the dead Christ. This sculpture served private devotion, encouraging personal prayer and contemplation.\n\nIts emphasis is on the horror and grief of the Crucifixion: Christ’s wounds, blood, and agonized body, alongside Mary’s sorrow, make divine suffering intensely human.\n\nUnlike earlier images that sometimes portray Christ serenely on the cross, this work confronts viewers with physical and emotional pain."
+  },
+  {
+    "title": "Akhenaten · Temple of Aten",
+    "artist": "Unknown Egyptian sculptor",
+    "date": "c. 1353–1335 BCE · Karnak, Egypt · Amarna Period",
+    "medium": "Sandstone sculpture · approximately 13 feet tall",
+    "wiki": "Akhenaten colossal statue",
+    "notes": "The Amarna Period transformed Egyptian art and religion. Amenhotep IV renamed himself Akhenaten, promoted worship of the sun disk Aten, and moved his capital to Amarna.\n\nThis colossal statue retains the frontal stance of royal portraiture but departs dramatically from conventional idealization. The king’s hips, arms, and thighs are rendered in unusually androgynous forms.\n\nFollowing Akhenaten’s death, the traditional priesthood and religious practices were restored."
+  },
+  {
+    "title": "Akhenaten, Nefertiti, and Three Daughters",
+    "artist": "Unknown Egyptian sculptor",
+    "date": "c. 1353–1335 BCE · Tell el-Amarna, Egypt",
+    "medium": "Limestone sunken relief",
+    "wiki": "Akhenaten Nefertiti and their children",
+    "notes": "The royal family sits beneath the rays of Aten, the sun disk.\n\nThe relief maintains Egyptian conventions of profile heads and legs with frontal torsos, but softens idealization through curved bodies and prominent bellies.\n\nIts informal atmosphere makes royal life seem unusually intimate: a family moment placed at the center of religious imagery."
+  },
+  {
+    "title": "Isenheim Altarpiece",
+    "artist": "Matthias Grünewald",
+    "date": "1512–1516 · Isenheim, Alsace",
+    "medium": "Oil on wood panels",
+    "wiki": "Isenheim Altarpiece",
+    "notes": "Made for a hospital treating patients with ergotism, also called St. Anthony’s Fire, the altarpiece’s meaning depends on its setting. Ergotism could cause severe skin damage, hallucinations, and gangrene.\n\nIn the closed Crucifixion view, Christ’s lesions, twisted limbs, and agonized body echo the patients’ suffering. As the panels open, scenes of the Virgin and the Resurrection offer a radically different vision: the possibility of healing and release from pain.\n\nA further view depicts the Temptation of St. Anthony, including a suffering figure. The movement between these views creates a meditation on suffering, faith, and transcendence."
+  },
+  {
+    "title": "Judith Slaying Holofernes",
+    "artist": "Artemisia Gentileschi",
+    "date": "c. 1612–1620 · Rome / Florence · Baroque",
+    "medium": "Oil on canvas",
+    "wiki": "Judith Slaying Holofernes (Artemisia Gentileschi)",
+    "notes": "Judith saves her people by killing the Assyrian general Holofernes. Gentileschi uses dramatic light and darkness—tenebrism—and intense physical action, drawing on Caravaggio’s example.\n\nJudith is neither hesitant nor passive: she has the emotional and physical determination to act.\n\nGentileschi’s own experience of sexual violence has shaped later interpretations of the painting, though biographical parallels should not be treated as a proven explanation of every detail. The work has become especially important to histories of women artists and feminist interpretation."
+  },
+  {
+    "title": "Palace of Versailles · Hall of Mirrors",
+    "artist": "Louis Le Vau & Jules Hardouin-Mansart",
+    "date": "From 1669 · Versailles, France · Baroque",
+    "medium": "Architecture, painting, mirrors, and landscape",
+    "wiki": "Hall of Mirrors Versailles",
+    "notes": "Versailles embodied Louis XIV’s political and economic ambitions. After the Fronde rebellions, the king expanded the former royal hunting lodge into a center of government, drawing the nobility into court life and away from their regional power bases.\n\nIts restrained exterior contrasts with elaborate, gold-filled interiors. In the Hall of Mirrors, the barrel-vaulted painted ceiling celebrates the king’s achievements, while daylight is multiplied by mirrors.\n\nAndré Le Nôtre’s gardens extend the architectural order outward: formal and ornate near the palace, gradually less formal with distance. Their sculpture, scale, and long vistas are distinctly Baroque."
+  }
+];
+const libraryCollection = [
+  {
+    "kind": "book",
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "thoughts": ""
+  },
+  {
+    "kind": "book",
+    "title": "Someone Who Will Love You in All Your Damaged Glory",
+    "author": "Raphael Bob-Waksberg",
+    "thoughts": ""
+  },
+  {
+    "kind": "book",
+    "title": "The Power of Now",
+    "author": "Eckhart Tolle",
+    "thoughts": ""
+  },
+  {
+    "kind": "book",
+    "title": "I Who Have Never Known Men",
+    "author": "Jacqueline Harpman",
+    "thoughts": ""
+  }
+];
+
+// Artwork reproductions: public encyclopedia thumbnails, fetched at runtime with a graceful fallback.
+const artImages=new Map();
+async function artImage(item){
+ if(artImages.has(item.title))return artImages.get(item.title);
+ const url='https://en.wikipedia.org/w/api.php?action=query&format=json&prop=pageimages&piprop=thumbnail&pithumbsize=900&redirects=1&origin=*&titles='+encodeURIComponent(item.wiki);
+ try{const res=await fetch(url);if(!res.ok)throw Error('image unavailable');const data=await res.json();const page=Object.values(data.query?.pages||{})[0];const src=page?.thumbnail?.source||null;artImages.set(item.title,src);return src}catch{artImages.set(item.title,null);return null}
+}
+function createArtImage(item,holder){const fallback=document.createElement('div');fallback.className='art-no-image';fallback.textContent='reproduction loading…';holder.append(fallback);artImage(item).then(src=>{if(!holder.isConnected)return;if(!src){fallback.textContent='image unavailable · view work details';return}const img=document.createElement('img');img.alt=item.title+' — '+item.artist;img.loading='lazy';img.onload=()=>{fallback.remove();holder.append(img)};img.onerror=()=>{fallback.textContent='image unavailable · view work details'};img.src=src})}
+function renderArt(){const grid=document.getElementById('art-grid');grid.replaceChildren();for(let i=0;i<artCollection.length;i++){const item=artCollection[i];const btn=document.createElement('button');btn.type='button';btn.className='art-item';const holder=document.createElement('div');holder.className='art-thumb';createArtImage(item,holder);const cap=document.createElement('div');cap.className='art-caption';const title=document.createElement('strong');title.textContent=item.title;const by=document.createElement('small');by.textContent=item.artist+' · '+item.date.split(' · ')[0];cap.append(title,by);btn.append(holder,cap);btn.addEventListener('click',()=>showArt(i));grid.append(btn)}}
+function showArt(i){const item=artCollection[i];document.getElementById('art-grid').style.display='none';const detail=document.getElementById('art-detail');detail.classList.add('open');document.getElementById('art-detail-title').textContent=item.title;document.getElementById('art-detail-meta').textContent=item.artist+' · '+item.date+' · '+item.medium;document.getElementById('art-detail-notes').textContent=item.notes;const holder=document.getElementById('art-detail-image');holder.replaceChildren();createArtImage(item,holder);const src=document.getElementById('art-detail-source');src.replaceChildren();src.append('Reproduction supplied via Wikipedia when available. ');const a=document.createElement('a');a.href='https://en.wikipedia.org/wiki/'+encodeURIComponent(item.wiki.replaceAll(' ','_'));a.target='_blank';a.rel='noopener noreferrer';a.textContent='VIEW SOURCE ↗';src.append(a);document.getElementById('art-panel').scrollTop=0}
+function artBack(){document.getElementById('art-detail').classList.remove('open');document.getElementById('art-grid').style.display='grid'}
+function openArt(){artBack();document.getElementById('art-overlay').classList.add('open');document.getElementById('art-overlay').setAttribute('aria-hidden','false');renderArt();document.getElementById('art-close').focus()}
+function closeArt(){document.getElementById('art-overlay').classList.remove('open');document.getElementById('art-overlay').setAttribute('aria-hidden','true');document.getElementById('archive-canvas').focus()}
+document.getElementById('art-close').addEventListener('click',closeArt);document.getElementById('art-back').addEventListener('click',artBack);document.getElementById('art-overlay').addEventListener('click',e=>{if(e.target.id==='art-overlay')closeArt()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('art-overlay').classList.contains('open')){e.stopImmediatePropagation();e.preventDefault();closeArt()}},true);
+window.openArt=openArt;
+
+const libraryKey='c4eri-library-v1';
+let libraryTab='all';
+function libraryItems(){let saved=[];try{saved=JSON.parse(localStorage.getItem(libraryKey)||'[]');if(!Array.isArray(saved))saved=[]}catch{}return [...libraryCollection,...saved]}
+function renderLibrary(){const grid=document.getElementById('library-entries');grid.replaceChildren();const items=libraryItems().filter(x=>libraryTab==='all'||x.kind===libraryTab);if(!items.length){const el=document.createElement('div');el.className='library-empty';el.textContent='An empty shelf, waiting for something worth keeping.';grid.append(el);return}for(const item of items){const card=document.createElement('article');card.className='library-entry';const kind=document.createElement('small');kind.textContent=item.kind==='article'?'ARTICLE':'BOOK';const title=document.createElement('strong');title.textContent=item.title;card.append(kind,title);if(item.author){const a=document.createElement('span');a.className='byline';a.textContent=item.author;card.append(a)}if(item.thoughts){const p=document.createElement('p');p.textContent=item.thoughts;card.append(p)}if(item.url&&/^https?:\/\//i.test(item.url)){const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='READ / VISIT ↗';card.append(a)}grid.append(card)}}
+function openLibrary(){document.getElementById('library-overlay').classList.add('open');document.getElementById('library-overlay').setAttribute('aria-hidden','false');renderLibrary();document.getElementById('library-close').focus()}
+function closeLibrary(){document.getElementById('library-overlay').classList.remove('open');document.getElementById('library-overlay').setAttribute('aria-hidden','true');document.getElementById('archive-canvas').focus()}
+document.getElementById('library-close').addEventListener('click',closeLibrary);
+document.getElementById('library-overlay').addEventListener('click',e=>{if(e.target.id==='library-overlay')closeLibrary()});
+document.querySelectorAll('[data-library-tab]').forEach(b=>b.addEventListener('click',()=>{libraryTab=b.dataset.libraryTab;document.querySelectorAll('[data-library-tab]').forEach(t=>t.classList.toggle('active',t===b));renderLibrary()}));
+document.getElementById('library-form').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;const v=Object.fromEntries(new FormData(f));v.title=(v.title||'').trim();if(!v.title)return;let saved=[];try{saved=JSON.parse(localStorage.getItem(libraryKey)||'[]');if(!Array.isArray(saved))saved=[]}catch{}saved.push(v);try{localStorage.setItem(libraryKey,JSON.stringify(saved))}catch{alert('Your browser could not save this entry.')}f.reset();libraryTab='all';document.querySelectorAll('[data-library-tab]').forEach(t=>t.classList.toggle('active',t.dataset.libraryTab==='all'));renderLibrary()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('library-overlay').classList.contains('open')){e.stopImmediatePropagation();e.preventDefault();closeLibrary()}},true);
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
 <script type="module">
 const host=document.getElementById('archive-canvas'),prompt=document.getElementById('prompt');
@@ -358,17 +502,58 @@ const writingTitles=['a collection of unfinished things','on remembering','the s
 for(let i=0;i<4;i++){const z=-33-i*5.1;box(.22,6.2,3.75,-16.72,6,z,stone,false);const tex=textCanvas(writingTitles[i],['some things are kept','because they cannot be','said aloud.','','an archive in progress.']);const m=new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide});plane(3.35,5.1,-16.56,6,z,m,Math.PI/2)}
 // Art gallery: procedural abstract paintings serve as placeholders, not fake claims of a collection.
 function artTexture(index){const c=document.createElement('canvas');c.width=600;c.height=780;const g=c.getContext('2d');g.fillStyle=['#bbb6ae','#e0d9cb','#8c8c88'][index%3];g.fillRect(0,0,600,780);for(let j=0;j<36;j++){const x=rnd()*600,y=rnd()*780,r=30+rnd()*210;g.fillStyle=['#f2eee5','#77756f','#d1c5b3','#b3a89a'][Math.floor(rnd()*4)];g.globalAlpha=.12+rnd()*.32;g.beginPath();g.ellipse(x,y,r,r*(.3+rnd()),rnd()*3,0,Math.PI*2);g.fill()}g.globalAlpha=1;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
-for(let i=0;i<5;i++){let z=-52-i*4.7;box(.18,5.7,3.9,16.74,6.2,z,gold,false);plane(3.52,5.25,16.59,6.2,z,new THREE.MeshBasicMaterial({map:artTexture(i),side:THREE.DoubleSide}),-Math.PI/2)}
+for(let i=0;i<5;i++){
+ let z=-52-i*4.7;box(.18,5.7,3.9,16.74,6.2,z,gold,false);
+ const surface=plane(3.52,5.25,16.59,6.2,z,new THREE.MeshBasicMaterial({map:artTexture(i),side:THREE.DoubleSide}),-Math.PI/2);
+ // Each framed piece loads its matching historical reproduction where available.
+ artImage(artCollection[i]).then(src=>{if(!src)return;new THREE.TextureLoader().load(src,tex=>{tex.colorSpace=THREE.SRGBColorSpace;surface.material.map=tex;surface.material.needsUpdate=true},undefined,()=>{})});
+}
 // Memory/map installation, as a cartographic artwork rather than a globe.
 const mapCanvas=document.createElement('canvas');mapCanvas.width=1000;mapCanvas.height=640;const mg=mapCanvas.getContext('2d');mg.fillStyle='#d7d1c4';mg.fillRect(0,0,1000,640);mg.strokeStyle='#b5b1a7';mg.lineWidth=1;for(let x=0;x<1000;x+=55){mg.beginPath();mg.moveTo(x,0);mg.lineTo(x,640);mg.stroke()}for(let y=0;y<640;y+=55){mg.beginPath();mg.moveTo(0,y);mg.lineTo(1000,y);mg.stroke()}mg.fillStyle='#a4a99c';for(let k=0;k<5;k++){mg.beginPath();let x=90+rnd()*800,y=60+rnd()*500;for(let j=0;j<16;j++){let a=j*Math.PI*2/16,rr=40+rnd()*95;mg.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}mg.closePath();mg.fill()}mg.fillStyle='#5e5c56';for(let i=0;i<14;i++){let x=50+rnd()*900,y=50+rnd()*540;mg.beginPath();mg.arc(x,y,2.5,0,Math.PI*2);mg.fill()}const mt=new THREE.CanvasTexture(mapCanvas);mt.colorSpace=THREE.SRGBColorSpace;
 box(.2,6.4,10.2,16.8,6,-7,stone,false);plane(9.5,5.8,16.61,6,-7,new THREE.MeshBasicMaterial({map:mt,side:THREE.DoubleSide}),-Math.PI/2);
 // The digital nature is visible in occasional hairline geometry and slowly drifting dust.
+
+// THE LIBRARY: a recessed reading sanctuary in the western gallery.
+// Shelves are deliberately architectural: warm stone, slim bronze ribs, hundreds of varied spines.
+const libraryWood=material('#a69b8c',.77),libraryDark=material('#6d6861',.82),libraryIvory=material('#e9e3d8',.87);
+const bookColors=['#b7a99a','#c9c1b4','#8b8984','#e3ddd2','#a59c90','#6f716e','#d0c5b7','#b8b6ae'];
+// An illuminated alcove with curved crown and a softly glowing reading table.
+box(.42,10.8,16.7,-16.35,7.5,-54.7,libraryWood,false);
+for(let zz of [-61.5,-47.8])box(2.5,11,.28,-14.8,7.4,zz,stone,false);
+for(let yy of [3.1,5.15,7.2,9.25,11.3]){
+ box(1.15,.14,13.8,-15.4,yy,-54.7,libraryWood,false);
+ box(.12,.09,13.8,-14.77,yy+.06,-54.7,gold,false);
+}
+// Volumes have different heights, thicknesses, colors and a few luminous gaps.
+let seedBook=61;const bookRnd=()=>{seedBook=(1664525*seedBook+1013904223)>>>0;return seedBook/4294967296};
+for(let row=0;row<4;row++){
+ let zz=-61.25;
+ while(zz<-48.05){let thick=.11+bookRnd()*.14;let tall=1.05+bookRnd()*.75;
+ const col=bookColors[Math.floor(bookRnd()*bookColors.length)];
+ const vol=box(.46,tall,thick,-15.13,3.22+row*2.05+tall/2,zz,material(col,.86),false);
+ vol.rotation.x=(bookRnd()-.5)*.045;
+ if(bookRnd()>.75)box(.014,tall*.78,.012,-14.89,vol.position.y,zz,trim,false);
+ zz+=thick+.025+bookRnd()*.045;
+ }
+}
+// A freestanding, softly lit reading lectern: the collection's interactive focal point.
+const pedestal=mesh(new THREE.CylinderGeometry(.86,1.08,1.15,64),stone,-11.2,.58,-55,false);
+const pedestalTop=cylinder(1.05,1.05,.09,-11.2,1.21,-55,libraryIvory);
+const openBook=box(1.05,.055,.74,-11.2,1.29,-55,libraryIvory,false);
+for(let side of [-1,1]){
+ const pg=box(.48,.025,.68,-11.2+side*.27,1.34,-55,new THREE.MeshBasicMaterial({color:'#faf8ef'}),false);
+ pg.rotation.z=side*.09;
+}
+const readingLight=new THREE.PointLight(0xfff5df,32,9,2);readingLight.position.set(-12.8,7.8,-55);scene.add(readingLight);
+// Suspended concentric arcs give the library its impossible, dreamlike ceiling.
+for(let i=0;i<3;i++){const arc=new THREE.Mesh(new THREE.TorusGeometry(2.5+i*.8,.022,8,96,Math.PI),new THREE.MeshBasicMaterial({color:'#ddd6ca',transparent:true,opacity:.48}));arc.position.set(-12.8,12.5+i*.3,-55);arc.rotation.y=Math.PI/2;scene.add(arc)}
+
 const particles=new Float32Array(350*3);for(let i=0;i<350;i++){particles[i*3]=(rnd()-.5)*30;particles[i*3+1]=1+rnd()*14;particles[i*3+2]=17-rnd()*93}const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(particles,3));const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:'#f7f6f2',size:.065,transparent:true,opacity:.46,depthWrite:false}));scene.add(dust);
 // Translucent camera-facing orb, not a hard-edged sphere.
 const oc=document.createElement('canvas');oc.width=oc.height=256;const og=oc.getContext('2d');let gr=og.createRadialGradient(128,128,2,128,128,127);for(const [t,c] of [[0,'rgba(38,39,41,1)'],[.19,'rgba(50,51,53,.98)'],[.39,'rgba(100,101,103,.85)'],[.58,'rgba(170,171,173,.43)'],[.78,'rgba(194,196,198,.13)'],[1,'rgba(210,212,215,0)']])gr.addColorStop(t,c);og.fillStyle=gr;og.fillRect(0,0,256,256);const ot=new THREE.CanvasTexture(oc);ot.colorSpace=THREE.SRGBColorSpace;const orb=new THREE.Sprite(new THREE.SpriteMaterial({map:ot,transparent:true,depthWrite:false}));orb.scale.set(1.85,1.85,1);orb.renderOrder=10;scene.add(orb);
 const playerShadow=mesh(new THREE.CircleGeometry(.55,40),new THREE.MeshBasicMaterial({color:'#6b6965',transparent:true,opacity:.13,depthWrite:false}),0,.025,8,false);playerShadow.rotation.x=-Math.PI/2;
 const pos=new THREE.Vector3(0,0,10);let active=false,last=performance.now(),time=0;const goal=new THREE.Vector3(),focus=new THREE.Vector3(0,2,0),aim=new THREE.Vector3();
-const exhibits=[{x:0,z:-14,r:6.2,action:'thoughts'},{x:-12,z:-39,r:5.5,text:'A corridor for writing. This collection is still being assembled.'},{x:12,z:-60,r:6,text:'An art collection. Paintings and personal reflections will live here.'},{x:12,z:-7,r:6,text:'A map of places, memories, and possibilities. More to come.'},{x:0,z:-74,r:5.2,text:'Beyond this threshold, more of the archive is waiting to be made.'}];
+const exhibits=[{x:0,z:-14,r:6.2,action:'thoughts'},{x:-12,z:-39,r:5.5,text:'A corridor for writing. This collection is still being assembled.'},{x:-11.2,z:-55,r:3.6,action:'library'},{x:12,z:-60,r:6,action:'art'},{x:12,z:-7,r:6,text:'A map of places, memories, and possibilities. More to come.'},{x:0,z:-74,r:5.2,text:'Beyond this threshold, more of the archive is waiting to be made.'}];
 function nearest(){let best=null,d=Infinity;for(const e of exhibits){const a=Math.hypot(pos.x-e.x,pos.z-e.z);if(a<e.r&&a<d){best=e;d=a}}return best}
 const archZ=[12,-7,-26,-45,-64];
 function tryMove(dx,dz){
@@ -380,19 +565,19 @@ function tryMove(dx,dz){
  // Slide along the wall rather than walking through it.
  if(Math.abs(pos.z-(archZ.find(z=>Math.abs(nz-(z+.55))<1.05)+.55))>=1.05)pos.x=nx;
 }
-function step(dx,dz){if(!active||window.dreamActive||document.getElementById('room-message').style.display!=='none')return;let l=Math.hypot(dx,dz)||1;tryMove(dx/l*.48,dz/l*.48)}
-function examine(){let e=nearest();if(!e)return;if(e.action==='thoughts')window.enterDream();else window.showObjectMessage(e.text)}
+function step(dx,dz){if(!active||window.dreamActive||document.getElementById('library-overlay').classList.contains('open')||document.getElementById('art-overlay').classList.contains('open')||document.getElementById('room-message').style.display!=='none')return;let l=Math.hypot(dx,dz)||1;tryMove(dx/l*.48,dz/l*.48)}
+function examine(){let e=nearest();if(!e)return;if(e.action==='thoughts')window.enterDream();else if(e.action==='library')window.openLibrary();else if(e.action==='art')window.openArt();else window.showObjectMessage(e.text)}
 function resize(){let w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(host);resize();camera.position.set(5.2,6.5,18.5);camera.lookAt(0,3,4);
 function tick(now){requestAnimationFrame(tick);const dt=Math.min((now-last)/1000,.06);last=now;if(!active)return;time+=dt;
-if(!window.dreamActive&&document.getElementById('room-message').style.display==='none'){const dx=Number(held.has('d')||held.has('arrowright'))-Number(held.has('a')||held.has('arrowleft'));const dz=Number(held.has('s')||held.has('arrowdown'))-Number(held.has('w')||held.has('arrowup'));if(dx||dz){let l=Math.hypot(dx,dz);tryMove(dx/l*dt*5.8,dz/l*dt*5.8)}}
+if(!window.dreamActive&&!document.getElementById('library-overlay').classList.contains('open')&&document.getElementById('room-message').style.display==='none'){const dx=Number(held.has('d')||held.has('arrowright'))-Number(held.has('a')||held.has('arrowleft'));const dz=Number(held.has('s')||held.has('arrowdown'))-Number(held.has('w')||held.has('arrowup'));if(dx||dz){let l=Math.hypot(dx,dz);tryMove(dx/l*dt*5.8,dz/l*dt*5.8)}}
 orb.position.set(pos.x,1.8+Math.sin(time*1.8)*.15,pos.z);orb.scale.setScalar(1.83+Math.sin(time*1.6)*.08);playerShadow.position.x=pos.x;playerShadow.position.z=pos.z;
 for(const s of sheets){s.paper.position.y=s.y+Math.sin(time*.42+s.phase)*.11;s.paper.rotation.y+=dt*.025}
 installation.rotation.y=Math.sin(time*.16)*.09;ring.rotation.z=time*.025;dust.rotation.y=Math.sin(time*.03)*.015;
 // The camera tracks the orb but continually reveals perspective and parallax.
 goal.set(pos.x+4.6+Math.sin(pos.z*.08)*.8,6.6,pos.z+8.1);camera.position.lerp(goal,1-Math.exp(-dt*2.3));aim.set(pos.x,2.8,pos.z-5.2);focus.lerp(aim,1-Math.exp(-dt*2.7));camera.lookAt(focus);
 prompt.textContent=document.getElementById('room-message').style.display==='none'&&nearest()?'[ E ] examine':'';renderer.render(scene,camera)}requestAnimationFrame(tick);
-window.archive3D={start(){active=true;resize()},stop(){active=false},step,examine};if(document.getElementById('world').style.display!=='none')window.archive3D.start();
+window.openLibrary=openLibrary;window.archive3D={start(){active=true;resize()},stop(){active=false},step,examine};if(document.getElementById('world').style.display!=='none')window.archive3D.start();
 }catch(err){console.error(err);host.innerHTML='<div style="padding:35px;text-align:center;line-height:1.8">The museum could not load.<br><small id="load-error"></small></div>';document.getElementById('load-error').textContent=err?.message||String(err)}
 </script>
 </body>
