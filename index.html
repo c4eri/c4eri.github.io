@@ -626,22 +626,27 @@ for(const layer of [{count:1450,size:.078,opacity:.62,color:'#fff9e9'},{count:65
 // Floating shafts of light soften the rigid edges of the stone corridor.
 const hazeMaterial=new THREE.MeshBasicMaterial({color:'#fff8eb',transparent:true,opacity:.065,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
 for(let z=9;z>-74;z-=16){for(let x of [-13,13]){const veil=new THREE.Mesh(new THREE.PlaneGeometry(4.8,11.5),hazeMaterial.clone());veil.position.set(x,8,z);veil.rotation.y=x>0?-.52:.52;scene.add(veil)}}
-// VISITOR ROOM: a recessed, dark architectural volume along the east gallery wall.
-// This is an additive installation; original orb, camera, movement and architecture are untouched.
-const traceBlack=new THREE.MeshBasicMaterial({color:0x090910,side:THREE.DoubleSide});
-const traceEdge=new THREE.MeshStandardMaterial({color:0x28232d,roughness:.92,metalness:.06});
-const traceFloor=new THREE.MeshStandardMaterial({color:0x13111b,roughness:.8});
-// Backing covers the cream wall; side walls, floor and ceiling create a deep visible alcove.
-box(.12,6.3,8.0,16.05,3.45,-39,traceBlack,false);
-box(4.2,.15,8.0,14,6.62,-39,traceBlack,false);
-box(4.2,.12,8.0,14,.35,-39,traceFloor,false);
-box(4.2,6.3,.13,14,3.45,-43,traceBlack,false);
-box(4.2,6.3,.13,14,3.45,-35,traceBlack,false);
-// A clean black threshold: open toward the gallery, no cream panel across the entrance.
-box(.22,6.5,.22,11.88,3.45,-43,traceEdge,false);
-box(.22,6.5,.22,11.88,3.45,-35,traceEdge,false);
-box(.22,.22,8.25,11.88,6.7,-39,traceEdge,false);
-const traceLight=new THREE.PointLight(0x77648c,2.3,10,2);traceLight.position.set(14,4,-39);scene.add(traceLight);
+// VISITOR ROOM: an inset portal centered in the existing east-wall bay at z=-39.
+// All geometry stays flush with the wall; original movement, orb and camera are untouched.
+const traceBlack=new THREE.MeshBasicMaterial({color:0x05050b,side:THREE.DoubleSide,depthWrite:true});
+const traceEdge=new THREE.MeshStandardMaterial({color:0x39313e,roughness:.85,metalness:.08});
+const traceInner=new THREE.MeshBasicMaterial({color:0x17121e,side:THREE.DoubleSide});
+// Bay is centered at z=-39, between the existing wall moldings at z=-42.35 and -35.65.
+// The black surface sits a few inches inside the gallery, hiding the cream panel behind it.
+box(.055,8.2,6.15,17.14,7.55,-39,traceBlack,false);
+// Layered inset reveals: narrow inner edges create perspective without a projecting box.
+box(.12,8.55,.16,17.04,7.55,-42.12,traceEdge,false);
+box(.12,8.55,.16,17.04,7.55,-35.88,traceEdge,false);
+box(.12,.16,6.40,17.04,11.82,-39,traceEdge,false);
+box(.12,.14,6.40,17.04,3.27,-39,traceEdge,false);
+for(let k=0;k<3;k++){
+ const x=16.98-k*.20, inset=k*.20;
+ const edge=new THREE.MeshBasicMaterial({color:k===0?0x312b39:0x1a1723,side:THREE.DoubleSide});
+ box(.045,8.2-inset*2,.045,x,7.55,-41.97+inset,edge,false);
+ box(.045,8.2-inset*2,.045,x,7.55,-36.03-inset,edge,false);
+ box(.045,.045,6.0-inset*2,x,11.65-inset,-39,edge,false);
+}
+const traceLight=new THREE.PointLight(0x746286,1.1,6,2);traceLight.position.set(16.5,7.2,-39);scene.add(traceLight);
 const traceLetters=[];
 const traceGlyphs='AEIOUMNRS?012345';
 for(let i=0;i<65;i++){
@@ -650,16 +655,16 @@ for(let i=0;i<65;i++){
  ctx.font=(23+i%4*5)+'px Georgia';ctx.fillStyle=i%3?'rgba(216,206,226,.82)':'rgba(191,174,209,.62)';
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(traceGlyphs[(i*7+i*i)%traceGlyphs.length],32,32);
  const tex=new THREE.CanvasTexture(c);
- const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,opacity:.26+(i%5)*.09,depthWrite:false}));
- const x=12.25+((i*37)%97)/97*3.2, y=.85+((i*29)%83)/83*5.0,z=-42.55+((i*53)%89)/89*7.1;
- sp.position.set(x,y,z);sp.scale.setScalar(.19+(i%4)*.1);scene.add(sp);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,opacity:.26+(i%5)*.09,depthWrite:false,depthTest:false}));
+ const x=16.55+((i*37)%97)/97*.45, y=3.75+((i*29)%83)/83*7.3,z=-41.7+((i*53)%89)/89*5.4;
+ sp.position.set(x,y,z);sp.scale.setScalar(.16+(i%4)*.10);scene.add(sp);
  traceLetters.push({sp,y,phase:i*1.79});
 }
 const traceSpecks=[];
-const traceSpeckMat=new THREE.MeshBasicMaterial({color:0xd8cce6,transparent:true,opacity:.35,depthWrite:false});
+const traceSpeckMat=new THREE.MeshBasicMaterial({color:0xd8cce6,transparent:true,opacity:.35,depthWrite:false,depthTest:false});
 for(let i=0;i<80;i++){
  const dot=new THREE.Mesh(new THREE.SphereGeometry(.018+(i%4)*.009,5,4),traceSpeckMat);
- dot.position.set(12.2+((i*19)%97)/97*3.5,.8+((i*43)%89)/89*5.2,-42.7+((i*31)%83)/83*7.4);
+ dot.position.set(16.5+((i*19)%97)/97*.55,3.65+((i*43)%89)/89*7.5,-41.8+((i*31)%83)/83*5.6);
  scene.add(dot);traceSpecks.push({dot,y:dot.position.y,phase:i*2.1});
 }
 // Translucent camera-facing orb, not a hard-edged sphere.
