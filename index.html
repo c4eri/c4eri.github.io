@@ -626,27 +626,32 @@ for(const layer of [{count:1450,size:.078,opacity:.62,color:'#fff9e9'},{count:65
 // Floating shafts of light soften the rigid edges of the stone corridor.
 const hazeMaterial=new THREE.MeshBasicMaterial({color:'#fff8eb',transparent:true,opacity:.065,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
 for(let z=9;z>-74;z-=16){for(let x of [-13,13]){const veil=new THREE.Mesh(new THREE.PlaneGeometry(4.8,11.5),hazeMaterial.clone());veil.position.set(x,8,z);veil.rotation.y=x>0?-.52:.52;scene.add(veil)}}
-// VISITOR ROOM: an inset portal centered in the existing east-wall bay at z=-39.
-// All geometry stays flush with the wall; original movement, orb and camera are untouched.
-const traceBlack=new THREE.MeshBasicMaterial({color:0x05050b,side:THREE.DoubleSide,depthWrite:true});
-const traceEdge=new THREE.MeshStandardMaterial({color:0x39313e,roughness:.85,metalness:.08});
-const traceInner=new THREE.MeshBasicMaterial({color:0x17121e,side:THREE.DoubleSide});
-// Bay is centered at z=-39, between the existing wall moldings at z=-42.35 and -35.65.
-// The black surface sits a few inches inside the gallery, hiding the cream panel behind it.
-box(.055,8.2,6.15,17.14,7.55,-39,traceBlack,false);
-// Layered inset reveals: narrow inner edges create perspective without a projecting box.
-box(.12,8.55,.16,17.04,7.55,-42.12,traceEdge,false);
-box(.12,8.55,.16,17.04,7.55,-35.88,traceEdge,false);
-box(.12,.16,6.40,17.04,11.82,-39,traceEdge,false);
-box(.12,.14,6.40,17.04,3.27,-39,traceEdge,false);
-for(let k=0;k<3;k++){
- const x=16.98-k*.20, inset=k*.20;
- const edge=new THREE.MeshBasicMaterial({color:k===0?0x312b39:0x1a1723,side:THREE.DoubleSide});
- box(.045,8.2-inset*2,.045,x,7.55,-41.97+inset,edge,false);
- box(.045,8.2-inset*2,.045,x,7.55,-36.03-inset,edge,false);
- box(.045,.045,6.0-inset*2,x,11.65-inset,-39,edge,false);
-}
-const traceLight=new THREE.PointLight(0x746286,1.1,6,2);traceLight.position.set(16.5,7.2,-39);scene.add(traceLight);
+// VISITOR ROOM: floor-to-ceiling perspective portal, centered in the z=-39 wall bay.
+// This is a visual-only addition; original player, camera, movement and museum geometry stay unchanged.
+const traceCanvas=document.createElement('canvas');traceCanvas.width=768;traceCanvas.height=1440;
+const tc=traceCanvas.getContext('2d'),tw=traceCanvas.width,th=traceCanvas.height;
+const grad=tc.createLinearGradient(0,0,0,th);grad.addColorStop(0,'#070610');grad.addColorStop(.55,'#15111e');grad.addColorStop(1,'#06050b');tc.fillStyle=grad;tc.fillRect(0,0,tw,th);
+// Receding ceiling, floor and side walls give the doorway the appearance of a real room.
+const vanishX=tw*.5,vanishY=th*.51;
+function portalPoly(points,c){tc.fillStyle=c;tc.beginPath();tc.moveTo(...points[0]);for(let j=1;j<points.length;j++)tc.lineTo(...points[j]);tc.closePath();tc.fill()}
+portalPoly([[0,0],[tw*.31,th*.28],[tw*.69,th*.28],[tw,0]],'#100d18');
+portalPoly([[0,th],[tw*.31,th*.75],[tw*.69,th*.75],[tw,th]],'#211a29');
+portalPoly([[0,0],[tw*.31,th*.28],[tw*.31,th*.75],[0,th]],'#191422');
+portalPoly([[tw,0],[tw*.69,th*.28],[tw*.69,th*.75],[tw,th]],'#100d19');
+const far=tc.createRadialGradient(vanishX,vanishY,10,vanishX,vanishY,tw*.44);far.addColorStop(0,'#262034');far.addColorStop(1,'#090711');tc.fillStyle=far;tc.fillRect(tw*.31,th*.28,tw*.38,th*.47);
+tc.strokeStyle='rgba(166,145,185,.17)';tc.lineWidth=2;
+for(const [ax,ay,bx,by] of [[0,0,tw*.31,th*.28],[tw,0,tw*.69,th*.28],[0,th,tw*.31,th*.75],[tw,th,tw*.69,th*.75]]){tc.beginPath();tc.moveTo(ax,ay);tc.lineTo(bx,by);tc.stroke()}
+for(let k=1;k<5;k++){const t=k/5;tc.strokeStyle='rgba(169,145,184,'+(.10*(1-t))+')';tc.beginPath();tc.moveTo(tw*.31*t,th*.28*t);tc.lineTo(tw*(1-.31*t),th*.28*t);tc.moveTo(tw*.31*t,th*(1-.25*t));tc.lineTo(tw*(1-.31*t),th*(1-.25*t));tc.stroke()}
+const traceTexture=new THREE.CanvasTexture(traceCanvas);traceTexture.colorSpace=THREE.SRGBColorSpace;
+const tracePortal=new THREE.Mesh(new THREE.PlaneGeometry(6.65,12.3),new THREE.MeshBasicMaterial({map:traceTexture,side:THREE.DoubleSide,depthWrite:true}));
+tracePortal.rotation.y=-Math.PI/2;tracePortal.position.set(17.08,6.15,-39);scene.add(tracePortal);
+// Thin jambs, threshold at floor level and a lintel, all aligned with the bay center.
+const traceEdge=new THREE.MeshStandardMaterial({color:0x332c3c,roughness:.91,metalness:0});
+box(.12,12.3,.13,16.98,6.15,-42.38,traceEdge,false);
+box(.12,12.3,.13,16.98,6.15,-35.62,traceEdge,false);
+box(.12,.14,6.9,16.98,12.34,-39,traceEdge,false);
+box(.12,.055,6.9,16.98,.0275,-39,traceEdge,false);
+const traceLight=new THREE.PointLight(0x746286,.75,6,2);traceLight.position.set(16.4,6.2,-39);scene.add(traceLight);
 const traceLetters=[];
 const traceGlyphs='AEIOUMNRS?012345';
 for(let i=0;i<65;i++){
@@ -656,7 +661,7 @@ for(let i=0;i<65;i++){
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(traceGlyphs[(i*7+i*i)%traceGlyphs.length],32,32);
  const tex=new THREE.CanvasTexture(c);
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,opacity:.26+(i%5)*.09,depthWrite:false,depthTest:false}));
- const x=16.55+((i*37)%97)/97*.45, y=3.75+((i*29)%83)/83*7.3,z=-41.7+((i*53)%89)/89*5.4;
+ const x=16.60+((i*37)%97)/97*.32, y=.8+((i*29)%83)/83*10.7,z=-41.7+((i*53)%89)/89*5.4;
  sp.position.set(x,y,z);sp.scale.setScalar(.16+(i%4)*.10);scene.add(sp);
  traceLetters.push({sp,y,phase:i*1.79});
 }
@@ -664,7 +669,7 @@ const traceSpecks=[];
 const traceSpeckMat=new THREE.MeshBasicMaterial({color:0xd8cce6,transparent:true,opacity:.35,depthWrite:false,depthTest:false});
 for(let i=0;i<80;i++){
  const dot=new THREE.Mesh(new THREE.SphereGeometry(.018+(i%4)*.009,5,4),traceSpeckMat);
- dot.position.set(16.5+((i*19)%97)/97*.55,3.65+((i*43)%89)/89*7.5,-41.8+((i*31)%83)/83*5.6);
+ dot.position.set(16.55+((i*19)%97)/97*.38,.6+((i*43)%89)/89*11.0,-41.8+((i*31)%83)/83*5.6);
  scene.add(dot);traceSpecks.push({dot,y:dot.position.y,phase:i*2.1});
 }
 // Translucent camera-facing orb, not a hard-edged sphere.
