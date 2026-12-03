@@ -215,7 +215,43 @@ Tuesday Wednesday and Friday at/ after 4
 Thursday: at/after 11 am
 Saturday and Sunday all day`,
 `Do you think that Jesus, the son of a carpenter, smelt the wood of the cross and temporarily thought of home?`,
-`Hai sorry for being a bitch I need to make up for it so here I am in purgatory paying for my sins. I don’t want opps anymore and I was mean to you so truly I do apologize and I hope we can be besties again but like if u don’t want to thats coo just know I am sorry! Goodnight`
+`Hai sorry for being a bitch I need to make up for it so here I am in purgatory paying for my sins. I don’t want opps anymore and I was mean to you so truly I do apologize and I hope we can be besties again but like if u don’t want to thats coo just know I am sorry! Goodnight`,
+`People are like
+Racist but for looks like if ur ugly ur fucked lowkey like people r so much nicer if you’re better looking omg`,
+`Luke 17:21 The kingdom of God is within you`,
+`Reality  is a lie
+ you are handed a personality, a worldview, you are told who you are, what you think, and what is true which creates the ego you believe the thoughts that contradict your reality (worries) before anything`,
+`definition of novelty: increasing complexity, increasing interconnectedness, increasing unexpectedness, the rapid appearance of new forms (ideas, technologies, cultures, life itself)
+the universe has a directional tendency towards novelty, the universe has a tendency to choose order
+history is an acceleration towards something brand new
+emergence of more and more complex technologies and forms that are built on previously achieved levels of complexity`,
+`As above, so below
+As within, so without 
+As the universe, so the soul`,
+`“We are travelers on a cosmic journey,stardust,swirling and dancing in the eddies and whirlpools of infinity. Life is eternal. We have stopped for a moment to encounter each other, to meet, to love, to share.This is a precious moment. It is a little parenthesis in eternity.”`,
+`The one
+ultimate source of everything
+Nous (Divine intellect)
+containes eternal forms the perfect intelligible patterns of reality
+Soul
+mediates between the intelligible and physical worlds and gives life and order to the cosmos
+the material world
+the physical universe`,
+`Modern scientists have only recently recognised fascia as an organ in itself and have begun to explore the properties of it, even though the fascia have been part of ancient medicine for centuries.
+Yin yoga targets fascia through long passive holds using gravity - energy channels used to be referred to as Nadis that distribute life force energy (prana)
+Traditional Chinese medicine and acupuncture
+What is it?
+ thin web like connective tissue that surrounds every muscle and holds every organ in place
+piezoeleticity: when you stretch, move, or apply pressure to fascia, the mechanical stress distorts the collaged crystals that creates tiny natural electrical currents
+same energy that certain minerals like quartz generate when compressed of subjected to pressure
+quartz crystals are used to power watches, radios, and computers
+functions like a semiconductor of energy
+when the fascia dries our due to dehydration or lack of movement, it becomes dry, sticky, and a poor conductor
+reminds me of the subliminal community and with manifestation
+subliminals are sound waves (acousic energy) that enter your ears and travel through the fluid fileld fascia to reach your cells
+sound travels 4x faster in water than in air, and dehydrated fascia fampens sound waves and blocks vibrations
+because subliminals aim to trigger a subconciosys shift that alters your physical state and behaviors
+for a mental intention to manifst as a physical change, your nervous system and fascia must communicate`
 ];
 let items=[],dreamFrame=0,lastFrame=0,openedNote=null,scrollVelocity=0;const field=$("dream-field");const random=(a,b)=>a+Math.random()*(b-a);
 function createFragments(){field.replaceChildren();items=[];const shuffled=[...notes].sort(()=>Math.random()-.5);shuffled.forEach((note,i)=>{const el=document.createElement("button");el.type="button";el.className="fragment"+(note.length>230?" long":"");const span=document.createElement("span");span.className="fragment-text";span.textContent=note;el.append(span);el.style.setProperty("--x",random(3,77)+"%");el.style.setProperty("--font",random(13,22)+"px");el.style.setProperty("--alpha",random(.4,.87));el.style.setProperty("--lines",note.length>230?4:note.length>100?5:7);el.onclick=()=>openNote(note);field.append(el);const item={el,y:random(-innerHeight,innerHeight*2.5)+i*46,speed:random(9,25),paused:false,alpha:el.style.getPropertyValue("--alpha")};items.push(item);el.addEventListener("pointerenter",()=>{item.paused=true;item.el.style.setProperty("--alpha","1");item.el.style.zIndex="8"});el.addEventListener("pointerleave",()=>{item.paused=false;item.el.style.setProperty("--alpha",item.alpha);item.el.style.zIndex=""});el.addEventListener("focus",()=>{item.paused=true;item.el.style.setProperty("--alpha","1")});el.addEventListener("blur",()=>{item.paused=false;item.el.style.setProperty("--alpha",item.alpha)});el.style.setProperty("--y",item.y+"px")})}
@@ -228,11 +264,12 @@ field.addEventListener("wheel",e=>{if(!dreamActive||openedNote)return;e.preventD
 let touchY=null;field.addEventListener("touchstart",e=>touchY=e.touches[0]?.clientY??null,{passive:true});field.addEventListener("touchmove",e=>{if(touchY===null||openedNote)return;const y=e.touches[0].clientY,dy=y-touchY;touchY=y;for(const item of items){item.y+=dy;item.el.style.setProperty("--y",item.y+"px")}}, {passive:true});field.addEventListener("touchend",()=>touchY=null);
 $("note-modal").addEventListener("click",e=>{if(e.target===$("note-modal"))closeNote()});
 </script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
 <script type="module">
 const host=document.getElementById('archive-canvas'),prompt=document.getElementById('prompt');
 try {
-const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js');
-const {Reflector}=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/objects/Reflector.js');
+const THREE=await import('three');
+const {Reflector}=await import('three/addons/objects/Reflector.js');
 const scene=new THREE.Scene();scene.background=new THREE.Color('#d6d3cc');scene.fog=new THREE.FogExp2('#d6d3cc',.013);
 const camera=new THREE.PerspectiveCamera(53,1,.1,240);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance',alpha:false});
@@ -356,7 +393,7 @@ installation.rotation.y=Math.sin(time*.16)*.09;ring.rotation.z=time*.025;dust.ro
 goal.set(pos.x+4.6+Math.sin(pos.z*.08)*.8,6.6,pos.z+8.1);camera.position.lerp(goal,1-Math.exp(-dt*2.3));aim.set(pos.x,2.8,pos.z-5.2);focus.lerp(aim,1-Math.exp(-dt*2.7));camera.lookAt(focus);
 prompt.textContent=document.getElementById('room-message').style.display==='none'&&nearest()?'[ E ] examine':'';renderer.render(scene,camera)}requestAnimationFrame(tick);
 window.archive3D={start(){active=true;resize()},stop(){active=false},step,examine};if(document.getElementById('world').style.display!=='none')window.archive3D.start();
-}catch(err){console.error(err);host.innerHTML='<div style="padding:35px;text-align:center;line-height:1.8">The museum could not load. Please check your internet connection and refresh.<br><small>WebGL and Three.js are required.</small></div>'}
+}catch(err){console.error(err);host.innerHTML='<div style="padding:35px;text-align:center;line-height:1.8">The museum could not load.<br><small id="load-error"></small></div>';document.getElementById('load-error').textContent=err?.message||String(err)}
 </script>
 </body>
 </html>
