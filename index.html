@@ -6,26 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>c4eri</title>
-<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&display=swap" rel="stylesheet">
-   
+
+    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        /* Dialogue choices fade in */
-
-#choices button {
-    animation: fadeIn 0.4s ease-in forwards;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(5px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
         body {
             background-color: #f7f7f2;
             color: #222;
@@ -40,6 +24,8 @@
             justify-content: center;
             align-items: center;
             text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
         }
 
         h1 {
@@ -59,6 +45,7 @@
             padding: 13px 32px;
             background: transparent;
             border: 1px solid #222;
+            color: #222;
             font-family: inherit;
             font-size: 12px;
             letter-spacing: 2px;
@@ -70,276 +57,342 @@
             background: #222;
             color: #fff;
         }
+
+        /* GAME SCREEN */
+
         .game-screen {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 40px;
-    padding: 20px;
-    box-sizing: border-box;
-}
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            padding: 70px 20px 40px;
+            box-sizing: border-box;
+        }
 
-.character {
-    text-align: center;
-}
+        /* CLAIRE */
 
-.character p {
-    font-size: 12px;
-    letter-spacing: 3px;
-}
+        .character {
+            text-align: center;
+        }
 
-.bunny {
-    width: 120px;
-    height: auto;
-    image-rendering: pixelated;
-    display: block;
-    margin: 0 auto;
-}
+        .bunny {
+            width: 120px;
+            height: auto;
+            image-rendering: pixelated;
+            display: block;
+            margin: 0 auto;
+        }
 
-.dialogue-box {
-    width: 100%;
-    max-width: 500px;
-    min-height: 140px;
-    border: 1px solid #222;
-    padding: 25px;
-    box-sizing: border-box;
-    text-align: left;
-}
+        /* DIALOGUE BOX */
 
-#dialogue-text {
-    font-size: 17px;
-    letter-spacing: 0;
-    line-height: 1.6;
-    margin: 0 0 20px;
-}
+        .dialogue-box {
+            width: 100%;
+            max-width: 500px;
+            min-height: 140px;
+            border: 1px solid #222;
+            padding: 25px;
+            box-sizing: border-box;
+            text-align: left;
+            cursor: pointer;
+        }
 
-#choices {
-    width: 100%;
-    max-width: 500px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-    margin-top: -20px;
-}
+        #dialogue-text {
+            font-size: 17px;
+            letter-spacing: 0;
+            line-height: 1.6;
+            margin: 0;
+        }
 
-#choices button {
-    margin-top: 0;
-    padding: 8px 12px;
-    font-size: 14px;
-    letter-spacing: 0;
-}
-         .skip-button {
-    position: fixed;
-    top: 25px;
-    right: 25px;
-    border: none;
-    padding: 10px;
-    font-size: 12px;
-    background: transparent;
-    z-index: 10;
-}
+        /* CHOICES OUTSIDE DIALOGUE BOX */
 
-.skip-button:hover {
-    background: transparent;
-    color: #777;
-}
+        #choices {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        #choices button {
+            padding: 8px 12px;
+            font-size: 14px;
+            letter-spacing: 0;
+            animation: fadeIn 0.4s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* SKIP BUTTON */
+
+        .skip-button {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            border: none;
+            padding: 10px;
+            font-size: 12px;
+            background: transparent;
+            z-index: 10;
+        }
+
+        .skip-button:hover {
+            background: transparent;
+            color: #777;
+        }
     </style>
 </head>
 
 <body>
 
+    <!-- HOMEPAGE -->
+
     <div class="container" id="home">
-    <h1>c4eri</h1>
-    <p>an interactive personal archive.</p>
-    <button onclick="startGame()">ENTER WORLD →</button>
-</div>
+        <h1>c4eri</h1>
+        <p>an interactive personal archive.</p>
+        <button onclick="startGame()">ENTER WORLD →</button>
+    </div>
 
-<div class="game-screen" id="game" style="display: none;">
-<button class="skip-button" onclick="enterWorld()">SKIP →</button>
-    <div class="character">
-        <p>CLAIRE</p>
+
+    <!-- CLAIRE INTRODUCTION -->
+
+    <div class="game-screen" id="game" style="display: none;">
+
+        <button class="skip-button" onclick="enterWorld()">
+            SKIP →
+        </button>
+
         <div class="character">
-    <p>CLAIRE</p>
-    <img src="claire-idle-final.png" class="bunny" alt="Claire the bunny">
-</div>
+            <img
+                src="claire-idle-final.png"
+                class="bunny"
+                alt="Claire the bunny"
+            >
+        </div>
 
-<div id="choices"></div>
+        <div class="dialogue-box">
+            <p id="dialogue-text"></p>
+        </div>
 
-</div> 
+        <div id="choices"></div>
+
+    </div>
+
+
+    <!-- TEMPORARY WORLD SCREEN -->
+
     <div class="container" id="world" style="display: none;">
-    <h1>c4eri</h1>
-    <p>the world is still being built.</p>
-    <button onclick="returnHome()">← BACK HOME</button>
-</div>
-    // Enter the world
-function enterWorld() {
-    clearInterval(typingInterval);
+        <h1>c4eri</h1>
+        <p>the world is still being built.</p>
+        <button onclick="returnHome()">← BACK HOME</button>
+    </div>
 
-    document.getElementById("home").style.display = "none";
-    document.getElementById("game").style.display = "none";
-    document.getElementById("world").style.display = "flex";
 
-    localStorage.setItem("visitedC4eri", "true");
-}
-
-// Return to the homepage
-function returnHome() {
-    document.getElementById("world").style.display = "none";
-    document.getElementById("game").style.display = "none";
-    document.getElementById("home").style.display = "flex";
-}
     <script>
-    // Claire's dialogue
-    const dialogue = {
-        intro: {
-    lines: [
-        "Oh. Hello.",
-        "Welcome to my website. I'm Claire.",
-        "Well... I am Claire, in a way.",
-        "The real Claire is probably off doing something else.",
-        "But she made me, so I suppose I'm a part of her.",
-        "Anyway. Would you like to look around?"
-    ],
-    choices: [
-        { text: "Yes, let's go.", next: "continue" },
-        { text: "Where are we going?", next: "where" }
-    ]
-},
 
-        where: {
-            lines: [
-                "Just around.",
-                "There are a few things I'd like to show you."
-            ],
-            choices: [
-                { text: "Okay, let's go.", next: "continue" }
-            ]
-        },
+        // CLAIRE'S DIALOGUE
 
-        continue: {
-    lines: [
-        "Alright. Come with me."
-    ],
-    choices: [
-        { text: "ENTER WORLD →", next: "world" }
-    ]
-}
-    };
+        const dialogue = {
 
-    let currentScene = "intro";
-    let currentLine = 0;
-    let typingInterval;
-    let isTyping = false;
-    let fullText = "";
+            intro: {
+                lines: [
+                    "Oh. Hello.",
+                    "Welcome to my website. I'm Claire.",
+                    "Well... I am Claire, in a way.",
+                    "The real Claire is probably off doing something else.",
+                    "But she made me, so I suppose I'm a part of her.",
+                    "Anyway. Would you like to look around?"
+                ],
 
-    // Start the game
-    function startGame() {
-        document.getElementById("home").style.display = "none";
-        document.getElementById("game").style.display = "flex";
+                choices: [
+                    { text: "Yes, let's go.", next: "continue" },
+                    { text: "Where are we going?", next: "where" }
+                ]
+            },
 
-        showDialogue("intro");
-    }
+            where: {
+                lines: [
+                    "Just around.",
+                    "There are a few things I'd like to show you."
+                ],
 
-    // Start a new dialogue scene
-    function showDialogue(scene) {
-        clearInterval(typingInterval);
+                choices: [
+                    { text: "Okay, let's go.", next: "continue" }
+                ]
+            },
 
-        currentScene = scene;
-        currentLine = 0;
+            continue: {
+                lines: [
+                    "Alright. Come with me."
+                ],
 
-        showLine();
-    }
-
-    // Display one line at a time
-    function showLine() {
-        clearInterval(typingInterval);
-
-        const textElement = document.getElementById("dialogue-text");
-        const choicesContainer = document.getElementById("choices");
-
-        textElement.textContent = "";
-        choicesContainer.innerHTML = "";
-
-        fullText = dialogue[currentScene].lines[currentLine];
-
-        isTyping = true;
-
-        let characterIndex = 0;
-
-        typingInterval = setInterval(() => {
-            textElement.textContent += fullText.charAt(characterIndex);
-            characterIndex++;
-
-            if (characterIndex >= fullText.length) {
-                finishTyping();
+                choices: [
+                    { text: "ENTER WORLD →", next: "world" }
+                ]
             }
-        }, 40);
-    }
+        };
 
-    // Finish typing the current line
-    function finishTyping() {
-        clearInterval(typingInterval);
 
-        document.getElementById("dialogue-text").textContent = fullText;
+        // TYPING ANIMATION VARIABLES
 
-        isTyping = false;
+        let currentScene = "intro";
+        let currentLine = 0;
+        let typingInterval;
+        let isTyping = false;
+        let fullText = "";
 
-        const lines = dialogue[currentScene].lines;
 
-        if (currentLine === lines.length - 1) {
-            showChoices(dialogue[currentScene].choices);
-        } else {
-            document.getElementById("dialogue-text").textContent += "  ▼";
-        }
-    }
+        // START GAME
 
-    // Display choices after the final line
-    function showChoices(choices) {
-        const choicesContainer = document.getElementById("choices");
+        function startGame() {
+            document.getElementById("home").style.display = "none";
+            document.getElementById("world").style.display = "none";
+            document.getElementById("game").style.display = "flex";
 
-        choicesContainer.innerHTML = "";
-
-        choices.forEach(choice => {
-            const button = document.createElement("button");
-
-            button.textContent = choice.text;
-
-            button.onclick = () => {
-    if (choice.next === "world") {
-        enterWorld();
-    } else {
-        showDialogue(choice.next);
-    }
-};
-            choicesContainer.appendChild(button);
-        });
-    }
-
-    // Click the dialogue box to continue
-    document.querySelector(".dialogue-box").addEventListener("click", function(event) {
-
-        // Don't interfere with choice buttons
-        if (event.target.closest("button")) {
-            return;
+            showDialogue("intro");
         }
 
-        // If Claire is typing, finish the sentence
-        if (isTyping) {
-            finishTyping();
-            return;
-        }
 
-        // Otherwise, move to the next line
-        const lines = dialogue[currentScene].lines;
+        // START A DIALOGUE SCENE
 
-        if (currentLine < lines.length - 1) {
-            currentLine++;
+        function showDialogue(scene) {
+            clearInterval(typingInterval);
+
+            currentScene = scene;
+            currentLine = 0;
+
             showLine();
         }
-    });
-</script>
+
+
+        // DISPLAY ONE LINE AT A TIME
+
+        function showLine() {
+            clearInterval(typingInterval);
+
+            const textElement = document.getElementById("dialogue-text");
+            const choicesContainer = document.getElementById("choices");
+
+            textElement.textContent = "";
+            choicesContainer.innerHTML = "";
+
+            fullText = dialogue[currentScene].lines[currentLine];
+
+            isTyping = true;
+
+            let characterIndex = 0;
+
+            typingInterval = setInterval(() => {
+                textElement.textContent += fullText.charAt(characterIndex);
+                characterIndex++;
+
+                if (characterIndex >= fullText.length) {
+                    finishTyping();
+                }
+            }, 40);
+        }
+
+
+        // FINISH TYPING
+
+        function finishTyping() {
+            clearInterval(typingInterval);
+
+            document.getElementById("dialogue-text").textContent = fullText;
+
+            isTyping = false;
+
+            const lines = dialogue[currentScene].lines;
+
+            if (currentLine === lines.length - 1) {
+                showChoices(dialogue[currentScene].choices);
+            } else {
+                document.getElementById("dialogue-text").textContent += "  ▼";
+            }
+        }
+
+
+        // DISPLAY CHOICES
+
+        function showChoices(choices) {
+            const choicesContainer = document.getElementById("choices");
+
+            choicesContainer.innerHTML = "";
+
+            choices.forEach(choice => {
+                const button = document.createElement("button");
+
+                button.textContent = choice.text;
+
+                button.onclick = () => {
+                    if (choice.next === "world") {
+                        enterWorld();
+                    } else {
+                        showDialogue(choice.next);
+                    }
+                };
+
+                choicesContainer.appendChild(button);
+            });
+        }
+
+
+        // CLICK DIALOGUE BOX TO CONTINUE
+
+        document.querySelector(".dialogue-box").addEventListener("click", function() {
+
+            if (isTyping) {
+                finishTyping();
+                return;
+            }
+
+            const lines = dialogue[currentScene].lines;
+
+            if (currentLine < lines.length - 1) {
+                currentLine++;
+                showLine();
+            }
+        });
+
+
+        // ENTER THE WORLD
+
+        function enterWorld() {
+            clearInterval(typingInterval);
+            isTyping = false;
+
+            document.getElementById("home").style.display = "none";
+            document.getElementById("game").style.display = "none";
+            document.getElementById("world").style.display = "flex";
+
+            localStorage.setItem("visitedC4eri", "true");
+        }
+
+
+        // RETURN TO HOMEPAGE
+
+        function returnHome() {
+            clearInterval(typingInterval);
+            isTyping = false;
+
+            document.getElementById("world").style.display = "none";
+            document.getElementById("game").style.display = "none";
+            document.getElementById("home").style.display = "flex";
+        }
+
+    </script>
+
 </body>
 </html>
