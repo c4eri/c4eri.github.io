@@ -91,9 +91,11 @@
 }
 
 .bunny {
-    font-size: 25px;
-    line-height: 1.3;
-    white-space: nowrap;
+    width: 120px;
+    height: auto;
+    image-rendering: pixelated;
+    display: block;
+    margin: 0 auto;
 }
 
 .dialogue-box {
@@ -159,11 +161,9 @@
 <button class="skip-button" onclick="enterWorld()">SKIP →</button>
     <div class="character">
         <p>CLAIRE</p>
-        <div class="bunny">(\_/)<br>( •_•)<br>/ >♡</div>
-    </div>
-
-    <div class="dialogue-box">
-    <p id="dialogue-text"></p>
+        <div class="character">
+    <p>CLAIRE</p>
+    <img src="claire-idle-final.png" class="bunny" alt="Claire the bunny">
 </div>
 
 <div id="choices"></div>
