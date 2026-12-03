@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta
@@ -17,6 +18,7 @@
     >
 
     <style>
+
         * {
             box-sizing: border-box;
         }
@@ -70,11 +72,75 @@
             margin-bottom: 22px;
         }
 
-        .intro-sprite {
-            width: 105px;
-            height: auto;
-            image-rendering: pixelated;
+        .skip {
+            position: fixed;
+            right: 20px;
+            top: 20px;
+            border: 0;
         }
+
+        /* INTRODUCTION ORB */
+
+        .intro-orb-space {
+            width: 105px;
+            height: 105px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .intro-orb {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+
+            background: radial-gradient(
+                circle at center,
+                #444444 0%,
+                #666666 28%,
+                #999999 55%,
+                #cccccc 78%,
+                rgba(225, 225, 225, 0) 100%
+            );
+
+            box-shadow:
+                0 0 7px 3px rgba(165, 165, 165, 0.35),
+                0 0 15px 6px rgba(205, 205, 205, 0.18);
+
+            animation:
+                orbFloat 3s ease-in-out infinite,
+                orbPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes orbFloat {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
+
+        }
+
+        @keyframes orbPulse {
+
+            0%, 100% {
+                box-shadow:
+                    0 0 7px 3px rgba(165, 165, 165, 0.35),
+                    0 0 15px 6px rgba(205, 205, 205, 0.18);
+            }
+
+            50% {
+                box-shadow:
+                    0 0 10px 4px rgba(165, 165, 165, 0.5),
+                    0 0 20px 8px rgba(205, 205, 205, 0.25);
+            }
+
+        }
+
+        /* DIALOGUE */
 
         .dialogue {
             width: 100%;
@@ -101,12 +167,7 @@
             padding: 8px 12px;
         }
 
-        .skip {
-            position: fixed;
-            right: 20px;
-            top: 20px;
-            border: 0;
-        }
+        /* BEDROOM */
 
         #world {
             gap: 12px;
@@ -174,6 +235,8 @@
             font-size: 17px;
         }
 
+        /* FLOATING NOTES SPACE */
+
         #dream {
             position: fixed;
             inset: 0;
@@ -197,10 +260,11 @@
             position: absolute;
             inset: 0;
             pointer-events: none;
+
             background: radial-gradient(
                 ellipse at 50% 48%,
                 transparent 15%,
-                rgba(155, 151, 143, .12) 100%
+                rgba(155, 151, 143, 0.12) 100%
             );
         }
 
@@ -225,13 +289,13 @@
             color: #333;
             white-space: pre-line;
             line-height: 1.5;
-            letter-spacing: .02em;
+            letter-spacing: 0.02em;
             opacity: var(--alpha);
             font-family: inherit;
             font-size: var(--font);
             transform: translate3d(0, var(--y), 0);
             cursor: pointer;
-            transition: opacity .35s, color .3s;
+            transition: opacity 0.35s, color 0.3s;
         }
 
         .fragment:hover,
@@ -273,7 +337,7 @@
             align-items: center;
             justify-content: center;
             padding: 24px;
-            background: rgba(247, 247, 242, .9);
+            background: rgba(247, 247, 242, 0.9);
         }
 
         #note-modal.open {
@@ -305,6 +369,8 @@
             margin: -12px -12px 15px 15px;
         }
 
+        /* TRANSITIONS */
+
         #fade {
             position: fixed;
             inset: 0;
@@ -312,7 +378,7 @@
             opacity: 0;
             pointer-events: none;
             z-index: 20;
-            transition: opacity .65s ease;
+            transition: opacity 0.65s ease;
         }
 
         #fade.on {
@@ -321,12 +387,15 @@
         }
 
         @media (min-width: 700px) {
+
             .touch {
                 display: none;
             }
+
         }
 
         @media (max-width: 600px) {
+
             .screen {
                 padding: 16px;
                 gap: 12px;
@@ -347,18 +416,28 @@
             #note-card {
                 padding: 22px;
             }
+
         }
 
         @media (prefers-reduced-motion: reduce) {
+
+            .intro-orb {
+                animation: none;
+            }
+
             #dream,
             #fade {
                 transition: none;
             }
+
         }
+
     </style>
+
 </head>
 
 <body>
+
 
     <!-- HOMEPAGE -->
 
@@ -385,21 +464,33 @@
         style="display: none;"
     >
 
-        <button class="skip" onclick="enterWorld()">
+        <button
+            class="skip"
+            onclick="enterWorld()"
+        >
             SKIP →
         </button>
 
-        <img
-            src="bunny.png"
-            class="intro-sprite"
-            alt="Claire, the pixel bunny"
-        >
+        <div class="intro-orb-space">
 
-        <div class="dialogue" id="intro-box">
+            <div
+                class="intro-orb"
+                aria-label="Floating gray orb"
+            ></div>
+
+        </div>
+
+        <div
+            class="dialogue"
+            id="intro-box"
+        >
             <span id="dialogue-text"></span>
         </div>
 
-        <div class="choices" id="choices"></div>
+        <div
+            class="choices"
+            id="choices"
+        ></div>
 
     </section>
 
@@ -432,7 +523,10 @@
 
         </div>
 
-        <div class="prompt" id="prompt"></div>
+        <div
+            class="prompt"
+            id="prompt"
+        ></div>
 
         <div
             id="room-message"
@@ -457,6 +551,7 @@
         </p>
 
         <div class="touch">
+
             <span></span>
 
             <button onclick="move(0, -1)">↑</button>
@@ -474,6 +569,7 @@
             <button onclick="move(0, 1)">↓</button>
 
             <span></span>
+
         </div>
 
         <button onclick="returnHome()">
@@ -483,9 +579,12 @@
     </section>
 
 
-    <!-- FLOATING NOTES SPACE -->
+    <!-- NOTES SPACE -->
 
-    <div id="dream" aria-label="Floating notes">
+    <div
+        id="dream"
+        aria-label="Floating notes"
+    >
 
         <div id="dream-field"></div>
 
@@ -530,7 +629,7 @@
         const $ = id => document.getElementById(id);
 
 
-        // INTRO DIALOGUE
+        // INTRODUCTION DIALOGUE
 
         const dialogue = {
 
@@ -610,9 +709,9 @@
         }
 
 
-        function showScene(s) {
+        function showScene(nextScene) {
 
-            scene = s;
+            scene = nextScene;
             line = 0;
 
             showLine();
@@ -658,20 +757,28 @@
 
             $("dialogue-text").textContent = full;
 
-            if (line === dialogue[scene].lines.length - 1) {
+            if (
+                line ===
+                dialogue[scene].lines.length - 1
+            ) {
 
                 dialogue[scene].choices.forEach(choice => {
 
-                    const button = document.createElement("button");
+                    const button =
+                        document.createElement("button");
 
                     button.textContent = choice.text;
 
                     button.onclick = () => {
 
                         if (choice.next === "world") {
+
                             enterWorld();
+
                         } else {
+
                             showScene(choice.next);
+
                         }
 
                     };
@@ -692,14 +799,18 @@
         $("intro-box").addEventListener("click", () => {
 
             if (typing) {
+
                 finishLine();
                 return;
+
             }
 
-            if (line < dialogue[scene].lines.length - 1) {
+            if (
+                line <
+                dialogue[scene].lines.length - 1
+            ) {
 
                 line++;
-
                 showLine();
 
             }
@@ -707,7 +818,7 @@
         });
 
 
-        // BEDROOM IMAGES
+        // BEDROOM SETUP
 
         const canvas = $("room");
 
@@ -715,16 +826,12 @@
 
         const bg = new Image();
 
-        const bunny = new Image();
-
         bg.onload = draw;
-        bunny.onload = draw;
 
         bg.src = "c4eri-bedroom.png";
-        bunny.src = "bunny.png";
 
 
-        // CLAIRE'S POSITION
+        // PLAYER POSITION
 
         const player = {
             x: 540,
@@ -732,7 +839,16 @@
         };
 
 
-        // BEDROOM OBJECTS
+        // SMOOTH VISUAL POSITION
+        // This lets the orb glide instead of jumping.
+
+        const visualPlayer = {
+            x: player.x,
+            y: player.y
+        };
+
+
+        // INTERACTIVE OBJECTS
 
         const objects = [
 
@@ -845,11 +961,148 @@
         }
 
 
-        // DRAW BEDROOM AND CLAIRE
+        // ANIMATED ORB
 
-        function draw() {
+        function drawOrb(time) {
 
-            if ($("world").style.display === "none") {
+            const seconds = time / 1000;
+
+            // Smoothly glide toward the player's position.
+
+            visualPlayer.x +=
+                (player.x - visualPlayer.x) * 0.18;
+
+            visualPlayer.y +=
+                (player.y - visualPlayer.y) * 0.18;
+
+            // Gentle floating motion.
+
+            const floatY =
+                Math.sin(seconds * 2.1) * 5;
+
+            // Slow breathing / pulsing effect.
+
+            const pulse =
+                (Math.sin(seconds * 1.7) + 1) / 2;
+
+            const x = visualPlayer.x;
+
+            const y = visualPlayer.y + floatY;
+
+            const closeToObject = near() !== null;
+
+            const glowStrength =
+                closeToObject ? 1.25 : 1;
+
+            const orbRadius =
+                6 + pulse * 0.5;
+
+            const glowRadius =
+                (16 + pulse * 4) * glowStrength;
+
+
+            // OUTER GLOW
+
+            const glow = ctx.createRadialGradient(
+                x,
+                y,
+                0,
+                x,
+                y,
+                glowRadius
+            );
+
+            glow.addColorStop(
+                0,
+                "rgba(150, 150, 150, 0.35)"
+            );
+
+            glow.addColorStop(
+                0.4,
+                "rgba(185, 185, 185, 0.22)"
+            );
+
+            glow.addColorStop(
+                1,
+                "rgba(220, 220, 220, 0)"
+            );
+
+            ctx.fillStyle = glow;
+
+            ctx.beginPath();
+
+            ctx.arc(
+                x,
+                y,
+                glowRadius,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+
+
+            // MAIN ORB
+            // Dark gray center, lighter edges.
+
+            const orbGradient = ctx.createRadialGradient(
+                x,
+                y,
+                0,
+                x,
+                y,
+                orbRadius
+            );
+
+            orbGradient.addColorStop(
+                0,
+                "#444444"
+            );
+
+            orbGradient.addColorStop(
+                0.28,
+                "#666666"
+            );
+
+            orbGradient.addColorStop(
+                0.55,
+                "#999999"
+            );
+
+            orbGradient.addColorStop(
+                0.8,
+                "#cccccc"
+            );
+
+            orbGradient.addColorStop(
+                1,
+                "rgba(225, 225, 225, 0)"
+            );
+
+            ctx.fillStyle = orbGradient;
+
+            ctx.beginPath();
+
+            ctx.arc(
+                x,
+                y,
+                orbRadius,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+
+        }
+
+
+        // DRAW BEDROOM
+
+        function draw(time = performance.now()) {
+
+            if (
+                $("world").style.display === "none"
+            ) {
                 return;
             }
 
@@ -860,9 +1113,13 @@
                 canvas.height
             );
 
-            // Draw bedroom
 
-            if (bg.complete && bg.naturalWidth > 0) {
+            // BACKGROUND
+
+            if (
+                bg.complete &&
+                bg.naturalWidth > 0
+            ) {
 
                 ctx.drawImage(
                     bg,
@@ -874,40 +1131,27 @@
 
             }
 
-            // Draw Claire without stretching
 
-            if (bunny.complete && bunny.naturalWidth > 0) {
+            // ORB
 
-                ctx.imageSmoothingEnabled = false;
+            drawOrb(time);
 
-                const height = 102;
 
-                const width =
-                    height *
-                    (bunny.naturalWidth / bunny.naturalHeight);
-
-                ctx.drawImage(
-                    bunny,
-                    Math.round(player.x - width / 2),
-                    Math.round(player.y - height / 2),
-                    Math.round(width),
-                    height
-                );
-
-            }
-
-            // Show E prompt only near objects
+            // INTERACTION PROMPT
 
             const nearbyObject = near();
 
-            if ($("room-message").style.display !== "none") {
+            if (
+                $("room-message").style.display !== "none"
+            ) {
 
                 $("prompt").textContent = "";
 
             } else if (nearbyObject) {
 
                 $("prompt").textContent =
-                    "[ E ] examine " + nearbyObject.name;
+                    "[ E ] examine " +
+                    nearbyObject.name;
 
             } else {
 
@@ -918,7 +1162,40 @@
         }
 
 
-        // MOVE CLAIRE
+        // CONTINUOUS BEDROOM ANIMATION
+
+        let bedroomAnimation = 0;
+
+        function animateBedroom(time) {
+
+            if (
+                $("world").style.display === "none"
+            ) {
+                bedroomAnimation = 0;
+                return;
+            }
+
+            draw(time);
+
+            bedroomAnimation =
+                requestAnimationFrame(animateBedroom);
+
+        }
+
+
+        function startBedroomAnimation() {
+
+            if (bedroomAnimation) {
+                return;
+            }
+
+            bedroomAnimation =
+                requestAnimationFrame(animateBedroom);
+
+        }
+
+
+        // MOVEMENT
 
         function move(dx, dy) {
 
@@ -931,6 +1208,7 @@
             }
 
             const x = player.x + dx * 14;
+
             const y = player.y + dy * 14;
 
             if (!blocked(x, y)) {
@@ -956,7 +1234,9 @@
                 return;
             }
 
-            if ($("room-message").style.display !== "none") {
+            if (
+                $("room-message").style.display !== "none"
+            ) {
 
                 closeRoomMessage();
                 return;
@@ -969,7 +1249,8 @@
                 return;
             }
 
-            // Bed opens the notes space
+
+            // THE BED ONLY OPENS WITH E
 
             if (object.name === "bed") {
 
@@ -977,6 +1258,7 @@
                 return;
 
             }
+
 
             $("room-text").textContent = object.text;
 
@@ -1008,10 +1290,16 @@
 
                     event.preventDefault();
 
-                    if ($("note-modal").classList.contains("open")) {
+                    if (
+                        $("note-modal").classList.contains("open")
+                    ) {
+
                         closeNote();
+
                     } else {
+
                         leaveDream();
+
                     }
 
                 }
@@ -1020,7 +1308,9 @@
 
             }
 
-            if ($("world").style.display === "none") {
+            if (
+                $("world").style.display === "none"
+            ) {
                 return;
             }
 
@@ -1076,14 +1366,21 @@
             typing = false;
 
             $("home").style.display = "none";
+
             $("game").style.display = "none";
+
             $("world").style.display = "flex";
 
             $("room-message").style.display = "none";
 
-            localStorage.setItem("visitedC4eri", "true");
+            localStorage.setItem(
+                "visitedC4eri",
+                "true"
+            );
 
             draw();
+
+            startBedroomAnimation();
 
             canvas.focus();
 
@@ -1095,17 +1392,23 @@
         function returnHome() {
 
             $("world").style.display = "none";
+
             $("game").style.display = "none";
+
             $("home").style.display = "flex";
+
+            cancelAnimationFrame(bedroomAnimation);
+
+            bedroomAnimation = 0;
 
         }
 
 
-        // NOTES
-        // Each entry is one note.
-        // The original text is preserved.
+        // PERSONAL NOTES
+        // Each quoted entry is one note.
 
         const notes = [
+
             "7 mins for the first one\nThurs to do:\nWork\nAfter work GET A BLUEBOOK\nClass\nMovie with Lauren\nPick up dinner stuff for Zoie\nStudy for midterm on Thurs\n\nGet a blue book for Friday",
 
             "Maybe my dad is right maybe I am the most selfish person ever. I do things subconsciously from my own ego and I don’t even realize it. Nothing feels real anymore\n\nI have spent SO much time thinking about myself and doing things for myself. All I do is think about what I can do to be more appealing or likeable or interesting but like that self centeredness is unappealing in itself.\n\nProbably half of my brain power for example goes into my eating and how my body looks and whether I’m fucking fat or not. And how my face looks and my screen time on unni is at an all time high thinking and planning what surgeries and fillers I need to get done and how much I need to save up. And then the other half goes into thinking about how I can seem more interesting and likeable and funny and cool to other people and it’s like bruh I feel so fucking selfish and self centered it makes me want to be religious and give myself up to something bigger than myself. Like God. Cause even if I don’t think it’s real Im not real either my ego and my thoughts are just a bunch of neurons and chemicals in my brain in a vessel of flesh to move it and it would be so nice to work and live for something other than myself. To understand that the validation I seek is already fulfilled from something greater than myself and greater than others. An everlasting love that I don’t need to constantly work for…. I am enough because the Bible tells me so. That seems very nice actually!  Time to plan what verse I wanna put in my bio",
@@ -1175,23 +1478,32 @@
             "Do you think that Jesus, the son of a carpenter, smelt the wood of the cross and temporarily thought of home?",
 
             "Hai sorry for being a bitch I need to make up for it so here I am in purgatory paying for my sins. I don’t want opps anymore and I was mean to you so truly I do apologize and I hope we can be besties again but like if u don’t want to thats coo just know I am sorry! Goodnight"
+
         ];
 
 
         // FLOATING NOTES ANIMATION
 
         let dreamActive = false;
+
         let items = [];
+
         let lastFrame = 0;
+
         let raf = 0;
+
         let scrollVelocity = 0;
+
         let openedNote = null;
 
         const field = $("dream-field");
 
-        const random = (min, max) => {
+
+        function random(min, max) {
+
             return min + Math.random() * (max - min);
-        };
+
+        }
 
 
         function createFragments() {
@@ -1200,11 +1512,13 @@
 
             items = [];
 
-            const shuffled = [...notes].sort(() => Math.random() - .5);
+            const shuffled =
+                [...notes].sort(() => Math.random() - 0.5);
 
             shuffled.forEach((note, i) => {
 
-                const element = document.createElement("button");
+                const element =
+                    document.createElement("button");
 
                 element.type = "button";
 
@@ -1212,17 +1526,22 @@
                     "fragment" +
                     (note.length > 230 ? " long" : "");
 
-                const excerpt = document.createElement("span");
+                const excerpt =
+                    document.createElement("span");
 
                 excerpt.className = "fragment-text";
+
                 excerpt.textContent = note;
 
                 element.append(excerpt);
 
                 const font = random(13, 22);
+
                 const speed = random(9, 25);
+
                 const x = random(3, 77);
-                const opacity = random(.4, .87);
+
+                const opacity = random(0.4, 0.87);
 
                 const lines =
                     note.length > 230
@@ -1231,36 +1550,68 @@
                             ? 5
                             : 7;
 
-                element.style.setProperty("--x", x + "%");
-                element.style.setProperty("--font", font + "px");
-                element.style.setProperty("--alpha", opacity);
-                element.style.setProperty("--lines", lines);
+                element.style.setProperty(
+                    "--x",
+                    x + "%"
+                );
+
+                element.style.setProperty(
+                    "--font",
+                    font + "px"
+                );
+
+                element.style.setProperty(
+                    "--alpha",
+                    opacity
+                );
+
+                element.style.setProperty(
+                    "--lines",
+                    lines
+                );
 
                 element.addEventListener("click", () => {
+
                     openNote(note);
+
                 });
 
                 field.append(element);
 
                 const item = {
+
                     el: element,
+
                     y: random(
                         -window.innerHeight,
                         window.innerHeight * 2.5
                     ) + i * 46,
+
                     speed: speed,
+
                     paused: false
+
                 };
 
                 items.push(item);
 
-                element.addEventListener("mouseenter", () => {
-                    item.paused = true;
-                });
+                element.addEventListener(
+                    "mouseenter",
+                    () => {
 
-                element.addEventListener("mouseleave", () => {
-                    item.paused = false;
-                });
+                        item.paused = true;
+
+                    }
+                );
+
+                element.addEventListener(
+                    "mouseleave",
+                    () => {
+
+                        item.paused = false;
+
+                    }
+                );
 
             });
 
@@ -1284,7 +1635,7 @@
 
             const dt = Math.min(
                 (time - lastFrame) / 1000 || 0,
-                .05
+                0.05
             );
 
             lastFrame = time;
@@ -1306,11 +1657,14 @@
 
                     if (
                         item.y <
-                        -Math.max(200, item.el.offsetHeight + 60)
+                        -Math.max(
+                            200,
+                            item.el.offsetHeight + 60
+                        )
                     ) {
 
                         item.y =
-                            height + random(30, height * .9);
+                            height + random(30, height * 0.9);
 
                     }
 
@@ -1323,7 +1677,7 @@
 
             }
 
-            scrollVelocity *= .9;
+            scrollVelocity *= 0.9;
 
             raf = requestAnimationFrame(animateDream);
 
@@ -1354,7 +1708,9 @@
 
                     lastFrame = performance.now();
 
-                    raf = requestAnimationFrame(animateDream);
+                    raf = requestAnimationFrame(
+                        animateDream
+                    );
 
                 }, 200);
 
@@ -1383,8 +1739,6 @@
 
                 cancelAnimationFrame(raf);
 
-                // Redraw bedroom before revealing it
-
                 draw();
 
                 setTimeout(() => {
@@ -1392,6 +1746,8 @@
                     $("fade").classList.remove("on");
 
                     draw();
+
+                    startBedroomAnimation();
 
                     canvas.focus();
 
@@ -1447,7 +1803,7 @@
 
                 items.forEach(item => {
 
-                    item.y -= delta * .75;
+                    item.y -= delta * 0.75;
 
                     item.el.style.setProperty(
                         "--y",
@@ -1458,7 +1814,7 @@
 
                 scrollVelocity = Math.max(
                     -90,
-                    Math.min(90, delta * .25)
+                    Math.min(90, delta * 0.25)
                 );
 
             },
@@ -1472,69 +1828,98 @@
 
         let touchY = null;
 
-        field.addEventListener("touchstart", event => {
 
-            touchY =
-                event.touches[0]?.clientY ?? null;
+        field.addEventListener(
+            "touchstart",
+            event => {
 
-        }, {
-            passive: true
-        });
+                touchY =
+                    event.touches[0]?.clientY ?? null;
 
-
-        field.addEventListener("touchmove", event => {
-
-            if (touchY === null || openedNote) {
-                return;
+            },
+            {
+                passive: true
             }
-
-            const y = event.touches[0].clientY;
-
-            const dy = y - touchY;
-
-            touchY = y;
-
-            items.forEach(item => {
-
-                item.y += dy;
-
-                item.el.style.setProperty(
-                    "--y",
-                    item.y + "px"
-                );
-
-            });
-
-        }, {
-            passive: true
-        });
+        );
 
 
-        field.addEventListener("touchend", () => {
+        field.addEventListener(
+            "touchmove",
+            event => {
 
-            touchY = null;
+                if (
+                    touchY === null ||
+                    openedNote
+                ) {
+                    return;
+                }
 
-        });
+                const y =
+                    event.touches[0].clientY;
 
+                const dy = y - touchY;
 
-        // CLICK OUTSIDE A NOTE TO CLOSE IT
+                touchY = y;
 
-        $("note-modal").addEventListener("click", event => {
+                items.forEach(item => {
 
-            if (event.target === $("note-modal")) {
-                closeNote();
+                    item.y += dy;
+
+                    item.el.style.setProperty(
+                        "--y",
+                        item.y + "px"
+                    );
+
+                });
+
+            },
+            {
+                passive: true
             }
+        );
 
-        });
+
+        field.addEventListener(
+            "touchend",
+            () => {
+
+                touchY = null;
+
+            }
+        );
 
 
-        // REDRAW WHEN RETURNING TO THE BROWSER TAB
+        // CLICK OUTSIDE NOTE TO CLOSE
 
-        window.addEventListener("pageshow", () => {
-            draw();
-        });
+        $("note-modal").addEventListener(
+            "click",
+            event => {
+
+                if (
+                    event.target === $("note-modal")
+                ) {
+
+                    closeNote();
+
+                }
+
+            }
+        );
+
+
+        // REDRAW WHEN RETURNING TO THE PAGE
+
+        window.addEventListener(
+            "pageshow",
+            () => {
+
+                draw();
+
+            }
+        );
 
     </script>
 
 </body>
+
 </html>
