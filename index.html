@@ -5,7 +5,7 @@
 <title>c4eri — an interactive personal archive</title>
 <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f7f7f2;--ink:#363633;--muted:#85857e;--line:#b9b9b1}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inconsolata,monospace}button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--ink);padding:10px 20px}button:hover{background:var(--ink);color:var(--paper)}.screen{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:16px}h1{font-weight:400;font-size:clamp(46px,8vw,62px);letter-spacing:5px;margin:0}.subtitle{font-size:13px;letter-spacing:2px;margin:0 0 24px}.orb-intro-wrap{height:120px;width:120px;display:grid;place-items:center}.orb-intro{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#444 0%,#666 30%,#aaa 65%,#ddd0 100%);box-shadow:0 0 15px 7px #9994;animation:bob 3.3s ease-in-out infinite,pulse 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px)}}@keyframes pulse{50%{box-shadow:0 0 22px 11px #9995}}.skip{position:fixed;top:20px;right:20px;border:0}.dialogue{width:min(500px,100%);min-height:140px;padding:25px;border:1px solid var(--ink);text-align:left;line-height:1.6;cursor:pointer}.choices{width:min(500px,100%);display:flex;align-items:flex-end;flex-direction:column;gap:8px}.choices button{padding:8px 12px}#world{padding:0;gap:0;justify-content:space-between}.archive-header{width:100%;padding:26px 35px 8px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:1.5px}.archive-header button{border:0;padding:5px}.archive-header button:hover{background:none;color:var(--ink)}.archive-stage{width:min(1100px,100%);flex:1;display:grid;place-items:center;padding:0 15px;min-height:280px}#archive-canvas{width:100%;height:min(72vh,680px);min-height:380px;display:block;outline:none;overflow:hidden;background:#e9e5db;position:relative}#archive-canvas canvas{display:block;width:100%;height:100%}.archive-footer{min-height:105px;padding:10px 20px 26px;display:flex;align-items:center;flex-direction:column;gap:10px}#prompt{min-height:22px;font-size:14px;letter-spacing:1px}.instructions{font-size:12px;letter-spacing:1px;color:var(--muted)}.touch-controls{display:none;grid-template-columns:repeat(3,44px);gap:5px}.touch-controls button{width:44px;height:40px;padding:0}.object-message{position:fixed;z-index:5;bottom:100px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 40px));padding:24px;background:#f7f7f2fa;border:1px solid var(--line);box-shadow:0 12px 50px #3331;text-align:left;line-height:1.6}.object-message button{margin-top:16px;padding:7px 13px;font-size:12px}#dream{position:fixed;inset:0;z-index:10;background:var(--paper);visibility:hidden;opacity:0;transition:opacity 1s,visibility 1s;overflow:hidden}#dream.active{visibility:visible;opacity:1}#dream:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 20%,#8882 100%)}#dream-field{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}.fragment{position:absolute;top:0;left:var(--x);transform:translate3d(0,var(--y),0);font:inherit;font-size:var(--font);line-height:1.5;white-space:pre-line;text-align:left;max-width:min(46vw,470px);min-width:95px;width:max-content;border:0;padding:14px 18px;background:transparent;color:var(--ink);opacity:var(--alpha)}.fragment.long{max-width:min(35vw,360px)}.fragment:hover,.fragment:focus-visible{opacity:1;outline:1px dotted var(--muted);background:var(--paper)}.fragment-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines);overflow:hidden;white-space:pre-line}#dream-exit{position:absolute;right:25px;top:22px;z-index:12;background:var(--paper);border:0;font-size:13px;letter-spacing:2px}#note-modal{position:absolute;inset:0;z-index:13;display:none;align-items:center;justify-content:center;padding:24px;background:#f7f7f2ed}#note-modal.open{display:flex}#note-card{width:min(600px,100%);max-height:78vh;overflow:auto;padding:30px;border:1px solid var(--line);background:var(--paper);text-align:left;box-shadow:0 12px 45px #4442}#note-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.7}#note-close{float:right;border:0;padding:3px 8px;margin:-12px -12px 15px 15px}#fade{position:fixed;inset:0;z-index:20;pointer-events:none;background:var(--paper);opacity:0;transition:opacity .65s}#fade.on{opacity:1;pointer-events:auto}@media(max-width:700px){.archive-header{padding:20px 18px 5px;font-size:10px}.touch-controls{display:grid}.archive-footer{padding-bottom:15px}.instructions{font-size:10px}.fragment{max-width:65vw}.fragment.long{max-width:58vw}}@media(prefers-reduced-motion:reduce){.orb-intro{animation:none}#dream,#fade{transition:none}}
+:root{--paper:#f7f7f2;--ink:#363633;--muted:#85857e;--line:#b9b9b1}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inconsolata,monospace}button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--ink);padding:10px 20px}button:hover{background:var(--ink);color:var(--paper)}.screen{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:16px}h1{font-weight:400;font-size:clamp(46px,8vw,62px);letter-spacing:5px;margin:0}.subtitle{font-size:13px;letter-spacing:2px;margin:0 0 24px}.orb-intro-wrap{height:120px;width:120px;display:grid;place-items:center}.orb-intro{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#444 0%,#666 30%,#aaa 65%,#ddd0 100%);box-shadow:0 0 15px 7px #9994;animation:bob 3.3s ease-in-out infinite,pulse 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px)}}@keyframes pulse{50%{box-shadow:0 0 22px 11px #9995}}.skip{position:fixed;top:20px;right:20px;border:0}.dialogue{width:min(500px,100%);min-height:140px;padding:25px;border:1px solid var(--ink);text-align:left;line-height:1.6;cursor:pointer}.choices{width:min(500px,100%);display:flex;align-items:flex-end;flex-direction:column;gap:8px}.choices button{padding:8px 12px}#world{padding:0;gap:0;justify-content:space-between}.archive-header{width:100%;padding:26px 35px 8px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:1.5px}.archive-header button{border:0;padding:5px}.archive-header button:hover{background:none;color:var(--ink)}.archive-stage{width:min(1100px,100%);flex:1;display:grid;place-items:center;padding:0 15px;min-height:280px}#archive-canvas{width:100%;height:min(72vh,680px);min-height:380px;display:block;outline:none;overflow:hidden;background:#e9e5db;position:relative}#archive-canvas canvas{display:block;width:100%;height:100%}.archive-footer{min-height:105px;padding:10px 20px 26px;display:flex;align-items:center;flex-direction:column;gap:10px}#prompt{min-height:22px;font-size:14px;letter-spacing:1px}.instructions{font-size:12px;letter-spacing:1px;color:var(--muted)}.touch-controls{display:none;grid-template-columns:repeat(3,44px);gap:5px}.touch-controls button{width:44px;height:40px;padding:0}.object-message{position:fixed;z-index:5;bottom:100px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 40px));padding:24px;background:#f7f7f2fa;border:1px solid var(--line);box-shadow:0 12px 50px #3331;text-align:left;line-height:1.6}.object-message button{margin-top:16px;padding:7px 13px;font-size:12px}#dream{position:fixed;inset:0;z-index:10;background:var(--paper);visibility:hidden;opacity:0;transition:opacity 1s,visibility 1s;overflow:hidden}#dream.active{visibility:visible;opacity:1}#dream:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 20%,#8882 100%)}#dream-field{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}.fragment{position:absolute;top:0;left:var(--x);transform:translate3d(0,var(--y),0);font:inherit;font-size:var(--font);line-height:1.5;white-space:pre-line;text-align:left;max-width:min(46vw,470px);min-width:95px;width:max-content;border:0;padding:14px 18px;background:transparent;color:var(--ink);opacity:var(--alpha)}.fragment.long{max-width:min(35vw,360px)}.fragment:hover,.fragment:focus-visible{opacity:1!important;outline:1px solid #aaa69e;background:#f7f7f2!important;z-index:8!important;box-shadow:0 8px 35px #4442;filter:none!important}.fragment:hover .fragment-text,.fragment:focus-visible .fragment-text{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;white-space:pre-wrap!important;color:#363633!important;max-height:55vh;overflow-y:auto!important}.fragment-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines);overflow:hidden;white-space:pre-line}#dream-exit{position:absolute;right:25px;top:22px;z-index:12;background:var(--paper);border:0;font-size:13px;letter-spacing:2px}#note-modal{position:absolute;inset:0;z-index:13;display:none;align-items:center;justify-content:center;padding:24px;background:#f7f7f2ed}#note-modal.open{display:flex}#note-card{width:min(600px,100%);max-height:78vh;overflow:auto;padding:30px;border:1px solid var(--line);background:var(--paper);text-align:left;box-shadow:0 12px 45px #4442}#note-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.7}#note-close{float:right;border:0;padding:3px 8px;margin:-12px -12px 15px 15px}#fade{position:fixed;inset:0;z-index:20;pointer-events:none;background:var(--paper);opacity:0;transition:opacity .65s}#fade.on{opacity:1;pointer-events:auto}@media(max-width:700px){.archive-header{padding:20px 18px 5px;font-size:10px}.touch-controls{display:grid}.archive-footer{padding-bottom:15px}.instructions{font-size:10px}.fragment{max-width:65vw}.fragment.long{max-width:58vw}}@media(prefers-reduced-motion:reduce){.orb-intro{animation:none}#dream,#fade{transition:none}}
 </style>
 </head>
 <body>
@@ -218,7 +218,7 @@ Saturday and Sunday all day`,
 `Hai sorry for being a bitch I need to make up for it so here I am in purgatory paying for my sins. I don’t want opps anymore and I was mean to you so truly I do apologize and I hope we can be besties again but like if u don’t want to thats coo just know I am sorry! Goodnight`
 ];
 let items=[],dreamFrame=0,lastFrame=0,openedNote=null,scrollVelocity=0;const field=$("dream-field");const random=(a,b)=>a+Math.random()*(b-a);
-function createFragments(){field.replaceChildren();items=[];const shuffled=[...notes].sort(()=>Math.random()-.5);shuffled.forEach((note,i)=>{const el=document.createElement("button");el.type="button";el.className="fragment"+(note.length>230?" long":"");const span=document.createElement("span");span.className="fragment-text";span.textContent=note;el.append(span);el.style.setProperty("--x",random(3,77)+"%");el.style.setProperty("--font",random(13,22)+"px");el.style.setProperty("--alpha",random(.4,.87));el.style.setProperty("--lines",note.length>230?4:note.length>100?5:7);el.onclick=()=>openNote(note);field.append(el);const item={el,y:random(-innerHeight,innerHeight*2.5)+i*46,speed:random(9,25),paused:false};items.push(item);el.addEventListener("mouseenter",()=>item.paused=true);el.addEventListener("mouseleave",()=>item.paused=false);el.style.setProperty("--y",item.y+"px")})}
+function createFragments(){field.replaceChildren();items=[];const shuffled=[...notes].sort(()=>Math.random()-.5);shuffled.forEach((note,i)=>{const el=document.createElement("button");el.type="button";el.className="fragment"+(note.length>230?" long":"");const span=document.createElement("span");span.className="fragment-text";span.textContent=note;el.append(span);el.style.setProperty("--x",random(3,77)+"%");el.style.setProperty("--font",random(13,22)+"px");el.style.setProperty("--alpha",random(.4,.87));el.style.setProperty("--lines",note.length>230?4:note.length>100?5:7);el.onclick=()=>openNote(note);field.append(el);const item={el,y:random(-innerHeight,innerHeight*2.5)+i*46,speed:random(9,25),paused:false,alpha:el.style.getPropertyValue("--alpha")};items.push(item);el.addEventListener("pointerenter",()=>{item.paused=true;item.el.style.setProperty("--alpha","1");item.el.style.zIndex="8"});el.addEventListener("pointerleave",()=>{item.paused=false;item.el.style.setProperty("--alpha",item.alpha);item.el.style.zIndex=""});el.addEventListener("focus",()=>{item.paused=true;item.el.style.setProperty("--alpha","1")});el.addEventListener("blur",()=>{item.paused=false;item.el.style.setProperty("--alpha",item.alpha)});el.style.setProperty("--y",item.y+"px")})}
 function animateDream(time){if(!dreamActive)return;const dt=Math.min((time-lastFrame)/1000||0,.05);lastFrame=time;for(const item of items){if(!item.paused&&!openedNote&&!matchMedia("(prefers-reduced-motion: reduce)").matches){item.y-=(item.speed+scrollVelocity)*dt;if(item.y<-Math.max(200,item.el.offsetHeight+60))item.y=field.clientHeight+random(30,field.clientHeight*.9);item.el.style.setProperty("--y",item.y+"px")}}scrollVelocity*=.9;dreamFrame=requestAnimationFrame(animateDream)}
 function enterDream(){if(dreamActive)return;dreamActive=true;held.clear();window.archive3D?.stop();createFragments();$("fade").classList.add("on");setTimeout(()=>{$("dream").classList.add("active");setTimeout(()=>{$("fade").classList.remove("on");lastFrame=performance.now();dreamFrame=requestAnimationFrame(animateDream)},200)},650)}
 function leaveDream(){if(!dreamActive)return;closeNote();$("fade").classList.add("on");setTimeout(()=>{$("dream").classList.remove("active");dreamActive=false;cancelAnimationFrame(dreamFrame);setTimeout(()=>{$("fade").classList.remove("on");canvas.focus();window.archive3D?.start()},250)},650)}
@@ -234,15 +234,20 @@ const host=document.getElementById('archive-canvas');
 const prompt=document.getElementById('prompt');
 try {
  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js');
- const scene=new THREE.Scene();scene.background=new THREE.Color(0xe8e4da);scene.fog=new THREE.FogExp2(0xe8e4da,.012);
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0xe8e4da);scene.fog=new THREE.FogExp2(0xe8e4da,.018);
  const camera=new THREE.PerspectiveCamera(57,1,.08,220);
  const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
- renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  host.appendChild(renderer.domElement);
  const mat=(hex,roughness=1)=>new THREE.MeshStandardMaterial({color:hex,roughness});
- const stone=mat(0xdedbd1),ivory=mat(0xedeae2),plaster=mat(0xe5e1d7),floorMat=mat(0xcac6bb),dark=mat(0x67635d),wood=mat(0xaca496),linen=mat(0xe9e7e0),glass=mat(0x9eaaa8,.2);
+ // Deterministic procedural stone: fine-grain variation without stock images.
+ function stoneTexture(base,seed=1){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,256,256);let v=seed;const rnd=()=>{v=(v*1664525+1013904223)>>>0;return v/4294967296};for(let i=0;i<11000;i++){const x=rnd()*256,y=rnd()*256;g.fillStyle=rnd()>.5?'rgba(255,255,255,.035)':'rgba(60,54,46,.026)';g.fillRect(x,y,1+rnd()*3,1+rnd()*3)}for(let i=0;i<13;i++){g.beginPath();g.strokeStyle='rgba(95,86,72,.018)';g.lineWidth=.5+rnd()*1.2;let y=rnd()*256;g.moveTo(0,y);g.bezierCurveTo(80,y+rnd()*13,170,y-rnd()*13,256,y+rnd()*8);g.stroke()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);return t}
+ const plasterTex=stoneTexture('#e7e3d9',11),floorTex=stoneTexture('#d6d0c4',29),stoneTex=stoneTexture('#e0dbd0',47);
+ plasterTex.repeat.set(4,8);floorTex.repeat.set(7,13);stoneTex.repeat.set(2,5);
+
+ const stone=new THREE.MeshStandardMaterial({map:stoneTex,roughness:.94}),ivory=mat(0xedeae2),plaster=new THREE.MeshStandardMaterial({map:plasterTex,roughness:.97}),floorMat=new THREE.MeshStandardMaterial({map:floorTex,roughness:.7,metalness:.025}),dark=mat(0x67635d),wood=mat(0xaca496),linen=mat(0xe9e7e0),glass=mat(0x9eaaa8,.2);
  function box(w,h,d,x,y,z,m,shadow=true){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=shadow;o.receiveShadow=true;scene.add(o);return o}
  function cylinder(rt,rb,h,x,y,z,m,n=48){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o}
  function sphere(r,x,y,z,m){const o=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),m);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o}
@@ -250,11 +255,18 @@ try {
  box(42,.28,67,0,-.17,-17,floorMat,false);
  box(.6,16,67,-21,8,-17,plaster,false);box(.6,16,67,21,8,-17,plaster,false);
  box(42,16,.65,0,8,-50,ivory,false);
+ // A coffered ceiling, with recessed dark seams and shallow plaster ribs.
+ box(42,.35,67,0,15.85,-17,plaster,false);
+ for(const x of [-15,-7.5,0,7.5,15])box(.16,.2,67,x,15.53,-17,stone,false);
+ for(let z=10;z>-50;z-=8)box(42,.22,.17,0,15.48,z,stone,false);
  // Alternating structural piers give real parallax as the camera travels.
  for(const z of [6,-7,-20,-33,-46]){
   for(const side of [-1,1]){
    box(2.1,13,2.2,side*18.6,6.5,z,stone);
    box(3.2,.35,3.1,side*18.6,13.1,z,ivory);
+   cylinder(1.04,1.12,9.7,side*18.6,6.2,z,stone,48);
+   cylinder(1.25,1.25,.27,side*18.6,1.2,z,ivory,48);
+   cylinder(1.25,1.1,.4,side*18.6,11.4,z,ivory,48);
    box(2.8,.45,2.8,side*18.6,.23,z,stone);
   }
  }
@@ -270,6 +282,21 @@ try {
   box(17,1.1,1.5,0,height+2.5,z,ivory);
  }
  for(const z of [-12,-26,-40])arch(z);
+ // Architectural wall niches, stepped portals, and inlaid reliefs.
+ for(const z of [-4,-18,-32,-44]){
+  for(const side of [-1,1]){
+   box(.08,7,4.6,side*20.62,5.2,z,mat(0xbcb8af),false);
+   box(.11,6.6,4.15,side*20.54,5.2,z,mat(0xd5d1c8),false);
+   box(.2,.15,5.1,side*20.4,8.8,z,ivory,false);
+   box(.2,.15,5.1,side*20.4,1.55,z,ivory,false);
+  }
+ }
+ // Thin luminous panels imply a daylight source beyond the walls.
+ for(const z of [-10,-24,-38]){
+  const lightMat=new THREE.MeshBasicMaterial({color:0xfaf6eb,transparent:true,opacity:.82,side:THREE.DoubleSide});
+  box(.035,6.8,2.25,-20.22,7.1,z,lightMat,false);
+  box(.07,6.9,.08,-20.14,7.1,z,stone,false);
+ }
  // Openings along the sides create pockets of shadow and shafts of light.
  for(const z of [-3,-16,-29,-42]){
   for(const side of [-1,1]){
@@ -326,15 +353,22 @@ try {
  add('door',0,-46.5,3.6,'A doorway. Nothing beyond it, for now.');
  // Gentle atmospheric light; brighter along the route.
  scene.add(new THREE.HemisphereLight(0xfaf8f0,0xa39e91,2.0));
- const sun=new THREE.DirectionalLight(0xfff6e7,3.2);sun.position.set(-14,24,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-45;sun.shadow.camera.right=45;sun.shadow.camera.top=45;sun.shadow.camera.bottom=-55;sun.shadow.bias=-.0005;scene.add(sun);
- for(const z of [3,-15,-32,-47]){const light=new THREE.PointLight(0xfff7e8,28,20,2);light.position.set(0,11,z);scene.add(light)}
+ const sun=new THREE.DirectionalLight(0xfff6e7,2.35);sun.position.set(-24,27,-8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-45;sun.shadow.camera.right=45;sun.shadow.camera.top=45;sun.shadow.camera.bottom=-55;sun.shadow.bias=-.0005;scene.add(sun);
+ for(const z of [3,-15,-32,-47]){const light=new THREE.PointLight(0xfff7e8,13,22,2);light.position.set(-8,12,z);scene.add(light)}
  // Floating player, with silver halo and a shadow grounded in the room.
  const player=new THREE.Group();scene.add(player);
- const orbMaterial=new THREE.MeshPhysicalMaterial({color:0x505050,metalness:.28,roughness:.27,transparent:true,opacity:.96});
- const orb=new THREE.Mesh(new THREE.SphereGeometry(.43,32,24),orbMaterial);player.add(orb);
- const halo=new THREE.Mesh(new THREE.SphereGeometry(.67,24,16),new THREE.MeshBasicMaterial({color:0xbdbdbd,transparent:true,opacity:.12,depthWrite:false}));player.add(halo);
- const glow=new THREE.PointLight(0xd4d2cc,3,4);player.add(glow);
- const orbShadow=new THREE.Mesh(new THREE.CircleGeometry(.55,32),new THREE.MeshBasicMaterial({color:0x77736d,transparent:true,opacity:.16,depthWrite:false}));orbShadow.rotation.x=-Math.PI/2;scene.add(orbShadow);
+ // A soft, camera-facing apparition instead of a solid 3D ball.
+ const orbCanvas=document.createElement('canvas');orbCanvas.width=orbCanvas.height=256;
+ const oc=orbCanvas.getContext('2d');const gradient=oc.createRadialGradient(128,128,2,128,128,124);
+ gradient.addColorStop(0,'rgba(42,42,43,1)');gradient.addColorStop(.19,'rgba(57,57,59,.98)');
+ gradient.addColorStop(.38,'rgba(101,102,104,.87)');gradient.addColorStop(.56,'rgba(163,164,166,.52)');
+ gradient.addColorStop(.77,'rgba(188,189,191,.16)');gradient.addColorStop(1,'rgba(208,210,213,0)');
+ oc.fillStyle=gradient;oc.fillRect(0,0,256,256);
+ const orbTexture=new THREE.CanvasTexture(orbCanvas);orbTexture.colorSpace=THREE.SRGBColorSpace;
+ const orb=new THREE.Sprite(new THREE.SpriteMaterial({map:orbTexture,transparent:true,depthWrite:false,alphaTest:.005,opacity:.98}));
+ orb.scale.set(1.65,1.65,1);orb.renderOrder=4;player.add(orb);
+ const glow=new THREE.PointLight(0xe3e0dc,.65,3.5);player.add(glow);
+ const orbShadow=new THREE.Mesh(new THREE.CircleGeometry(.55,48),new THREE.MeshBasicMaterial({color:0x77736d,transparent:true,opacity:.11,depthWrite:false}));orbShadow.rotation.x=-Math.PI/2;scene.add(orbShadow);
  const pos=new THREE.Vector3(0,0,8);let targetAngle=0,active=false,last=performance.now(),elapsed=0;
  const camGoal=new THREE.Vector3(),lookGoal=new THREE.Vector3(),lookAt=new THREE.Vector3(0,1,-4);
  function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
@@ -348,7 +382,7 @@ try {
  const dz=Number(held.has('s')||held.has('arrowdown'))-Number(held.has('w')||held.has('arrowup'));
  if(dx||dz){const len=Math.hypot(dx,dz);pos.x=THREE.MathUtils.clamp(pos.x+dx/len*dt*5,-18.1,18.1);pos.z=THREE.MathUtils.clamp(pos.z+dz/len*dt*5,-47.3,12);targetAngle=Math.atan2(dx,-dz)}
  }
- player.position.set(pos.x,1.55+Math.sin(elapsed*2.2)*.12,pos.z);player.rotation.y=THREE.MathUtils.lerp(player.rotation.y,targetAngle,.055);
+ player.position.set(pos.x,1.55+Math.sin(elapsed*2.2)*.12,pos.z);orb.scale.setScalar(1.62+Math.sin(elapsed*1.6)*.065);player.rotation.y=THREE.MathUtils.lerp(player.rotation.y,targetAngle,.055);
  orbShadow.position.set(pos.x,.017,pos.z);
  // Smooth, cinematic follow camera: world parallax changes continuously.
  const sideShift=THREE.MathUtils.clamp(pos.x*.19,-2.6,2.6);
