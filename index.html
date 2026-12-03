@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>c4eri — an interactive personal archive</title>
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f7f2;--ink:#363633;--muted:#85857e;--line:#b9b9b1}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inconsolata,monospace}button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--ink);padding:10px 20px}button:hover{background:var(--ink);color:var(--paper)}.screen{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:16px}h1{font-weight:400;font-size:clamp(46px,8vw,62px);letter-spacing:5px;margin:0}.subtitle{font-size:13px;letter-spacing:2px;margin:0 0 24px}.orb-intro-wrap{height:120px;width:120px;display:grid;place-items:center}.orb-intro{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#444 0%,#666 30%,#aaa 65%,#ddd0 100%);box-shadow:0 0 15px 7px #9994;animation:bob 3.3s ease-in-out infinite,pulse 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px)}}@keyframes pulse{50%{box-shadow:0 0 22px 11px #9995}}.skip{position:fixed;top:20px;right:20px;border:0}.dialogue{width:min(500px,100%);min-height:140px;padding:25px;border:1px solid var(--ink);text-align:left;line-height:1.6;cursor:pointer}.choices{width:min(500px,100%);display:flex;align-items:flex-end;flex-direction:column;gap:8px}.choices button{padding:8px 12px}#world{padding:0;gap:0;justify-content:space-between}.archive-header{width:100%;padding:26px 35px 8px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:1.5px}.archive-header button{border:0;padding:5px}.archive-header button:hover{background:none;color:var(--ink)}.archive-stage{width:min(1100px,100%);flex:1;display:grid;place-items:center;padding:0 15px;min-height:280px}#archive-canvas{width:100%;height:min(72vh,680px);min-height:380px;display:block;outline:none;overflow:hidden;background:#e9e5db;position:relative}#archive-canvas canvas{display:block;width:100%;height:100%}.archive-footer{min-height:105px;padding:10px 20px 26px;display:flex;align-items:center;flex-direction:column;gap:10px}#prompt{min-height:22px;font-size:14px;letter-spacing:1px}.instructions{font-size:12px;letter-spacing:1px;color:var(--muted)}.touch-controls{display:none;grid-template-columns:repeat(3,44px);gap:5px}.touch-controls button{width:44px;height:40px;padding:0}.object-message{position:fixed;z-index:5;bottom:100px;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 40px));padding:24px;background:#f7f7f2fa;border:1px solid var(--line);box-shadow:0 12px 50px #3331;text-align:left;line-height:1.6}.object-message button{margin-top:16px;padding:7px 13px;font-size:12px}#dream{position:fixed;inset:0;z-index:10;background:var(--paper);visibility:hidden;opacity:0;transition:opacity 1s,visibility 1s;overflow:hidden}#dream.active{visibility:visible;opacity:1}#dream:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 20%,#8882 100%)}#dream-field{position:absolute;inset:0;overflow:hidden;touch-action:pan-y}.fragment{position:absolute;top:0;left:var(--x);transform:translate3d(0,var(--y),0);font:inherit;font-size:var(--font);line-height:1.5;white-space:pre-line;text-align:left;max-width:min(46vw,470px);min-width:95px;width:max-content;border:0;padding:14px 18px;background:transparent;color:var(--ink);opacity:var(--alpha)}.fragment.long{max-width:min(35vw,360px)}.fragment:hover,.fragment:focus-visible{opacity:1!important;outline:1px solid #aaa69e;background:#f7f7f2!important;z-index:8!important;box-shadow:0 8px 35px #4442;filter:none!important}.fragment:hover .fragment-text,.fragment:focus-visible .fragment-text{display:block!important;-webkit-line-clamp:unset!important;white-space:pre-wrap!important;color:#363633!important;max-height:55vh;overflow-y:auto!important}.fragment-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines);overflow:hidden;white-space:pre-line}#dream-exit{position:absolute;right:25px;top:22px;z-index:12;background:var(--paper);border:0;font-size:13px;letter-spacing:2px}#note-modal{position:absolute;inset:0;z-index:13;display:none;align-items:center;justify-content:center;padding:24px;background:#f7f7f2ed}#note-modal.open{display:flex}#note-card{width:min(600px,100%);max-height:78vh;overflow:auto;padding:30px;border:1px solid var(--line);background:var(--paper);text-align:left;box-shadow:0 12px 45px #4442}#note-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.7}#note-close{float:right;border:0;padding:3px 8px;margin:-12px -12px 15px 15px}#fade{position:fixed;inset:0;z-index:20;pointer-events:none;background:var(--paper);opacity:0;transition:opacity .65s}#fade.on{opacity:1;pointer-events:auto}@media(max-width:700px){.archive-header{padding:20px 18px 5px;font-size:10px}.touch-controls{display:grid}.archive-footer{padding-bottom:15px}.instructions{font-size:10px}.fragment{max-width:65vw}.fragment.long{max-width:58vw}}@media(prefers-reduced-motion:reduce){.orb-intro{animation:none}#dream,#fade{transition:none}}
+
+/* THE LIBRARY — a quiet, editable collection inside the museum */
+#library-overlay{position:fixed;inset:0;z-index:16;background:rgba(244,243,238,.97);display:none;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(16px)}
+#library-overlay.open{display:flex}#library-panel{width:min(840px,100%);max-height:90dvh;overflow:auto;text-align:left;border:1px solid #b9b5ac;background:#f7f7f2;padding:clamp(20px,4vw,42px);box-shadow:0 25px 90px #4d4b4630}
+.library-top{display:flex;justify-content:space-between;gap:15px;align-items:start}.library-eyebrow{font-size:11px;letter-spacing:3px;color:#8a857e}.library-title{font:normal clamp(29px,5vw,48px) Georgia,serif;margin:12px 0 8px}.library-desc{font-size:14px;color:#77736c;line-height:1.7;max-width:610px}.library-tabs{display:flex;gap:8px;margin:24px 0 18px;flex-wrap:wrap}.library-tabs button{font-size:12px;padding:9px 15px}.library-tabs button.active{background:#363633;color:#f7f7f2}.library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}.library-entry{padding:20px;border:1px solid #d2cdc4;min-height:165px;background:#f2f0e9;display:flex;flex-direction:column;gap:9px}.library-entry small{font-size:10px;letter-spacing:2px;color:#8d8980}.library-entry strong{font:normal 21px Georgia,serif;line-height:1.25}.library-entry .byline{font-size:12px;color:#77736c}.library-entry p{font-size:13px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.library-entry a{font-size:12px;color:#555;text-decoration:underline;margin-top:auto}.library-empty{font:italic 18px Georgia,serif;color:#88837c;line-height:1.7;padding:20px 0}.library-add{border-top:1px solid #d4d0c7;margin-top:26px;padding-top:19px}.library-add summary{cursor:pointer;font-size:13px;letter-spacing:1px}.library-form{display:grid;gap:11px;margin-top:16px}.library-form input,.library-form textarea,.library-form select{width:100%;border:1px solid #c6c0b7;background:#fffefa;color:#363633;padding:11px;font:14px Inconsolata,monospace;border-radius:0}.library-form textarea{min-height:90px;resize:vertical}.library-form label{font-size:12px;color:#716d66}.library-help{font-size:11px;color:#89847d;line-height:1.6}.library-close{border:0;padding:7px 10px;font-size:18px}
+
+/* ART COLLECTION — quiet editorial exhibition cards */
+#art-overlay{position:fixed;inset:0;z-index:17;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(242,241,236,.96);backdrop-filter:blur(18px)}
+#art-overlay.open{display:flex}#art-panel{width:min(1100px,100%);max-height:91dvh;overflow:auto;padding:clamp(18px,3.5vw,40px);border:1px solid #bdb8ae;background:#f7f7f2;text-align:left}
+.art-head{display:flex;align-items:start;justify-content:space-between;gap:15px}.art-head h2{font:normal clamp(32px,5vw,54px) Georgia,serif;margin:9px 0}.art-head p{font-size:13px;line-height:1.7;color:#77736c}.art-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:17px;margin-top:25px}.art-item{border:1px solid #d3cec4;background:#efede7;padding:0;text-align:left;overflow:hidden;display:flex;flex-direction:column;min-height:290px}.art-item:hover,.art-item:focus-visible{background:#e7e2d8;outline:1px solid #77716a}.art-thumb{height:205px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#d7d1c5,#bdb7ad)}.art-thumb img{width:100%;height:100%;object-fit:contain}.art-thumb .art-no-image{font:italic 15px Georgia,serif;color:#77736c;padding:24px;text-align:center}.art-caption{padding:15px;display:grid;gap:6px}.art-caption strong{font:normal 19px Georgia,serif}.art-caption small{font-size:11px;line-height:1.5;color:#77736c}.art-detail{display:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px}.art-detail.open{display:grid}.art-detail-image{background:#e6e1d7;min-height:250px;display:grid;place-items:center}.art-detail-image img{max-width:100%;max-height:64vh;object-fit:contain}.art-detail h3{font:normal clamp(26px,4vw,43px) Georgia,serif;margin:12px 0}.art-detail .art-meta{font-size:12px;color:#77736c;line-height:1.7}.art-detail .art-essay{white-space:pre-wrap;line-height:1.75;font-size:14px;overflow-wrap:anywhere}.art-back{border:0;padding:6px 0;text-decoration:underline}.art-source{font-size:11px;color:#89847d;margin-top:15px;line-height:1.6}.art-source a{color:#555}@media(max-width:690px){.art-detail.open{grid-template-columns:1fr}.art-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}.art-thumb{height:160px}}
+</style>
+</head>
+<body>
+<section id="home" class="screen"><h1>c4eri</h1><p class="subtitle">an interactive personal archive.</p><button onclick="startGame()">ENTER WORLD →</button></section>
+<section id="game" class="screen" style="display:none"><button class="skip" onclick="enterWorld()">SKIP →</button><div class="orb-intro-wrap"><div class="orb-intro" aria-label="Floating gray orb"></div></div><div id="intro-box" class="dialogue"><span id="dialogue-text"></span></div><div id="choices" class="choices"></div></section>
+<section id="world" class="screen" style="display:none"><div class="archive-header"><span>c4eri / archive</span><button onclick="returnHome()">← RETURN</button></div><div class="archive-stage"><div id="archive-canvas" tabindex="0" aria-label="Interactive 3D archive"></div></div><div class="archive-footer"><div id="prompt"></div><div class="instructions">WASD / ARROWS TO MOVE · E TO EXAMINE · ESC TO CLOSE</div><div class="touch-controls"><span></span><button onclick="move(0,-1)">↑</button><span></span><button onclick="move(-1,0)">←</button><button onclick="examine()">E</button><button onclick="move(1,0)">→</button><span></span><button onclick="move(0,1)">↓</button><span></span></div></div><div id="room-message" class="object-message" style="display:none"><div id="room-text"></div><button onclick="closeRoomMessage()">CLOSE ×</button></div></section>
+<div id="dream"><div id="dream-field"></div><button id="dream-exit" onclick="leaveDream()">ESC ↗</button><div id="note-modal"><div id="note-card" role="dialog" aria-modal="true" aria-label="Note"><button id="note-close" onclick="closeNote()">×</button><div id="note-body"></div></div></div></div><div id="fade"></div><div id="library-overlay" aria-hidden="true"><div id="library-panel" role="dialog" aria-modal="true" aria-label="The library"><div class="library-top"><div><div class="library-eyebrow">c4eri / COLLECTION 02</div><h2 class="library-title">the library</h2><p class="library-desc">A collection of things I've read, loved, returned to, or wanted to remember. Some shelves are still waiting to be filled.</p></div><button class="library-close" id="library-close" aria-label="Leave library">×</button></div><div class="library-tabs"><button type="button" class="active" data-library-tab="all">ALL</button><button type="button" data-library-tab="book">BOOKS</button><button type="button" data-library-tab="article">ARTICLES</button></div><div id="library-entries" class="library-grid"></div><details class="library-add"><summary>+ ADD TO THE COLLECTION</summary><form id="library-form" class="library-form"><label>TYPE<select name="kind"><option value="book">Book</option><option value="article">Article</option></select></label><label>TITLE<input name="title" maxlength="160" required placeholder="Title"></label><label>AUTHOR / SOURCE<input name="author" maxlength="160" placeholder="Author or publication"></label><label>YOUR THOUGHTS<textarea name="thoughts" maxlength="3000" placeholder="Why this matters to you..."></textarea></label><label>LINK (OPTIONAL)<input name="url" type="url" placeholder="https://..."></label><button type="submit">ADD TO LIBRARY →</button><div class="library-help">New entries are saved in this browser only. To make them appear for everyone visiting your GitHub website, we'll add them to the site's source later.</div></form></details></div></div>
+<div id="art-overlay" aria-hidden="true"><div id="art-panel" role="dialog" aria-modal="true" aria-label="Art collection"><div class="art-head"><div><div class="library-eyebrow">c4eri / COLLECTION 03</div><h2>the art collection</h2><p>Works I return to. Images, histories, and the things I notice in them.</p></div><button class="library-close" id="art-close" aria-label="Leave art collection">×</button></div><div id="art-grid" class="art-grid"></div><div id="art-detail" class="art-detail"><div class="art-detail-image" id="art-detail-image"></div><div><button class="art-back" id="art-back">← BACK TO THE GALLERY</button><h3 id="art-detail-title"></h3><div class="art-meta" id="art-detail-meta"></div><p class="art-essay" id="art-detail-notes"></p><p class="art-source" id="art-detail-source"></p></div></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const dialogue={intro:{lines:["Oh. Hello.","Welcome to my website. I'm Claire.","Well... I am Claire, in a way.","The real Claire is probably off doing something else.","But she made me, so I suppose I'm a part of her.","Anyway. Would you like to look around?"],choices:[{text:"Yes, let's go.",next:"continue"},{text:"Where are we going?",next:"where"}]},where:{lines:["Just around.","There are a few things I'd like to show you."],choices:[{text:"Okay, let's go.",next:"continue"}]},continue:{lines:["Alright. Come with me."],choices:[{text:"ENTER WORLD →",next:"world"}]}};
+let scene="intro",line=0,timer=null,typing=false,full="";
+function startGame(){$("home").style.display="none";$("world").style.display="none";$("game").style.display="flex";showScene("intro")}
+function showScene(next){scene=next;line=0;showLine()}
+function showLine(){clearInterval(timer);$("choices").replaceChildren();full=dialogue[scene].lines[line];$("dialogue-text").textContent="";typing=true;let i=0;timer=setInterval(()=>{i++;$("dialogue-text").textContent=full.slice(0,i);if(i>=full.length)finishLine()},40)}
+function finishLine(){clearInterval(timer);typing=false;$("dialogue-text").textContent=full;if(line===dialogue[scene].lines.length-1){dialogue[scene].choices.forEach(choice=>{const b=document.createElement("button");b.textContent=choice.text;b.onclick=()=>choice.next==="world"?enterWorld():showScene(choice.next);$("choices").append(b)})}else $("dialogue-text").textContent+="  ▼"}
+$("intro-box").addEventListener("click",()=>{if(typing){finishLine();return}if(line<dialogue[scene].lines.length-1){line++;showLine()}});
+const canvas=$("archive-canvas");
+const held=new Set();
+let dreamActive=false;
+function move(dx,dy){if(window.archive3D && !dreamActive)window.archive3D.step(dx,dy)}
+function examine(){if(dreamActive)return;if($("room-message").style.display!=="none"){closeRoomMessage();return}window.archive3D?.examine()}
+function closeRoomMessage(){$("room-message").style.display="none";canvas.focus()}
+function showObjectMessage(message){$("room-text").textContent=message;$("room-message").style.display="block"}
+function enterWorld(){clearInterval(timer);typing=false;$("home").style.display="none";$("game").style.display="none";$("world").style.display="flex";$("room-message").style.display="none";window.archive3D?.start();canvas.focus()}
+function returnHome(){$("world").style.display="none";$("game").style.display="none";$("home").style.display="flex";held.clear();window.archive3D?.stop()}
+document.addEventListener("keydown",e=>{if(dreamActive){if(e.key==="Escape"){e.preventDefault();$("note-modal").classList.contains("open")?closeNote():leaveDream()}return}if($("world").style.display==="none")return;const k=e.key.toLowerCase();if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright","e","escape"].includes(k))e.preventDefault();if(k==="e")examine();else if(k==="escape")closeRoomMessage();else held.add(k)});
+document.addEventListener("keyup",e=>held.delete(e.key.toLowerCase()));window.addEventListener("blur",()=>held.clear());
+/* ORIGINAL WORLD REPLACED WITH TRUE THREE-DIMENSIONAL ENVIRONMENT BELOW */
+/* WORLD_END */
+// =============================================
+// YOUR PERSONAL NOTES — ADD MORE HERE ANYTIME
+// Put a comma after each note except the last.
+// Use backticks (`) for multiline notes.
+// =============================================
+const notes = [
+`7 mins for the first one
+Thurs to do:
+Work
+After work GET A BLUEBOOK
+Class
+Movie with Lauren
+Pick up dinner stuff for Zoie
+Study for midterm on Thurs
+
+Get a blue book for Friday`,
+`Maybe my dad is right maybe I am the most selfish person ever. I do things subconsciously from my own ego and I don’t even realize it. Nothing feels real anymore
+
+I have spent SO much time thinking about myself and doing things for myself. All I do is think about what I can do to be more appealing or likeable or interesting but like that self centeredness is unappealing in itself.
+
+Probably half of my brain power for example goes into my eating and how my body looks and whether I’m fucking fat or not. And how my face looks and my screen time on unni is at an all time high thinking and planning what surgeries and fillers I need to get done and how much I need to save up. And then the other half goes into thinking about how I can seem more interesting and likeable and funny and cool to other people and it’s like bruh I feel so fucking selfish and self centered it makes me want to be religious and give myself up to something bigger than myself. Like God. Cause even if I don’t think it’s real Im not real either my ego and my thoughts are just a bunch of neurons and chemicals in my brain in a vessel of flesh to move it and it would be so nice to work and live for something other than myself. To understand that the validation I seek is already fulfilled from something greater than myself and greater than others. An everlasting love that I don’t need to constantly work for…. I am enough because the Bible tells me so. That seems very nice actually!  Time to plan what verse I wanna put in my bio`,
+`To do
+
+Today
+Gym and shower
+Do work and break— head to Home Depot for move out boxes (pack decor and clothes and throw away stuff)`,
+`Tetanus booster 15?
+I don’t have a primary care provider
+But my pediatrician is Eric Ball gahahahha bruh`,
+`Thursday
+Wildcats
+
+Friday
+Wine charcuterie and pre
+Sig pi
+ZBT
+
+Saturday
+Champagne and shacks
+Lax party
+Pikapp quarterly?`,
+`Is hating Jews Nazi propoganda`,
+`Why is it so hard to articulate why I’m upset? I’ve run over it again and again in my head but god every time it’s like perfectly set up to make me cry.
+
+And I know I shouldn’t but like do I have a right to be mad? I or is this just entitlement?
+
+I couldn’t help the disappointment and sadness from showing on my face and God it just felt like such a a different vibe in there and I used to be so excited to be a part of it but I don’t care anymore. I can’t see it the same way
+
+And I guess I’m being dramatic but idk it just feels like I was skinned and my body was taken from me and I’m seeing someone else take my body and my friends and my life and I have to sit strapped to the sofa smiling and laughing along while they wear my skin like a costume and dance around.
+
+Am I the only one who felt it was awkward?`,
+`Juice presser
+I really want some Isabel marant sneakers`,
+`I’m barely tipsy and putting on my mascara getting ready to go out and life is so good I am so euphoric I love being in college`,
+`Avocado
+Cottage cheese
+Heirloom tomato
+Sourdough
+Chili crisp
+Eggs
+Cucumber
+Bone broth
+Soup dumplings
+Coconut water`,
+`I think anything can be a spiritual experience
+
+Cathedrals everywhere for those with eyes to see it`,
+`한녕하세요, 대학교 생활이 너무 바빠요. 하지만 기분이 좋아요. 날씨랑 경치가 아주 좋아요. 그리고 새 친구를 많이만났어요.
+매일 한국 수업에 갔어요. 그리고 매일 운동해요. 이번 주에 친구하고 같이 수영하고 등산하고 요가해요. 재미있었어요!
+
+이번 주에 매일 시험이 있어요…. ㅎㅎㅎㅎ`,
+`The universe whispers
+In coincidences
+In forgotten memories
+In small tugs at our heart
+In pockets of silence
+In the shape of the clouds
+When we calm our minds and create space to listen to the universe then we can see`,
+`and the universe said you are the daylight
+
+and the universe said you are the night
+
+and the universe said the darkness you fight is within you
+
+and the universe said the light you seek is within you
+
+the universe said you are not alone
+
+and the universe said you are not separate from every other thing
+
+and the universe said you are the universe tasting itself, talking to itself, reading its own code
+
+and the universe said I love you because you are love.`,
+`he top of a mountain and have no fuel or water and are gonna have a panic attack but then….
+A beautiful tatted tanned majestic man descends down the mountain and guides you back down
+
+One step at a time
+When things seem daunting and impossible— when the climb up seems impossibly tall and the descent down seems impossibly steep, the only thing you can do is to go one step at a time
+Have to experience it and climb the mount is to understand
+- peak
+- All downhill from here
+- One step at a time`,
+`Honey garlic salmon
+
+Rub garlic salt pepper on salmon after drying
+Pan sear 4 mins each side
+Take off
+In the pan add garlic honey soy sauce and lemon and let it thicken
+Add salmon back and cook in sauce and baste
+Done`,
+`Wait wtf e my dreams bro
+
+That one thing and the queen has huge boobs and she’s like the sister all along
+But you’re divided by class
+And I wanted to eat fruity pebbles`,
+`"The price of apathy towards public affairs is to be ruled by evil men."`,
+`Stardust sprinkled along tingling flesh, restless as a breath held too long`,
+`I’m writing this watching Zoie dancing and I’m so excited for countdown. We are gonna look so cute and I’m lowkey moving at 100 mph`,
+`Am I Edgar Allen Claire bc why did I just spit some bars`,
+`Awe wait my dad is kind of cute
+Like why do you remeber the dogs saying bye to each other`,
+`Yeah he’s hot enough to follow back but imagining some girl crying over him makes him look so lame lmaooo`,
+`The moon moves
+The moon following you`,
+`I moved to New York
+I moved to New York
+I moved to New York`,
+`Dream
+Evelyn was the child
+And then Steven yeun was in the dream
+It was all the background
+And he shut the door and locked it no one’s key was working
+The keys are in the shape of the room
+And there is an avocado but it’s like clear and it tastes refreshing`,
+`know that I feel love from my friends and stuff but it’s frustrating to feel like I’m missing out on something that everyone else has seemed to experience.
+I’ve never been looked at with love care and gentle admiration. I’ve never felt safe with a man like I could show him the ugliest parts of me and still believe that he would love me regardless. I only feel like it’s maybe possible if I’m always entertaining or If I’m the best or the first or if I’m pretty enough. Only then do I feel that I have a fraction of something to offer and it’s kind of tiring. It feels impossible imagining that someone would love me at my worst. When I’m sad or confusing or when it’s difficult. I’ve never had someone be proud of me or want to show me off and be with me. I’ve always felt I had to ask or beg for that and it’s just always been something that’s been kept a secret or hidden.`,
+`Phasmophibia
+COD zombies
+Dark souls and Elden ring
+Mortal shell`,
+`kseondong/insadong
+For the prettiest cafes, desserts, etc and handmade crafts, jewelry, etc so cute and pretty for pics as well
+- try the famous salt bread sooooo good
+
+Hongdae
+For vintage shopping and thrifting
+Night life for clubbing, bar hopping, noraebang, etc
+Lots of cute photo booths and piercing places
+
+Hannamdong/itaewon
+Super cool shops and pretty cafes
+Many flagship stores and cool buildings
+Also night life is good for clubbing`,
+`mericana
+
+What does the virgin suicides say about the American dream. Heavy emphasis on the popular suburbs, rows of cookie cutter houses, etc and limits nature. Cutting down of the elm trees, what does the virgin suicdes say about nature, about the suburbs and American dream— superficial, forced,
+
+The natural world
+Nature, specifically the elm trees mirror the gradual erasure of anything undesirable in the suburban landscape. The Elm trees, once protected by the girls are cut down one by one in order to preserve the appearance of a healthy neighborhood. The community chooses to deny and erase instead of confront problems in the neighborhood and watch as their community becomes artificial, blinding, and stripped of anything real.
+There is a theme of nature within the virgin suicides, specifically through the elm trees, which become sick and are chopped down exposing the nature of the setting— desolate, etc. when the elm trees that the Lisbon girls protected no longer have them to protect them they get cut down, neighbors leave, etc.
+
+“Everyone stayed inside during the execution of the Lisbons’ tree, but even in our dens we could feel how blinding the outside was becoming, our entire neighborhood like an overexposed photograph.
+
+“The parks department continued to cut down trees, removing a sick elm to save the remaining twenty, then removing another to save the remaining nineteen, and so on and so i[on, until now the and tree remained in front of the Lisbon’s’ old house”
+— this shows how the sickly were removed, anything unsightly that would disturb the peace of the neighborhood— just liek the girls, who were wracked with mental illness etc were removed one by one`,
+`Little fairy is here for hotpot
+
+Your soup base is delicious
+
+Do I look like a kid to you
+
+Your snacks are delxooous
+
+I love golden bricks`,
+`CNN v. V V V V V V V V V V V V V V V V V go`,
+`Monday: after 3
+Tuesday Wednesday and Friday at/ after 4
+Thursday: at/after 11 am
+Saturday and Sunday all day`,
+`Do you think that Jesus, the son of a carpenter, smelt the wood of the cross and temporarily thought of home?`,
+`Hai sorry for being a bitch I need to make up for it so here I am in purgatory paying for my sins. I don’t want opps anymore and I was mean to you so truly I do apologize and I hope we can be besties again but like if u don’t want to thats coo just know I am sorry! Goodnight`,
+`People are like
+Racist but for looks like if ur ugly ur fucked lowkey like people r so much nicer if you’re better looking omg`,
+`Luke 17:21 The kingdom of God is within you`,
+`Reality  is a lie
+ you are handed a personality, a worldview, you are told who you are, what you think, and what is true which creates the ego you believe the thoughts that contradict your reality (worries) before anything`,
+`definition of novelty: increasing complexity, increasing interconnectedness, increasing unexpectedness, the rapid appearance of new forms (ideas, technologies, cultures, life itself)
+the universe has a directional tendency towards novelty, the universe has a tendency to choose order
+history is an acceleration towards something brand new
+emergence of more and more complex technologies and forms that are built on previously achieved levels of complexity`,
+`As above, so below
+As within, so without 
+As the universe, so the soul`,
+`“We are travelers on a cosmic journey,stardust,swirling and dancing in the eddies and whirlpools of infinity. Life is eternal. We have stopped for a moment to encounter each other, to meet, to love, to share.This is a precious moment. It is a little parenthesis in eternity.”`,
+`The one
+ultimate source of everything
+Nous (Divine intellect)
+containes eternal forms the perfect intelligible patterns of reality
+Soul
+mediates between the intelligible and physical worlds and gives life and order to the cosmos
+the material world
+the physical universe`,
+`Modern scientists have only recently recognised fascia as an organ in itself and have begun to explore the properties of it, even though the fascia have been part of ancient medicine for centuries.
+Yin yoga targets fascia through long passive holds using gravity - energy channels used to be referred to as Nadis that distribute life force energy (prana)
+Traditional Chinese medicine and acupuncture
+What is it?
+ thin web like connective tissue that surrounds every muscle and holds every organ in place
+piezoeleticity: when you stretch, move, or apply pressure to fascia, the mechanical stress distorts the collaged crystals that creates tiny natural electrical currents
+same energy that certain minerals like quartz generate when compressed of subjected to pressure
+quartz crystals are used to power watches, radios, and computers
+functions like a semiconductor of energy
+when the fascia dries our due to dehydration or lack of movement, it becomes dry, sticky, and a poor conductor
+reminds me of the subliminal community and with manifestation
+subliminals are sound waves (acousic energy) that enter your ears and travel through the fluid fileld fascia to reach your cells
+sound travels 4x faster in water than in air, and dehydrated fascia fampens sound waves and blocks vibrations
+because subliminals aim to trigger a subconciosys shift that alters your physical state and behaviors
+for a mental intention to manifst as a physical change, your nervous system and fascia must communicate`
+];
+let items=[],dreamFrame=0,lastFrame=0,openedNote=null,scrollVelocity=0;const field=$("dream-field");const random=(a,b)=>a+Math.random()*(b-a);
+function createFragments(){field.replaceChildren();items=[];const shuffled=[...notes].sort(()=>Math.random()-.5);shuffled.forEach((note,i)=>{const el=document.createElement("button");el.type="button";el.className="fragment"+(note.length>230?" long":"");const span=document.createElement("span");span.className="fragment-text";span.textContent=note;el.append(span);el.style.setProperty("--x",random(3,77)+"%");el.style.setProperty("--font",random(13,22)+"px");el.style.setProperty("--alpha",random(.4,.87));el.style.setProperty("--lines",note.length>230?4:note.length>100?5:7);el.onclick=()=>openNote(note);field.append(el);const item={el,y:random(-innerHeight,innerHeight*2.5)+i*46,speed:random(9,25),paused:false,alpha:el.style.getPropertyValue("--alpha")};items.push(item);el.addEventListener("pointerenter",()=>{item.paused=true;item.el.style.setProperty("--alpha","1");item.el.style.zIndex="8"});el.addEventListener("pointerleave",()=>{item.paused=false;item.el.style.setProperty("--alpha",item.alpha);item.el.style.zIndex=""});el.addEventListener("focus",()=>{item.paused=true;item.el.style.setProperty("--alpha","1")});el.addEventListener("blur",()=>{item.paused=false;item.el.style.setProperty("--alpha",item.alpha)});el.style.setProperty("--y",item.y+"px")})}
+function animateDream(time){if(!dreamActive)return;const dt=Math.min((time-lastFrame)/1000||0,.05);lastFrame=time;for(const item of items){if(!item.paused&&!openedNote&&!matchMedia("(prefers-reduced-motion: reduce)").matches){item.y-=(item.speed+scrollVelocity)*dt;if(item.y<-Math.max(200,item.el.offsetHeight+60))item.y=field.clientHeight+random(30,field.clientHeight*.9);item.el.style.setProperty("--y",item.y+"px")}}scrollVelocity*=.9;dreamFrame=requestAnimationFrame(animateDream)}
+function enterDream(){if(dreamActive)return;dreamActive=true;held.clear();window.archive3D?.stop();createFragments();$("fade").classList.add("on");setTimeout(()=>{$("dream").classList.add("active");setTimeout(()=>{$("fade").classList.remove("on");lastFrame=performance.now();dreamFrame=requestAnimationFrame(animateDream)},200)},650)}
+function leaveDream(){if(!dreamActive)return;closeNote();$("fade").classList.add("on");setTimeout(()=>{$("dream").classList.remove("active");dreamActive=false;cancelAnimationFrame(dreamFrame);setTimeout(()=>{$("fade").classList.remove("on");canvas.focus();window.archive3D?.start()},250)},650)}
+function openNote(note){openedNote=note;$("note-body").textContent=note;$("note-modal").classList.add("open");$("note-close").focus()}
+function closeNote(){openedNote=null;$("note-modal").classList.remove("open")}
+field.addEventListener("wheel",e=>{if(!dreamActive||openedNote)return;e.preventDefault();const d=Math.max(-180,Math.min(180,e.deltaY));for(const item of items){item.y-=d*.75;item.el.style.setProperty("--y",item.y+"px")}scrollVelocity=Math.max(-90,Math.min(90,d*.25))},{passive:false});
+let touchY=null;field.addEventListener("touchstart",e=>touchY=e.touches[0]?.clientY??null,{passive:true});field.addEventListener("touchmove",e=>{if(touchY===null||openedNote)return;const y=e.touches[0].clientY,dy=y-touchY;touchY=y;for(const item of items){item.y+=dy;item.el.style.setProperty("--y",item.y+"px")}}, {passive:true});field.addEventListener("touchend",()=>touchY=null);
+$("note-modal").addEventListener("click",e=>{if(e.target===$("note-modal"))closeNote()});
+</script>
+<script>
+// YOUR LIBRARY COLLECTION — future permanent entries can be added here.
+// PERMANENT LIBRARY COLLECTION — visible to every visitor.
+const artCollection = [
+  {
+    "title": "The Kiss",
+    "artist": "Gustav Klimt",
+    "date": "1907–1908 · Vienna, Austria · Art Nouveau / Symbolism",
+    "medium": "Oil on canvas with gold leaf",
+    "wiki": "The Kiss (Klimt)",
+    "notes": "Art Nouveau began around 1890 and ended around World War I, seeking to unite different art forms and mediums.\n\nThe Kiss shows very little of the human body: two heads, four hands, and two feet. Rectangular symbols characterize the man, while rounded forms characterize the woman.\n\nIt suggests passion, all-consuming love, sensuality, and eroticism without being overtly sexual. The turning of the man’s neck suggests power and control, while the woman caresses his hand as he pulls her close.\n\nReminiscent of Byzantine icons, the painting might be understood as Klimt’s attempt to create a modern icon: an image of the escape passion provides to lovers."
+  },
+  {
+    "title": "The Coiffure",
+    "artist": "Mary Cassatt",
+    "date": "1890–1891 · France",
+    "medium": "Drypoint and aquatint",
+    "wiki": "The Coiffure (Cassatt)",
+    "notes": "Drypoint and aquatint allowed the image to be reproduced. Japanese woodblock prints, displayed prominently in France around 1890, deeply influenced young artists.\n\nCassatt often depicted women without men, as independent figures engaged in ordinary, unposed moments. Here, a Japanese-influenced viewpoint and hairstyle accompany the contrast between the woman’s curves and the straight lines of the chair and wall.\n\nAlthough the figure is nude, the image is not eroticized: it is a momentary slice of life."
+  },
+  {
+    "title": "Olympia",
+    "artist": "Édouard Manet",
+    "date": "1863 · Paris, France",
+    "medium": "Oil on canvas",
+    "wiki": "Olympia (Manet)",
+    "notes": "Olympia caused a scandal at the Paris Salon of 1865. It reworks Titian’s Venus of Urbino, but instead of an inviting, idealized goddess, Manet presents a cool, direct gaze.\n\n“Olympia” was a common name associated with Parisian courtesans. Her face is individualized rather than classically idealized; the sharply contrasted modeling and carefully rendered hand refuse the traditional fantasy of Venus.\n\nThe cat at the bed’s foot has been read as a symbol of disloyalty. The painting unsettled viewers by placing a contemporary sex worker in the position of a classical nude—and allowing her to look back."
+  },
+  {
+    "title": "Röttgen Pietà",
+    "artist": "Unknown artist",
+    "date": "c. 1300–1325 · Röttgen, Germany · Late Gothic",
+    "medium": "Painted wood sculpture",
+    "wiki": "Röttgen Pietà",
+    "notes": "A Pietà shows Mary holding the dead Christ. This sculpture served private devotion, encouraging personal prayer and contemplation.\n\nIts emphasis is on the horror and grief of the Crucifixion: Christ’s wounds, blood, and agonized body, alongside Mary’s sorrow, make divine suffering intensely human.\n\nUnlike earlier images that sometimes portray Christ serenely on the cross, this work confronts viewers with physical and emotional pain."
+  },
+  {
+    "title": "Akhenaten · Temple of Aten",
+    "artist": "Unknown Egyptian sculptor",
+    "date": "c. 1353–1335 BCE · Karnak, Egypt · Amarna Period",
+    "medium": "Sandstone sculpture · approximately 13 feet tall",
+    "wiki": "Akhenaten colossal statue",
+    "notes": "The Amarna Period transformed Egyptian art and religion. Amenhotep IV renamed himself Akhenaten, promoted worship of the sun disk Aten, and moved his capital to Amarna.\n\nThis colossal statue retains the frontal stance of royal portraiture but departs dramatically from conventional idealization. The king’s hips, arms, and thighs are rendered in unusually androgynous forms.\n\nFollowing Akhenaten’s death, the traditional priesthood and religious practices were restored."
+  },
+  {
+    "title": "Akhenaten, Nefertiti, and Three Daughters",
+    "artist": "Unknown Egyptian sculptor",
+    "date": "c. 1353–1335 BCE · Tell el-Amarna, Egypt",
+    "medium": "Limestone sunken relief",
+    "wiki": "Akhenaten Nefertiti and their children",
+    "notes": "The royal family sits beneath the rays of Aten, the sun disk.\n\nThe relief maintains Egyptian conventions of profile heads and legs with frontal torsos, but softens idealization through curved bodies and prominent bellies.\n\nIts informal atmosphere makes royal life seem unusually intimate: a family moment placed at the center of religious imagery."
+  },
+  {
+    "title": "Isenheim Altarpiece",
+    "artist": "Matthias Grünewald",
+    "date": "1512–1516 · Isenheim, Alsace",
+    "medium": "Oil on wood panels",
+    "wiki": "Isenheim Altarpiece",
+    "notes": "Made for a hospital treating patients with ergotism, also called St. Anthony’s Fire, the altarpiece’s meaning depends on its setting. Ergotism could cause severe skin damage, hallucinations, and gangrene.\n\nIn the closed Crucifixion view, Christ’s lesions, twisted limbs, and agonized body echo the patients’ suffering. As the panels open, scenes of the Virgin and the Resurrection offer a radically different vision: the possibility of healing and release from pain.\n\nA further view depicts the Temptation of St. Anthony, including a suffering figure. The movement between these views creates a meditation on suffering, faith, and transcendence."
+  },
+  {
+    "title": "Judith Slaying Holofernes",
+    "artist": "Artemisia Gentileschi",
+    "date": "c. 1612–1620 · Rome / Florence · Baroque",
+    "medium": "Oil on canvas",
+    "wiki": "Judith Slaying Holofernes (Artemisia Gentileschi)",
+    "notes": "Judith saves her people by killing the Assyrian general Holofernes. Gentileschi uses dramatic light and darkness—tenebrism—and intense physical action, drawing on Caravaggio’s example.\n\nJudith is neither hesitant nor passive: she has the emotional and physical determination to act.\n\nGentileschi’s own experience of sexual violence has shaped later interpretations of the painting, though biographical parallels should not be treated as a proven explanation of every detail. The work has become especially important to histories of women artists and feminist interpretation."
+  },
+  {
+    "title": "Palace of Versailles · Hall of Mirrors",
+    "artist": "Louis Le Vau & Jules Hardouin-Mansart",
+    "date": "From 1669 · Versailles, France · Baroque",
+    "medium": "Architecture, painting, mirrors, and landscape",
+    "wiki": "Hall of Mirrors Versailles",
+    "notes": "Versailles embodied Louis XIV’s political and economic ambitions. After the Fronde rebellions, the king expanded the former royal hunting lodge into a center of government, drawing the nobility into court life and away from their regional power bases.\n\nIts restrained exterior contrasts with elaborate, gold-filled interiors. In the Hall of Mirrors, the barrel-vaulted painted ceiling celebrates the king’s achievements, while daylight is multiplied by mirrors.\n\nAndré Le Nôtre’s gardens extend the architectural order outward: formal and ornate near the palace, gradually less formal with distance. Their sculpture, scale, and long vistas are distinctly Baroque."
+  }
+];
+const libraryCollection = [
+  {
+    "kind": "book",
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "thoughts": ""
+  },
+  {
+    "kind": "book",
+    "title": "Someone Who Will Love You in All Your Damaged Glory",
+    "author": "Raphael Bob-Waksberg",
+    "thoughts": ""
+  },
+  {
+    "kind": "book",
+    "title": "The Power of Now",
+    "author": "Eckhart Tolle",
+    "thoughts": ""
+  },
+  {
+    "kind": "book",
+    "title": "I Who Have Never Known Men",
+    "author": "Jacqueline Harpman",
+    "thoughts": ""
+  }
+];
+
+// Artwork reproductions: public encyclopedia thumbnails, fetched at runtime with a graceful fallback.
+const artImages=new Map();
+async function artImage(item){
+ if(artImages.has(item.title))return artImages.get(item.title);
+ const url='https://en.wikipedia.org/w/api.php?action=query&format=json&prop=pageimages&piprop=thumbnail&pithumbsize=900&redirects=1&origin=*&titles='+encodeURIComponent(item.wiki);
+ try{const res=await fetch(url);if(!res.ok)throw Error('image unavailable');const data=await res.json();const page=Object.values(data.query?.pages||{})[0];const src=page?.thumbnail?.source||null;artImages.set(item.title,src);return src}catch{artImages.set(item.title,null);return null}
+}
+function createArtImage(item,holder){const fallback=document.createElement('div');fallback.className='art-no-image';fallback.textContent='reproduction loading…';holder.append(fallback);artImage(item).then(src=>{if(!holder.isConnected)return;if(!src){fallback.textContent='image unavailable · view work details';return}const img=document.createElement('img');img.alt=item.title+' — '+item.artist;img.loading='lazy';img.onload=()=>{fallback.remove();holder.append(img)};img.onerror=()=>{fallback.textContent='image unavailable · view work details'};img.src=src})}
+function renderArt(){const grid=document.getElementById('art-grid');grid.replaceChildren();for(let i=0;i<artCollection.length;i++){const item=artCollection[i];const btn=document.createElement('button');btn.type='button';btn.className='art-item';const holder=document.createElement('div');holder.className='art-thumb';createArtImage(item,holder);const cap=document.createElement('div');cap.className='art-caption';const title=document.createElement('strong');title.textContent=item.title;const by=document.createElement('small');by.textContent=item.artist+' · '+item.date.split(' · ')[0];cap.append(title,by);btn.append(holder,cap);btn.addEventListener('click',()=>showArt(i));grid.append(btn)}}
+function showArt(i){const item=artCollection[i];document.getElementById('art-grid').style.display='none';const detail=document.getElementById('art-detail');detail.classList.add('open');document.getElementById('art-detail-title').textContent=item.title;document.getElementById('art-detail-meta').textContent=item.artist+' · '+item.date+' · '+item.medium;document.getElementById('art-detail-notes').textContent=item.notes;const holder=document.getElementById('art-detail-image');holder.replaceChildren();createArtImage(item,holder);const src=document.getElementById('art-detail-source');src.replaceChildren();src.append('Reproduction supplied via Wikipedia when available. ');const a=document.createElement('a');a.href='https://en.wikipedia.org/wiki/'+encodeURIComponent(item.wiki.replaceAll(' ','_'));a.target='_blank';a.rel='noopener noreferrer';a.textContent='VIEW SOURCE ↗';src.append(a);document.getElementById('art-panel').scrollTop=0}
+function artBack(){document.getElementById('art-detail').classList.remove('open');document.getElementById('art-grid').style.display='grid'}
+function openArt(){artBack();document.getElementById('art-overlay').classList.add('open');document.getElementById('art-overlay').setAttribute('aria-hidden','false');renderArt();document.getElementById('art-close').focus()}
+function closeArt(){document.getElementById('art-overlay').classList.remove('open');document.getElementById('art-overlay').setAttribute('aria-hidden','true');document.getElementById('archive-canvas').focus()}
+document.getElementById('art-close').addEventListener('click',closeArt);document.getElementById('art-back').addEventListener('click',artBack);document.getElementById('art-overlay').addEventListener('click',e=>{if(e.target.id==='art-overlay')closeArt()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('art-overlay').classList.contains('open')){e.stopImmediatePropagation();e.preventDefault();closeArt()}},true);
+window.openArt=openArt;
+
+const libraryKey='c4eri-library-v1';
+let libraryTab='all';
+function libraryItems(){let saved=[];try{saved=JSON.parse(localStorage.getItem(libraryKey)||'[]');if(!Array.isArray(saved))saved=[]}catch{}return [...libraryCollection,...saved]}
+function renderLibrary(){const grid=document.getElementById('library-entries');grid.replaceChildren();const items=libraryItems().filter(x=>libraryTab==='all'||x.kind===libraryTab);if(!items.length){const el=document.createElement('div');el.className='library-empty';el.textContent='An empty shelf, waiting for something worth keeping.';grid.append(el);return}for(const item of items){const card=document.createElement('article');card.className='library-entry';const kind=document.createElement('small');kind.textContent=item.kind==='article'?'ARTICLE':'BOOK';const title=document.createElement('strong');title.textContent=item.title;card.append(kind,title);if(item.author){const a=document.createElement('span');a.className='byline';a.textContent=item.author;card.append(a)}if(item.thoughts){const p=document.createElement('p');p.textContent=item.thoughts;card.append(p)}if(item.url&&/^https?:\/\//i.test(item.url)){const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='READ / VISIT ↗';card.append(a)}grid.append(card)}}
+function openLibrary(){document.getElementById('library-overlay').classList.add('open');document.getElementById('library-overlay').setAttribute('aria-hidden','false');renderLibrary();document.getElementById('library-close').focus()}
+function closeLibrary(){document.getElementById('library-overlay').classList.remove('open');document.getElementById('library-overlay').setAttribute('aria-hidden','true');document.getElementById('archive-canvas').focus()}
+document.getElementById('library-close').addEventListener('click',closeLibrary);
+document.getElementById('library-overlay').addEventListener('click',e=>{if(e.target.id==='library-overlay')closeLibrary()});
+document.querySelectorAll('[data-library-tab]').forEach(b=>b.addEventListener('click',()=>{libraryTab=b.dataset.libraryTab;document.querySelectorAll('[data-library-tab]').forEach(t=>t.classList.toggle('active',t===b));renderLibrary()}));
+document.getElementById('library-form').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget;const v=Object.fromEntries(new FormData(f));v.title=(v.title||'').trim();if(!v.title)return;let saved=[];try{saved=JSON.parse(localStorage.getItem(libraryKey)||'[]');if(!Array.isArray(saved))saved=[]}catch{}saved.push(v);try{localStorage.setItem(libraryKey,JSON.stringify(saved))}catch{alert('Your browser could not save this entry.')}f.reset();libraryTab='all';document.querySelectorAll('[data-library-tab]').forEach(t=>t.classList.toggle('active',t.dataset.libraryTab==='all'));renderLibrary()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('library-overlay').classList.contains('open')){e.stopImmediatePropagation();e.preventDefault();closeLibrary()}},true);
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script>
+<script type="module">
+const host=document.getElementById('archive-canvas'),prompt=document.getElementById('prompt');
+try {
+const THREE=await import('three');
+const {Reflector}=await import('three/addons/objects/Reflector.js');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#d6d3cc');scene.fog=new THREE.FogExp2('#d6d3cc',.013);
+const camera=new THREE.PerspectiveCamera(53,1,.1,240);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance',alpha:false});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.27;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+host.appendChild(renderer.domElement);
+const material=(color,roughness=.9,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const white=material('#eeeae2'),plaster=material('#e5e1d9'),stone=material('#d5d0c7',.72),trim=material('#b6afa5'),shadow=material('#8e8984'),ink=material('#373737'),gold=material('#afa89c',.5,.28);
+const luminous=new THREE.MeshBasicMaterial({color:'#f8f7f0'});
+function noiseTexture(base,seed){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,512,512);let n=seed;const r=()=>{n=(1664525*n+1013904223)>>>0;return n/4294967296};for(let i=0;i<39000;i++){let v=r()>.5?'255,255,255':'70,65,60';g.fillStyle=`rgba(${v},${r()*.065})`;g.fillRect(r()*512,r()*512,1+r()*3,1+r()*3)}for(let i=0;i<18;i++){let y=r()*512;g.beginPath();g.strokeStyle='rgba(95,89,81,.035)';g.moveTo(0,y);g.bezierCurveTo(130,y+r()*30,300,y-r()*30,512,y+r()*14);g.stroke()}let t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const floorTex=noiseTexture('#d1cdc4',53);floorTex.repeat.set(6,10);const floorMat=new THREE.MeshPhysicalMaterial({map:floorTex,roughness:.12,metalness:.18,clearcoat:1,clearcoatRoughness:.08,transparent:true,opacity:.36,depthWrite:false});
+const plasterTex=noiseTexture('#e9e5dc',17);plasterTex.repeat.set(4,3);const wallMat=new THREE.MeshStandardMaterial({map:plasterTex,roughness:.94});
+function mesh(geo,mat,x=0,y=0,z=0,cast=true){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;scene.add(m);return m}
+function box(w,h,d,x,y,z,mat=white,cast=true){return mesh(new THREE.BoxGeometry(w,h,d),mat,x,y,z,cast)}
+function plane(w,h,x,y,z,mat,rot=0){const o=mesh(new THREE.PlaneGeometry(w,h),mat,x,y,z,false);o.rotation.y=rot;return o}
+function line(points,color,opacity=.2){const g=new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(...p)));const m=new THREE.Line(g,new THREE.LineBasicMaterial({color,transparent:true,opacity}));scene.add(m);return m}
+function cylinder(top,bottom,h,x,y,z,mat,n=56){return mesh(new THREE.CylinderGeometry(top,bottom,h,n),mat,x,y,z)}
+function archWall(z,width=28,height=15,opening=8,top=9,depth=1.4){
+ // Construct the arch as solid masonry on either side and ABOVE a real, empty opening.
+ // This avoids winding-direction errors in extruded Shape holes, which previously
+ // made the arch appear outlined while a solid wall blocked the passage.
+ const r=opening/2, shoulder=top-r, sideWidth=(width-opening)/2;
+ box(sideWidth,height,depth,-(opening+sideWidth)/2,height/2,z+depth/2,wallMat);
+ box(sideWidth,height,depth,(opening+sideWidth)/2,height/2,z+depth/2,wallMat);
+ const topShape=new THREE.Shape();
+ topShape.moveTo(-r,shoulder);
+ topShape.lineTo(-r,height);
+ topShape.lineTo(r,height);
+ topShape.lineTo(r,shoulder);
+ // The underside of the stone lintel is a true semicircular arch.
+ topShape.absarc(0,shoulder,r,0,Math.PI,false);
+ topShape.closePath();
+ const upper=mesh(new THREE.ExtrudeGeometry(topShape,{depth,bevelEnabled:false,curveSegments:48}),wallMat,0,0,z,false);
+ upper.castShadow=true;
+ const arcPts=Array.from({length:49},(_,i)=>{const a=Math.PI*i/48;return new THREE.Vector3(Math.cos(a)*r,shoulder+Math.sin(a)*r,z+depth+.025)});
+ mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcPts),72,.075,7,false),trim,0,0,0,false);
+}
+// The museum is organized as a sequence of walkable halls, not a bedroom.
+// Planar reflection makes the stone floor reflect the arches and installations.
+const mirror=new Reflector(new THREE.PlaneGeometry(36,104),{clipBias:.003,textureWidth:1024,textureHeight:1024,color:0xb9b6b0});
+mirror.rotation.x=-Math.PI/2;mirror.position.set(0,-.035,-29);scene.add(mirror);
+const floorSurface=box(36,.025,104,0,-.014,-29,floorMat,false);
+floorSurface.renderOrder=1;
+box(36,.32,104,0,16.6,-29,wallMat,false);
+for(const x of [-18,18])box(.8,16.5,104,x,8,-29,wallMat,false);
+box(36,16.5,.9,0,8,-81,wallMat,false);box(36,16.5,.9,0,8,23,wallMat,false);
+// A procession of physically cut-through vaulted walls; each doorway is a real opening.
+for(const z of [12,-7,-26,-45,-64])archWall(z,35,16.1,12,12.8,1.1);
+// Fine floor seams, edge inlays and an impossible vanishing perspective.
+for(let z=-78;z<23;z+=5.7)box(35,.012,.024,0,.012,z,trim,false);
+for(const x of [-15,-10,0,10,15])box(.022,.013,104,x,.013,-29,trim,false);
+for(const x of [-17.35,17.35]){box(.25,.5,104,x,.26,-29,stone,false);box(.12,.14,104,x,13.8,-29,trim,false)}
+// Large recessed side-wall bays, architectural reliefs, slender mullions and light wells.
+for(let z=16;z>-76;z-=11){for(const side of [-1,1]){
+let x=side*17.5;box(.16,10.4,7.8,x,8,z,trim,false);box(.17,10.08,7.4,x-side*.1,8,z,wallMat,false);
+box(.22,.16,8.2,x-side*.19,13.45,z,white,false);box(.22,.17,8.2,x-side*.19,2.5,z,white,false);
+for(let k of [-3.35,3.35])box(.2,10.2,.15,x-side*.25,8,z+k,stone,false);
+}}
+// Ceiling coffers read as a continuous carved architectural surface.
+for(let z=-75;z<23;z+=6.8){box(34,.23,.16,0,16.28,z,stone,false);for(let x=-14;x<=14;x+=7)box(.12,.25,6.1,x,16.25,z+3,stone,false)}
+// Large luminous aperture at the end: the light has no identifiable source.
+box(9,11,.14,0,7,-80.34,luminous,false);
+for(let x of [-4.8,4.8])box(.4,12,.5,x,7,-80.1,stone,false);
+
+// Lighting is directional and indirect-looking, with visible shadow gradients.
+scene.add(new THREE.HemisphereLight(0xf8f7f2,0x8b857d,2.25));
+const sun=new THREE.DirectionalLight(0xfff6e7,3.2);sun.position.set(-25,33,-6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-55;sun.shadow.camera.right=55;sun.shadow.camera.top=55;sun.shadow.camera.bottom=-100;sun.shadow.bias=-.0002;scene.add(sun);
+for(let z of [9,-15,-39,-63]){let light=new THREE.PointLight(0xfff6e8,80,30,2);light.position.set(-12,13,z);scene.add(light)}
+// Suspended paper installation: individually layered sheets and filaments, never a pile of cubes.
+const installation=new THREE.Group();scene.add(installation);installation.position.set(0,0,-14);
+const sheets=[];let seed=83;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+for(let i=0;i<84;i++){
+const a=i*2.39996,rr=Math.sqrt(rnd())*4.0,x=Math.cos(a)*rr,z=Math.sin(a)*rr;
+const y=3+rnd()*8.3,w=.35+rnd()*.55,h=.45+rnd()*.75;
+const paper=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({color:i%5===0?'#c4c1bc':'#f3f0e9',side:THREE.DoubleSide,transparent:true,opacity:.48+rnd()*.38,roughness:.9,depthWrite:false}));paper.position.set(x,y,z);paper.rotation.set((rnd()-.5)*.5,(rnd()-.5)*2,(rnd()-.5)*.7);installation.add(paper);sheets.push({paper,y,phase:rnd()*6.28});
+if(i%3===0){const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');g.fillStyle='#5e5b56';for(let t=0;t<4;t++)g.fillRect(25,25+t*21,120+rnd()*100,2);const tex=new THREE.CanvasTexture(c);const type=new THREE.Mesh(new THREE.PlaneGeometry(w*.85,h*.55),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide,opacity:.45,depthWrite:false}));type.position.z=.004;paper.add(type)}
+}
+for(let i=0;i<20;i++){let a=rnd()*Math.PI*2,r=1+rnd()*4;const p=new THREE.Vector3(Math.cos(a)*r,4+rnd()*7,Math.sin(a)*r);const q=p.clone().add(new THREE.Vector3((rnd()-.5)*1.2,1+rnd()*2,(rnd()-.5)*1.2));const g=new THREE.BufferGeometry().setFromPoints([p,q]);installation.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0xa9a7a3,transparent:true,opacity:.22})))}
+// Ring of fine light, like an exhibit suspended in an impossible gravity field.
+const ring=mesh(new THREE.TorusGeometry(4.6,.023,6,180),new THREE.MeshBasicMaterial({color:'#b5b1aa',transparent:true,opacity:.65}),0,6.2,-14,false);ring.rotation.x=Math.PI/2.25;
+const pool=mesh(new THREE.CircleGeometry(4.8,90),new THREE.MeshBasicMaterial({color:'#f9f7f1',transparent:true,opacity:.18,depthWrite:false}),0,.018,-14,false);pool.rotation.x=-Math.PI/2;
+// Gallery of writing: actual legible paper-like panels, not generic bedroom furniture.
+function textCanvas(title,lines){const c=document.createElement('canvas');c.width=768;c.height=1100;const g=c.getContext('2d');g.fillStyle='#f0eee8';g.fillRect(0,0,768,1100);g.fillStyle='#45423e';g.font='36px Georgia';g.fillText(title,70,155);g.fillStyle='#77736d';g.font='20px monospace';lines.forEach((s,i)=>g.fillText(s,70,245+i*48));g.fillStyle='#b8b2a9';g.fillRect(70,995,620,1);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const writingTitles=['a collection of unfinished things','on remembering','the space between words','notes from elsewhere'];
+for(let i=0;i<4;i++){const z=-33-i*5.1;box(.22,6.2,3.75,-16.72,6,z,stone,false);const tex=textCanvas(writingTitles[i],['some things are kept','because they cannot be','said aloud.','','an archive in progress.']);const m=new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide});plane(3.35,5.1,-16.56,6,z,m,Math.PI/2)}
+// Art gallery: procedural abstract paintings serve as placeholders, not fake claims of a collection.
+function artTexture(index){const c=document.createElement('canvas');c.width=600;c.height=780;const g=c.getContext('2d');g.fillStyle=['#bbb6ae','#e0d9cb','#8c8c88'][index%3];g.fillRect(0,0,600,780);for(let j=0;j<36;j++){const x=rnd()*600,y=rnd()*780,r=30+rnd()*210;g.fillStyle=['#f2eee5','#77756f','#d1c5b3','#b3a89a'][Math.floor(rnd()*4)];g.globalAlpha=.12+rnd()*.32;g.beginPath();g.ellipse(x,y,r,r*(.3+rnd()),rnd()*3,0,Math.PI*2);g.fill()}g.globalAlpha=1;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+for(let i=0;i<5;i++){
+ let z=-52-i*4.7;box(.18,5.7,3.9,16.74,6.2,z,gold,false);
+ const surface=plane(3.52,5.25,16.59,6.2,z,new THREE.MeshBasicMaterial({map:artTexture(i),side:THREE.DoubleSide}),-Math.PI/2);
+ // Each framed piece loads its matching historical reproduction where available.
+ artImage(artCollection[i]).then(src=>{if(!src)return;new THREE.TextureLoader().load(src,tex=>{tex.colorSpace=THREE.SRGBColorSpace;surface.material.map=tex;surface.material.needsUpdate=true},undefined,()=>{})});
+}
+// Memory/map installation, as a cartographic artwork rather than a globe.
+const mapCanvas=document.createElement('canvas');mapCanvas.width=1000;mapCanvas.height=640;const mg=mapCanvas.getContext('2d');mg.fillStyle='#d7d1c4';mg.fillRect(0,0,1000,640);mg.strokeStyle='#b5b1a7';mg.lineWidth=1;for(let x=0;x<1000;x+=55){mg.beginPath();mg.moveTo(x,0);mg.lineTo(x,640);mg.stroke()}for(let y=0;y<640;y+=55){mg.beginPath();mg.moveTo(0,y);mg.lineTo(1000,y);mg.stroke()}mg.fillStyle='#a4a99c';for(let k=0;k<5;k++){mg.beginPath();let x=90+rnd()*800,y=60+rnd()*500;for(let j=0;j<16;j++){let a=j*Math.PI*2/16,rr=40+rnd()*95;mg.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}mg.closePath();mg.fill()}mg.fillStyle='#5e5c56';for(let i=0;i<14;i++){let x=50+rnd()*900,y=50+rnd()*540;mg.beginPath();mg.arc(x,y,2.5,0,Math.PI*2);mg.fill()}const mt=new THREE.CanvasTexture(mapCanvas);mt.colorSpace=THREE.SRGBColorSpace;
+box(.2,6.4,10.2,16.8,6,-7,stone,false);plane(9.5,5.8,16.61,6,-7,new THREE.MeshBasicMaterial({map:mt,side:THREE.DoubleSide}),-Math.PI/2);
+// The digital nature is visible in occasional hairline geometry and slowly drifting dust.
+
+// THE LIBRARY: a recessed reading sanctuary in the western gallery.
+// Shelves are deliberately architectural: warm stone, slim bronze ribs, hundreds of varied spines.
+const libraryWood=material('#a69b8c',.77),libraryDark=material('#6d6861',.82),libraryIvory=material('#e9e3d8',.87);
+const bookColors=['#b7a99a','#c9c1b4','#8b8984','#e3ddd2','#a59c90','#6f716e','#d0c5b7','#b8b6ae'];
+// An illuminated alcove with curved crown and a softly glowing reading table.
+box(.42,10.8,16.7,-16.35,7.5,-54.7,libraryWood,false);
+for(let zz of [-61.5,-47.8])box(2.5,11,.28,-14.8,7.4,zz,stone,false);
+for(let yy of [3.1,5.15,7.2,9.25,11.3]){
+ box(1.15,.14,13.8,-15.4,yy,-54.7,libraryWood,false);
+ box(.12,.09,13.8,-14.77,yy+.06,-54.7,gold,false);
+}
+// Volumes have different heights, thicknesses, colors and a few luminous gaps.
+let seedBook=61;const bookRnd=()=>{seedBook=(1664525*seedBook+1013904223)>>>0;return seedBook/4294967296};
+for(let row=0;row<4;row++){
+ let zz=-61.25;
+ while(zz<-48.05){let thick=.11+bookRnd()*.14;let tall=1.05+bookRnd()*.75;
+ const col=bookColors[Math.floor(bookRnd()*bookColors.length)];
+ const vol=box(.46,tall,thick,-15.13,3.22+row*2.05+tall/2,zz,material(col,.86),false);
+ vol.rotation.x=(bookRnd()-.5)*.045;
+ if(bookRnd()>.75)box(.014,tall*.78,.012,-14.89,vol.position.y,zz,trim,false);
+ zz+=thick+.025+bookRnd()*.045;
+ }
+}
+// A freestanding, softly lit reading lectern: the collection's interactive focal point.
+const pedestal=mesh(new THREE.CylinderGeometry(.86,1.08,1.15,64),stone,-11.2,.58,-55,false);
+const pedestalTop=cylinder(1.05,1.05,.09,-11.2,1.21,-55,libraryIvory);
+const openBook=box(1.05,.055,.74,-11.2,1.29,-55,libraryIvory,false);
+for(let side of [-1,1]){
+ const pg=box(.48,.025,.68,-11.2+side*.27,1.34,-55,new THREE.MeshBasicMaterial({color:'#faf8ef'}),false);
+ pg.rotation.z=side*.09;
+}
+const readingLight=new THREE.PointLight(0xfff5df,32,9,2);readingLight.position.set(-12.8,7.8,-55);scene.add(readingLight);
+// Suspended concentric arcs give the library its impossible, dreamlike ceiling.
+for(let i=0;i<3;i++){const arc=new THREE.Mesh(new THREE.TorusGeometry(2.5+i*.8,.022,8,96,Math.PI),new THREE.MeshBasicMaterial({color:'#ddd6ca',transparent:true,opacity:.48}));arc.position.set(-12.8,12.5+i*.3,-55);arc.rotation.y=Math.PI/2;scene.add(arc)}
+
+const particles=new Float32Array(350*3);for(let i=0;i<350;i++){particles[i*3]=(rnd()-.5)*30;particles[i*3+1]=1+rnd()*14;particles[i*3+2]=17-rnd()*93}const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(particles,3));const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:'#f7f6f2',size:.065,transparent:true,opacity:.46,depthWrite:false}));scene.add(dust);
+// Translucent camera-facing orb, not a hard-edged sphere.
+const oc=document.createElement('canvas');oc.width=oc.height=256;const og=oc.getContext('2d');let gr=og.createRadialGradient(128,128,2,128,128,127);for(const [t,c] of [[0,'rgba(38,39,41,1)'],[.19,'rgba(50,51,53,.98)'],[.39,'rgba(100,101,103,.85)'],[.58,'rgba(170,171,173,.43)'],[.78,'rgba(194,196,198,.13)'],[1,'rgba(210,212,215,0)']])gr.addColorStop(t,c);og.fillStyle=gr;og.fillRect(0,0,256,256);const ot=new THREE.CanvasTexture(oc);ot.colorSpace=THREE.SRGBColorSpace;const orb=new THREE.Sprite(new THREE.SpriteMaterial({map:ot,transparent:true,depthWrite:false}));orb.scale.set(1.85,1.85,1);orb.renderOrder=10;scene.add(orb);
+const playerShadow=mesh(new THREE.CircleGeometry(.55,40),new THREE.MeshBasicMaterial({color:'#6b6965',transparent:true,opacity:.13,depthWrite:false}),0,.025,8,false);playerShadow.rotation.x=-Math.PI/2;
+const pos=new THREE.Vector3(0,0,10);let active=false,last=performance.now(),time=0;const goal=new THREE.Vector3(),focus=new THREE.Vector3(0,2,0),aim=new THREE.Vector3();
+const exhibits=[{x:0,z:-14,r:6.2,action:'thoughts'},{x:-12,z:-39,r:5.5,text:'A corridor for writing. This collection is still being assembled.'},{x:-11.2,z:-55,r:3.6,action:'library'},{x:12,z:-60,r:6,action:'art'},{x:12,z:-7,r:6,text:'A map of places, memories, and possibilities. More to come.'},{x:0,z:-74,r:5.2,text:'Beyond this threshold, more of the archive is waiting to be made.'}];
+function nearest(){let best=null,d=Infinity;for(const e of exhibits){const a=Math.hypot(pos.x-e.x,pos.z-e.z);if(a<e.r&&a<d){best=e;d=a}}return best}
+const archZ=[12,-7,-26,-45,-64];
+function tryMove(dx,dz){
+ const nx=THREE.MathUtils.clamp(pos.x+dx,-16.55,16.55);
+ const nz=THREE.MathUtils.clamp(pos.z+dz,-78.6,20.3);
+ // Solid arch jambs: pass only through the actual 12-unit-wide doorway.
+ const blocked=archZ.some(z=>Math.abs(nz-(z+.55))<1.05 && Math.abs(nx)>5.55);
+ if(!blocked){pos.x=nx;pos.z=nz;return}
+ // Slide along the wall rather than walking through it.
+ if(Math.abs(pos.z-(archZ.find(z=>Math.abs(nz-(z+.55))<1.05)+.55))>=1.05)pos.x=nx;
+}
+function step(dx,dz){if(!active||window.dreamActive||document.getElementById('library-overlay').classList.contains('open')||document.getElementById('art-overlay').classList.contains('open')||document.getElementById('room-message').style.display!=='none')return;let l=Math.hypot(dx,dz)||1;tryMove(dx/l*.48,dz/l*.48)}
+function examine(){let e=nearest();if(!e)return;if(e.action==='thoughts')window.enterDream();else if(e.action==='library')window.openLibrary();else if(e.action==='art')window.openArt();else window.showObjectMessage(e.text)}
+function resize(){let w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(host);resize();camera.position.set(5.2,6.5,18.5);camera.lookAt(0,3,4);
+function tick(now){requestAnimationFrame(tick);const dt=Math.min((now-last)/1000,.06);last=now;if(!active)return;time+=dt;
+if(!window.dreamActive&&!document.getElementById('library-overlay').classList.contains('open')&&document.getElementById('room-message').style.display==='none'){const dx=Number(held.has('d')||held.has('arrowright'))-Number(held.has('a')||held.has('arrowleft'));const dz=Number(held.has('s')||held.has('arrowdown'))-Number(held.has('w')||held.has('arrowup'));if(dx||dz){let l=Math.hypot(dx,dz);tryMove(dx/l*dt*5.8,dz/l*dt*5.8)}}
+orb.position.set(pos.x,1.8+Math.sin(time*1.8)*.15,pos.z);orb.scale.setScalar(1.83+Math.sin(time*1.6)*.08);playerShadow.position.x=pos.x;playerShadow.position.z=pos.z;
+for(const s of sheets){s.paper.position.y=s.y+Math.sin(time*.42+s.phase)*.11;s.paper.rotation.y+=dt*.025}
+installation.rotation.y=Math.sin(time*.16)*.09;ring.rotation.z=time*.025;dust.rotation.y=Math.sin(time*.03)*.015;
+// The camera tracks the orb but continually reveals perspective and parallax.
+goal.set(pos.x+4.6+Math.sin(pos.z*.08)*.8,6.6,pos.z+8.1);camera.position.lerp(goal,1-Math.exp(-dt*2.3));aim.set(pos.x,2.8,pos.z-5.2);focus.lerp(aim,1-Math.exp(-dt*2.7));camera.lookAt(focus);
+prompt.textContent=document.getElementById('room-message').style.display==='none'&&nearest()?'[ E ] examine':'';renderer.render(scene,camera)}requestAnimationFrame(tick);
+window.openLibrary=openLibrary;window.archive3D={start(){active=true;resize()},stop(){active=false},step,examine};if(document.getElementById('world').style.display!=='none')window.archive3D.start();
+}catch(err){console.error(err);host.innerHTML='<div style="padding:35px;text-align:center;line-height:1.8">The museum could not load.<br><small id="load-error"></small></div>';document.getElementById('load-error').textContent=err?.message||String(err)}
+</script>
+</body>
+</html>
