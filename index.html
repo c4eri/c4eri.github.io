@@ -52,24 +52,173 @@
             background: #222;
             color: #fff;
         }
+        .game-screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.character {
+    text-align: center;
+}
+
+.character p {
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.bunny {
+    font-size: 25px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.dialogue-box {
+    width: 100%;
+    max-width: 500px;
+    min-height: 140px;
+    border: 1px solid #222;
+    padding: 25px;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+#dialogue-text {
+    font-size: 17px;
+    letter-spacing: 0;
+    line-height: 1.6;
+    margin: 0 0 20px;
+}
+
+#choices {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+#choices button {
+    margin-top: 0;
+    padding: 8px 12px;
+    font-size: 14px;
+    letter-spacing: 0;
+}
     </style>
 </head>
 
 <body>
 
-    <div class="container">
-        <h1>c4eri</h1>
+    <div class="container" id="home">
+    <h1>c4eri</h1>
+    <p>a little world inside my head.</p>
+    <button onclick="startGame()">ENTER WORLD →</button>
+</div>
 
-        <p>an interactive personal archive.</p>
+<div class="game-screen" id="game" style="display: none;">
 
-        <button onclick="startGame()">ENTER WORLD →</button>
+    <div class="character">
+        <p>CLAIRE</p>
+        <div class="bunny">(\_/)<br>( •_•)<br>/ >♡</div>
     </div>
 
+    <div class="dialogue-box">
+        <p id="dialogue-text"></p>
+        <div id="choices"></div>
+    </div>
+
+</div>
     <script>
-        function startGame() {
-            alert("Hello. Welcome to my world.");
+    const dialogue = {
+        intro: {
+            text: "Oh. Hello. I wasn't expecting anyone.",
+            choices: [
+                { text: "Hi?", next: "hello" },
+                { text: "Who are you?", next: "identity" },
+                { text: "Where am I?", next: "location" }
+            ]
+        },
+
+        hello: {
+            text: "Hi. Welcome to my website. I'm Claire. Well... sort of.",
+            choices: [
+                { text: "Sort of?", next: "identity" },
+                { text: "Show me around.", next: "tour" }
+            ]
+        },
+
+        identity: {
+            text: "The real Claire is a person. I'm a rabbit. You can probably see the distinction.",
+            choices: [
+                { text: "Why a rabbit?", next: "rabbit" },
+                { text: "Can you show me around?", next: "tour" }
+            ]
+        },
+
+        rabbit: {
+            text: "I don't know. You'd have to ask her. Personally, I think it's a little reductive.",
+            choices: [
+                { text: "Fair enough.", next: "tour" }
+            ]
+        },
+
+        location: {
+            text: "You're inside a little collection of things she likes, thinks about, and occasionally obsesses over.",
+            choices: [
+                { text: "Sounds interesting.", next: "tour" },
+                { text: "That's a little weird.", next: "weird" }
+            ]
+        },
+
+        weird: {
+            text: "Yeah. She could've just made a LinkedIn. But apparently this was more interesting.",
+            choices: [
+                { text: "Okay, show me around.", next: "tour" }
+            ]
+        },
+
+        tour: {
+            text: "Well, there's quite a lot to see. Books, photographs, articles, memories... and some things she'd probably rather I didn't show you.",
+            choices: [
+                { text: "Let's explore.", next: "end" },
+                { text: "Wait, who exactly is Claire?", next: "identity" }
+            ]
+        },
+
+        end: {
+            text: "Alright. Follow me. And try not to touch anything.",
+            choices: [
+                { text: "Continue →", next: "intro" }
+            ]
         }
-    </script>
+    };
+
+    function startGame() {
+        document.getElementById("home").style.display = "none";
+        document.getElementById("game").style.display = "flex";
+        showDialogue("intro");
+    }
+
+    function showDialogue(scene) {
+        const current = dialogue[scene];
+
+        document.getElementById("dialogue-text").textContent = current.text;
+
+        const choicesContainer = document.getElementById("choices");
+        choicesContainer.innerHTML = "";
+
+        current.choices.forEach(choice => {
+            const button = document.createElement("button");
+            button.textContent = choice.text;
+            button.onclick = () => showDialogue(choice.next);
+            choicesContainer.appendChild(button);
+        });
+    }
+</script>
 
 </body>
 </html>
