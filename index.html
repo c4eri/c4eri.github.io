@@ -7,6 +7,23 @@
 
     <title>c4eri</title>
 <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&display=swap" rel="stylesheet">
+    /* Dialogue choices fade in */
+
+#choices button {
+    animation: fadeIn 0.4s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
     <style>
         body {
             background-color: #f7f7f2;
@@ -133,92 +150,181 @@
 
 </div>
     <script>
+    // All of Claire's dialogue
     const dialogue = {
+
         intro: {
             text: "Oh. Hello. I wasn't expecting anyone.",
             choices: [
-                { text: "Hi?", next: "hello" },
+                { text: "Hello.", next: "welcome" },
                 { text: "Who are you?", next: "identity" },
                 { text: "Where am I?", next: "location" }
             ]
         },
 
-        hello: {
-            text: "Hi. Welcome to my website. I'm Claire. Well... sort of.",
+        welcome: {
+            text: "Welcome. I'm Claire. Well... I am Claire, in a way.",
             choices: [
-                { text: "Sort of?", next: "identity" },
-                { text: "Show me around.", next: "tour" }
+                { text: "What do you mean?", next: "identity" },
+                { text: "What is this place?", next: "location" }
             ]
         },
 
         identity: {
-            text: "The real Claire is a person. I'm a rabbit. You can probably see the distinction.",
+            text: "The real Claire is probably off doing something else right now. But I suppose I'm real too. She made me, after all.",
             choices: [
-                { text: "Why a rabbit?", next: "rabbit" },
-                { text: "Can you show me around?", next: "tour" }
+                { text: "So you're an extension of her?", next: "extension" },
+                { text: "What is this place?", next: "location" }
             ]
         },
 
-        rabbit: {
-            text: "I don't know. You'd have to ask her. Personally, I think it's a little reductive.",
+        extension: {
+            text: "I think so. Everything I know is something she's chosen to leave here. Her words, her memories, the things she loves. I'm made of little pieces of her.",
             choices: [
-                { text: "Fair enough.", next: "tour" }
+                { text: "Does that make you Claire?", next: "reflection" },
+                { text: "Can I look around?", next: "tour" }
+            ]
+        },
+
+        reflection: {
+            text: "I'm not sure. I don't know if you can ever really capture a person this way. But perhaps that's not the point.",
+            choices: [
+                { text: "Then what is the point?", next: "purpose" },
+                { text: "I'd like to explore.", next: "tour" }
+            ]
+        },
+
+        purpose: {
+            text: "Maybe it's just a way of keeping things. Thoughts, places, people, moments. Things that might otherwise disappear.",
+            choices: [
+                { text: "Show me.", next: "tour" }
             ]
         },
 
         location: {
-            text: "You're inside a little collection of things she likes, thinks about, and occasionally obsesses over.",
+            text: "I suppose you could call it a self-portrait. Not of what she looks like, but of the things she carries with her.",
             choices: [
-                { text: "Sounds interesting.", next: "tour" },
-                { text: "That's a little weird.", next: "weird" }
-            ]
-        },
-
-        weird: {
-            text: "Yeah. She could've just made a LinkedIn. But apparently this was more interesting.",
-            choices: [
-                { text: "Okay, show me around.", next: "tour" }
+                { text: "What kinds of things?", next: "tour" },
+                { text: "Who is Claire?", next: "identity" }
             ]
         },
 
         tour: {
-            text: "Well, there's quite a lot to see. Books, photographs, articles, memories... and some things she'd probably rather I didn't show you.",
+            text: "There are books, photographs, places, things she's written, and things she hasn't quite found the words for yet.",
             choices: [
                 { text: "Let's explore.", next: "end" },
-                { text: "Wait, who exactly is Claire?", next: "identity" }
+                { text: "Wait. Who are you again?", next: "identity" }
             ]
         },
 
         end: {
-            text: "Alright. Follow me. And try not to touch anything.",
+            text: "Alright. Come with me.",
             choices: [
                 { text: "Continue →", next: "intro" }
             ]
         }
     };
 
+
+    // Typing animation variables
+    let typingInterval;
+    let isTyping = false;
+    let fullText = "";
+    let currentScene = "";
+
+
+    // Starts the game
     function startGame() {
+
         document.getElementById("home").style.display = "none";
+
         document.getElementById("game").style.display = "flex";
+
         showDialogue("intro");
     }
 
+
+    // Displays dialogue one letter at a time
     function showDialogue(scene) {
+
+        clearInterval(typingInterval);
+
+        currentScene = scene;
+
         const current = dialogue[scene];
 
-        document.getElementById("dialogue-text").textContent = current.text;
+        const textElement = document.getElementById("dialogue-text");
 
         const choicesContainer = document.getElementById("choices");
+
+        textElement.textContent = "";
+
         choicesContainer.innerHTML = "";
 
-        current.choices.forEach(choice => {
+        fullText = current.text;
+
+        isTyping = true;
+
+        let characterIndex = 0;
+
+        typingInterval = setInterval(() => {
+
+            textElement.textContent += fullText.charAt(characterIndex);
+
+            characterIndex++;
+
+            if (characterIndex >= fullText.length) {
+
+                clearInterval(typingInterval);
+
+                isTyping = false;
+
+                showChoices(current.choices);
+            }
+
+        }, 40);
+    }
+
+
+    // Shows choices after Claire finishes speaking
+    function showChoices(choices) {
+
+        const choicesContainer = document.getElementById("choices");
+
+        choicesContainer.innerHTML = "";
+
+        choices.forEach(choice => {
+
             const button = document.createElement("button");
+
             button.textContent = choice.text;
+
             button.onclick = () => showDialogue(choice.next);
+
             choicesContainer.appendChild(button);
         });
     }
-</script>
 
+
+    // Clicking the dialogue box finishes the sentence
+    document.querySelector(".dialogue-box").addEventListener("click", function(event) {
+
+        if (event.target.closest("button")) {
+            return;
+        }
+
+        if (isTyping) {
+
+            clearInterval(typingInterval);
+
+            document.getElementById("dialogue-text").textContent = fullText;
+
+            isTyping = false;
+
+            showChoices(dialogue[currentScene].choices);
+        }
+    });
+
+</script>
 </body>
 </html>
