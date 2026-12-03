@@ -151,151 +151,119 @@
 
 </div>
     <script>
-    // All of Claire's dialogue
+    // Claire's dialogue
     const dialogue = {
-
         intro: {
-            text: "Oh. Hello. I wasn't expecting anyone.",
+            lines: [
+                "Oh. Hello.",
+                "Welcome to my website.",
+                "I'm Claire.",
+                "Well... I am Claire, in a way.",
+                "The real Claire is probably off doing something else right now.",
+                "But she made me, so I suppose I'm a part of her.",
+                "Anyway, I can show you around.",
+                "Would you like to come with me?"
+            ],
             choices: [
-                { text: "Hello.", next: "welcome" },
-                { text: "Who are you?", next: "identity" },
-                { text: "Where am I?", next: "location" }
+                { text: "Yes, let's go.", next: "continue" },
+                { text: "Where are we going?", next: "where" }
             ]
         },
 
-        welcome: {
-            text: "Welcome. I'm Claire. Well... I am Claire, in a way.",
+        where: {
+            lines: [
+                "Just around.",
+                "There are a few things I'd like to show you."
+            ],
             choices: [
-                { text: "What do you mean?", next: "identity" },
-                { text: "What is this place?", next: "location" }
+                { text: "Okay, let's go.", next: "continue" }
             ]
         },
 
-        identity: {
-            text: "The real Claire is probably off doing something else right now. But I suppose I'm real too. She made me, after all.",
-            choices: [
-                { text: "So you're an extension of her?", next: "extension" },
-                { text: "What is this place?", next: "location" }
-            ]
-        },
-
-        extension: {
-            text: "I think so. Everything I know is something she's chosen to leave here. Her words, her memories, the things she loves. I'm made of little pieces of her.",
-            choices: [
-                { text: "Does that make you Claire?", next: "reflection" },
-                { text: "Can I look around?", next: "tour" }
-            ]
-        },
-
-        reflection: {
-            text: "I'm not sure. I don't know if you can ever really capture a person this way. But perhaps that's not the point.",
-            choices: [
-                { text: "Then what is the point?", next: "purpose" },
-                { text: "I'd like to explore.", next: "tour" }
-            ]
-        },
-
-        purpose: {
-            text: "Maybe it's just a way of keeping things. Thoughts, places, people, moments. Things that might otherwise disappear.",
-            choices: [
-                { text: "Show me.", next: "tour" }
-            ]
-        },
-
-        location: {
-            text: "I suppose you could call it a self-portrait. Not of what she looks like, but of the things she carries with her.",
-            choices: [
-                { text: "What kinds of things?", next: "tour" },
-                { text: "Who is Claire?", next: "identity" }
-            ]
-        },
-
-        tour: {
-            text: "There are books, photographs, places, things she's written, and things she hasn't quite found the words for yet.",
-            choices: [
-                { text: "Let's explore.", next: "end" },
-                { text: "Wait. Who are you again?", next: "identity" }
-            ]
-        },
-
-        end: {
-            text: "Alright. Come with me.",
+        continue: {
+            lines: [
+                "Alright. Come with me."
+            ],
             choices: [
                 { text: "Continue →", next: "intro" }
             ]
         }
     };
 
-
-    // Typing animation variables
+    let currentScene = "intro";
+    let currentLine = 0;
     let typingInterval;
     let isTyping = false;
     let fullText = "";
-    let currentScene = "";
 
-
-    // Starts the game
+    // Start the game
     function startGame() {
-
         document.getElementById("home").style.display = "none";
-
         document.getElementById("game").style.display = "flex";
 
         showDialogue("intro");
     }
 
-
-    // Displays dialogue one letter at a time
+    // Start a new dialogue scene
     function showDialogue(scene) {
-
         clearInterval(typingInterval);
 
         currentScene = scene;
+        currentLine = 0;
 
-        const current = dialogue[scene];
+        showLine();
+    }
+
+    // Display one line at a time
+    function showLine() {
+        clearInterval(typingInterval);
 
         const textElement = document.getElementById("dialogue-text");
-
         const choicesContainer = document.getElementById("choices");
 
         textElement.textContent = "";
-
         choicesContainer.innerHTML = "";
 
-        fullText = current.text;
+        fullText = dialogue[currentScene].lines[currentLine];
 
         isTyping = true;
 
         let characterIndex = 0;
 
         typingInterval = setInterval(() => {
-
             textElement.textContent += fullText.charAt(characterIndex);
-
             characterIndex++;
 
             if (characterIndex >= fullText.length) {
-
-                clearInterval(typingInterval);
-
-                isTyping = false;
-
-                showChoices(current.choices);
+                finishTyping();
             }
-
         }, 40);
     }
 
+    // Finish typing the current line
+    function finishTyping() {
+        clearInterval(typingInterval);
 
-    // Shows choices after Claire finishes speaking
+        document.getElementById("dialogue-text").textContent = fullText;
+
+        isTyping = false;
+
+        const lines = dialogue[currentScene].lines;
+
+        if (currentLine === lines.length - 1) {
+            showChoices(dialogue[currentScene].choices);
+        } else {
+            document.getElementById("dialogue-text").textContent += "  ▼";
+        }
+    }
+
+    // Display choices after the final line
     function showChoices(choices) {
-
         const choicesContainer = document.getElementById("choices");
 
         choicesContainer.innerHTML = "";
 
         choices.forEach(choice => {
-
             const button = document.createElement("button");
 
             button.textContent = choice.text;
@@ -306,26 +274,28 @@
         });
     }
 
-
-    // Clicking the dialogue box finishes the sentence
+    // Click the dialogue box to continue
     document.querySelector(".dialogue-box").addEventListener("click", function(event) {
 
+        // Don't interfere with choice buttons
         if (event.target.closest("button")) {
             return;
         }
 
+        // If Claire is typing, finish the sentence
         if (isTyping) {
+            finishTyping();
+            return;
+        }
 
-            clearInterval(typingInterval);
+        // Otherwise, move to the next line
+        const lines = dialogue[currentScene].lines;
 
-            document.getElementById("dialogue-text").textContent = fullText;
-
-            isTyping = false;
-
-            showChoices(dialogue[currentScene].choices);
+        if (currentLine < lines.length - 1) {
+            currentLine++;
+            showLine();
         }
     });
-
 </script>
 </body>
 </html>
